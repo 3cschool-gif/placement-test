@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3C · Advanced Placement Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, kid-sized; calm for a placement test
+   IDEA: the 3C classroom placement card: one student, three subject tickets, one report
+   PICTURE: the live question card (real PictoBlox blocks, real code, a browser preview)
+   COLOUR and TYPE: white ground, 3C blue #27AAE1 dominant, 3C grey #3B3B3B ink, sunny #FFC93C accent; Cairo + Montserrat + JetBrains Mono
+   LAYOUT: logo bar, student panel + three exam cards + report; exam = progress, one question, nav */
+:root{color-scheme:light;--bg:#f4fafe;--card:#fff;--ink:#3B3B3B;--mut:#6b7380;--line:#dbe7f0;--blue:#27AAE1;--blue-d:#1386b8;--tint:#e6f5fc;--sun:#FFC93C;--ok:#1fa463;--bad:#e2493f;--code:#f6f9fc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px)}
+.bar a.logo{display:block;line-height:0}
+.bar svg{height:46px;width:151px;display:block}
+.sp{flex:1}
+.pill{background:var(--tint);color:var(--blue-d);border-radius:999px;padding:4px 14px;font-weight:700;white-space:nowrap;font-size:14px}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;color:var(--ink);padding:6px 14px;min-height:40px;font-weight:700}
+.lang button.on{background:var(--blue);color:#fff}
+.btn{border:0;border-radius:999px;padding:10px 22px;min-height:46px;font-weight:800;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{background:var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue-d)}
+.btn.sun{background:var(--sun);color:#3B3B3B}
+.btn[disabled]{opacity:.4;cursor:default}
+.wrap{max-width:1120px;margin:0 auto;padding:22px max(3vw,12px) 60px}
+/* home */
+.hero{background:linear-gradient(180deg,#fff 0%,var(--tint) 100%);border-bottom:1.5px solid var(--line)}
+.hero .in{max-width:1120px;margin:0 auto;padding:clamp(22px,4vw,46px) max(3vw,12px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.hero h1 span{color:var(--blue)}
+.hero p{margin:0;color:var(--mut);max-width:52ch}
+.who{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px #27aae11a}
+.who h2{margin:0 0 10px;font-size:18px}
+.who label{display:block;font-weight:700;font-size:14px;margin:8px 0 4px}
+.who input{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:16px;background:#fff;color:var(--ink)}
+.who input:focus{border-color:var(--blue);outline:0}
+.ages{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ages button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:8px;min-height:52px;font-weight:800;line-height:1.2}
+.ages button small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.ages button.on{border-color:var(--blue);background:var(--tint);color:var(--blue-d)}
+.err{color:var(--bad);font-weight:700;font-size:14px;margin-top:8px}
+.who .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.linkbtn{border:0;background:none;color:var(--mut);text-decoration:underline;padding:6px 0;font-size:14px}
+.sec-t{font-size:22px;margin:6px 0 12px}
+.exams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ex{background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ex .top{padding:16px;display:flex;gap:12px;align-items:center;border-bottom:1.5px solid var(--line)}
+.ex .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center}
+.ex .ic svg{width:32px;height:32px}
+.ex h3{margin:0;font-size:18px;line-height:1.25}
+.ex .lv{font-size:13px;color:var(--mut)}
+.ex .bd{padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:10px}
+.ex ul{margin:0;padding-inline-start:18px;color:var(--mut);font-size:14px}
+.ex .st{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#c9d3dc;flex:none}
+.dot.go{background:var(--sun)}.dot.ok{background:var(--ok)}
+.ex .ft{padding:0 16px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.ex .ft .btn{flex:1}
+.mini{height:8px;background:var(--tint);border-radius:9px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.report{margin-top:22px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px}
+.report h2{margin:0 0 4px;font-size:20px}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.n{text-align:end;white-space:nowrap;font-weight:800}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+.rec{background:var(--tint);border-radius:14px;padding:12px 14px;font-weight:700;border-inline-start:6px solid var(--blue)}
+.rec small{display:block;font-weight:600;color:var(--mut)}
+/* exam */
+.ehead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ehead h2{margin:0;font-size:20px}
+.prog{height:10px;background:#fff;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.nav button{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:800}
+.nav button.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.nav button.cur{outline:3px solid var(--sun);outline-offset:1px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.qh{background:var(--tint);color:var(--blue-d);padding:9px 16px;display:flex;justify-content:space-between;gap:8px;font-weight:800;flex-wrap:wrap}
+.qh .tp{font-weight:700;color:var(--mut);font-size:14px}
+.qb{padding:18px}
+.prompt{font-weight:800;font-size:19px;margin:0 0 12px;line-height:1.45}
+pre.cd{margin:0;background:var(--code);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow:visible;text-align:left;direction:ltr;color:#24292f;tab-size:4;font-variant-ligatures:none}
+.qcode{margin-bottom:14px;max-width:640px}
+.browser{background:#fff;border:1.5px solid #cdd8e4;border-radius:12px;overflow:hidden;color:#111;text-align:left;direction:ltr;max-width:520px;margin-bottom:14px;box-shadow:0 6px 18px #0000000d}
+.browser .bb{background:#eef3f8;border-bottom:1px solid #dfe6ee;padding:6px 10px;display:flex;gap:6px;align-items:center;font-size:12px;color:#5b6675}
+.browser .bb i{width:10px;height:10px;border-radius:50%;background:#f26b5e}.browser .bb i+i{background:#f6c045}.browser .bb i+i+i{background:#4fc263}
+.browser .bb span{margin-inline-start:8px;background:#fff;border-radius:6px;padding:1px 10px;flex:1}
+.pv{padding:10px 14px;font:15px/1.4 "Times New Roman",serif}
+.pv h1{font-size:30px;margin:4px 0}.pv p{margin:6px 0}.pv ol,.pv ul{margin:6px 0;padding-left:26px}
+.pv .menu{display:flex;justify-content:center;gap:0}
+.pv .menu a{background:#27AAE1;color:#fff;padding:8px 14px;margin:4px;border-radius:6px;font-family:system-ui;text-decoration:none}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ops.one{grid-template-columns:minmax(0,1fr)}
+.op{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px;background:#fff;cursor:pointer;text-align:start;color:inherit;width:100%;min-height:64px}
+.op:hover{border-color:var(--blue)}
+.op .n{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #b8c6d2;display:grid;place-items:center;font-weight:800;color:var(--mut)}
+.op .b{flex:1;overflow:hidden}
+.op .b pre.cd{border:0;padding:6px 8px;font-size:13.5px;background:var(--code)}
+.op .t{font-weight:700;font-size:17px}
+.op .o{font:700 16px/1.5 "JetBrains Mono",monospace;font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;unicode-bidi:plaintext}
+.op.sel{border-color:var(--blue);background:var(--tint)}
+.op.sel .n{background:var(--blue);border-color:var(--blue);color:#fff}
+.op.right{border-color:var(--ok);background:#ebf9f1}.op.right .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.wrong{border-color:var(--bad);background:#fdeeee}.op.wrong .n{background:var(--bad);border-color:var(--bad);color:#fff}
+.op.static{cursor:default}
+.foot{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+/* blocks */
+.bk{display:inline-block;direction:ltr;line-height:0}
+.bk{max-width:100%}.bk img{max-height:86px;max-width:100%;height:auto;display:block}
+.bk .fbk{display:none}
+.bk.fb img{display:none}
+.bk.fb .fbk{display:inline-block}
+.blk{display:inline-block;max-width:100%;background:var(--c);color:#fff;font:700 14px/1.2 system-ui,sans-serif;padding:10px 14px;border-radius:6px;border:1px solid #0000001f;white-space:normal;box-shadow:inset 0 -3px 0 #00000026;text-align:left}
+.blk.hat{border-radius:22px 22px 6px 6px;padding-top:16px}
+.blk.rep{border-radius:22px}
+.blk.bool{clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);border-radius:0;padding-inline:20px}
+.blk.cb{padding:0;background:none;border:0;box-shadow:none;color:#fff}
+.cb>b,.cb>u{display:block;background:var(--c);padding:10px 14px;border-radius:6px 6px 0 0;font-weight:700;text-decoration:none}
+.cb>u{border-radius:0 0 6px 6px;height:16px;padding:0}
+.cb>em{display:block;border-inline-start:16px solid var(--c);direction:ltr;border-left:16px solid var(--c);border-right:0;min-height:22px;padding:2px 0 2px 2px;font-style:normal}
+.cb>em.e{min-height:24px}
+.script{max-width:100%;direction:ltr;text-align:left;display:inline-flex;flex-direction:column;gap:2px;background:#f9f9f9;border:1.5px dashed #cdd8e4;border-radius:14px;padding:14px 18px;margin-bottom:14px}
+.script .blk{display:block;width:max-content;max-width:100%}
+.script .cb>em .blk{display:block}
+.lst{direction:ltr;text-align:left;display:inline-block;min-width:180px;background:#e9eef2;border:1.5px solid #c4ccd4;border-radius:8px;padding:6px;margin-bottom:14px;font:600 14px/1.3 system-ui,sans-serif;color:#575e75}
+.lst .lh{text-align:center;font-weight:800;padding:2px 0 6px}
+.lst .li{display:flex;gap:6px;align-items:center;margin:3px 0}
+.lst .li span{width:18px;text-align:right}
+.lst .li b{flex:1;background:#FF661A;color:#fff;border-radius:4px;padding:4px 8px;font-weight:700}
+.lst .lf{text-align:center;font-size:12px;padding-top:4px}
+.ic-v{display:inline-block;background:#fff;color:#555;border-radius:999px;padding:0 8px;margin:0 2px;font-weight:700}
+/* results */
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:22px;background:#fff;border:1.5px solid var(--line);border-radius:20px;margin-bottom:16px}
+.ring{width:150px;height:150px;flex:none}
+.score h2{margin:0;font-size:clamp(24px,4vw,36px);line-height:1.15}
+.score p{margin:6px 0}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:12px 0 16px}
+.topics div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;display:flex;gap:8px;align-items:center}
+.topics .y{color:var(--ok)}.topics .x{color:var(--bad)}
+details.rv{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 16px}
+details.rv summary{cursor:pointer;font-weight:800;padding:6px 0}
+.rq{border-top:1px solid var(--line);padding:14px 0}
+.rq .h{font-weight:800;margin-bottom:8px}
+.rq .h.ok{color:var(--ok)}.rq .h.bad{color:var(--bad)}.rq .h.skip{color:var(--mut)}
+.modal{position:fixed;inset:0;background:#3b3b3b80;display:grid;place-items:center;z-index:9;padding:16px}
+.modal>div{background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%}
+.modal h3{margin:0 0 8px}
+.modal .foot{justify-content:flex-start}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;z-index:10}
+[dir=ltr] .toast{transform:translateX(-50%)}
+.small{font-size:13px;color:var(--mut)}
+/* syntax */
+.k{color:#cf222e;font-weight:700}.s{color:#0a7a3e}.nm{color:#0550ae}.f{color:#8250df}.c{color:#6e7781;font-style:italic}
+.tg{color:#116329;font-weight:700}.at{color:#953800}.sl{color:#8250df;font-weight:700}.pr{color:#0550ae}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.exams{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ops{grid-template-columns:minmax(0,1fr)}.bar svg{height:38px;width:124px}.pill{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:no-preference){.card.q{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+/* advanced page */
+.back{font-size:14px;font-weight:700;color:var(--blue-d);text-decoration:none;white-space:nowrap}
+.back:hover{text-decoration:underline}
+.hero .in.one{grid-template-columns:minmax(0,1fr)}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.facts span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.track{background:#fff;border:1.5px solid var(--line);border-radius:20px;margin-bottom:18px;overflow:hidden}
+.track .th{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1.5px solid var(--line)}
+.track .th .ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center}
+.track .th .ic svg{width:30px;height:30px}
+.track h3{margin:0;font-size:19px;line-height:1.25}
+.track .th small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.lvls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px 16px 16px}
+.lvls.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lv{border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.lv b{font-size:15px;line-height:1.3}
+.lv .btn{min-height:40px;padding:8px 14px;font-size:14px}
+.lv .row2{display:flex;gap:6px;flex-wrap:wrap}.lv .row2 .btn{flex:1}
+@media(max-width:900px){.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lvls,.lvls.two{grid-template-columns:minmax(0,1fr)}}
+.lv .st{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#" aria-label="3C Coding School">
+    <svg viewBox="0 0 360 110" role="img" aria-hidden="true" direction="ltr" style="direction:ltr">
+      <circle cx="55" cy="55" r="46" fill="#27AAE1"/>
+      <text x="55" y="57" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="Nunito, Montserrat, 'Arial Rounded MT Bold', sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">3C</text>
+      <text x="118" y="49" fill="#3B3B3B" font-family="Montserrat, Poppins, 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="0.5">3C CODING</text>
+      <text x="118" y="81" fill="#3B3B3B" font-family="Montserrat, Poppins, 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="0.5">SCHOOL</text>
+    </svg>
+  </a>
+  <div class="sp"></div>
+  <span class="pill" id="clock" hidden></span>
+  <div class="lang" id="lang"><button data-l="ar">عربي</button><button data-l="en">English</button></div>
+</header>
+
+<section id="home"></section>
+<main class="wrap" id="exam" hidden></main>
+<main class="wrap" id="result" hidden></main>
+
+<div class="modal" id="modal" hidden><div><h3 id="mT"></h3><p id="mP"></p><div class="foot"><button class="btn" id="mYes"></button><button class="btn ghost" id="mNo"></button></div></div></div>
+
+<script>
+{
+const t2 = (ar, en) => ({ar, en});
+const TR = {
+/* ---------- WEB FULL STACK ---------- */
+web:{
+ name:t2('تطوير الويب Full Stack','Web Full Stack'), tool:'JavaScript & Flask', tint:'#fff6d6',
+ levels:[
+ {title:t2('المستوى 1: JavaScript','Level 1: JavaScript'), qs:[
+  {tp:'Variables', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'js', code:'let points = 5;\npoints = points + 2;\nconsole.log(points);', opts:[{o:'5'},{o:'7'},{o:'52'},{o:'Error'}], ans:1},
+  {tp:'const', p:t2('ماذا يحدث عند تشغيل هذا الكود؟','What happens when this code runs?'), lang:'js', code:'const pi = 3.14;\npi = 3;\nconsole.log(pi);', opts:[{o:'3'},{o:'3.14'},{t:t2('يظهر Error لأن قيمة const لا تتغير','An Error, because a const cannot be reassigned')},{o:'undefined'}], ans:2},
+  {tp:'Objects', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'js', code:'const student = { name: "Omar", age: 12 };\nconsole.log(student.name);', opts:[{o:'student'},{o:'name'},{o:'12'},{o:'Omar'}], ans:3},
+  {tp:'if / else if / else', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'js', code:'let score = 75;\n\nif (score >= 90) {\n  console.log("A");\n} else if (score >= 70) {\n  console.log("B");\n} else {\n  console.log("C");\n}', opts:[{o:'A'},{o:'B'},{o:'C'},{o:'B\nC'}], ans:1},
+  {tp:'Arrays', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'js', code:'const colors = ["red", "green", "blue"];\ncolors.push("pink");\nconsole.log(colors.length);', opts:[{o:'3'},{o:'4'},{o:'pink'},{o:'5'}], ans:1},
+  {tp:'for loop', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'js', code:'for (let i = 0; i < 3; i++) {\n  console.log(i);\n}', opts:[{o:'1\n2\n3'},{o:'0\n1\n2\n3'},{o:'0\n1\n2'},{o:'3'}], ans:2},
+  {tp:'Arrow functions', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'js', code:'const double = (n) => n * 2;\nconsole.log(double(4));', opts:[{o:'8'},{o:'42'},{o:'n * 2'},{o:'4'}], ans:0},
+  {tp:'DOM', p:t2('في الصفحة يوجد <h1 id="title">. أي سطر يغيّر النص المكتوب فيه إلى Hello؟','The page has <h1 id="title">. Which line changes its text to Hello?'), opts:[{c:'document.getElementById("#title").textContent = "Hello";',l:'js'},{c:'document.title = "Hello";',l:'js'},{c:'document.getElementById("title").textContent = "Hello";',l:'js'},{c:'getElementById("title") = "Hello";',l:'js'}], ans:2},
+  {tp:'Events', p:t2('أي سطر يشغّل الدالة sayHi عندما يضغط المستخدم على الزر btn؟','Which line runs the function sayHi when the user clicks the button btn?'), opts:[{c:'btn.addEventListener("onclick", sayHi);',l:'js'},{c:'btn.addEventListener("click", sayHi());',l:'js'},{c:'btn.click = sayHi();',l:'js'},{c:'btn.addEventListener("click", sayHi);',l:'js'}], ans:3},
+  {tp:'map()', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'js', code:'const nums = [1, 2, 3];\nconst result = nums.map((n) => n * 10);\nconsole.log(result);', opts:[{o:'[1, 2, 3]'},{o:'[10, 20, 30]'},{o:'60'},{o:'[10]'}], ans:1}
+ ]},
+ {title:t2('المستوى 2: Flask','Level 2: Flask'), qs:[
+  {tp:'Flask app', p:t2('أي سطر ينشئ تطبيق Flask بالطريقة الصحيحة؟','Which line creates a Flask app correctly?'), opts:[{c:'app = flask()',l:'py'},{c:'app = Flask(__name__)',l:'py'},{c:'app = Flask.app()',l:'py'},{c:'import app from flask',l:'py'}], ans:1},
+  {tp:'Routes', p:t2('أي Decorator يجعل الدالة home تعمل عند فتح الصفحة الرئيسية "/"؟','Which decorator makes the home function run when someone opens the main page "/"?'), opts:[{c:'@route("/")',l:'py'},{c:'@app.page("/")',l:'py'},{c:'@app.route("/")',l:'py'},{c:'app.route = "/"',l:'py'}], ans:2},
+  {tp:'Routes', p:t2('ماذا يظهر في المتصفح عند فتح الرابط /about؟','What does the browser show when you open /about?'), lang:'py', code:'@app.route("/about")\ndef about():\n    return "<h1>About us</h1>"', opts:[{t:t2('عنوان كبير مكتوب عليه About us','A big heading that says About us')},{t:t2('النص <h1>About us</h1> كما هو','The text <h1>About us</h1> exactly as written')},{t:t2('صفحة خطأ 404','A 404 error page')},{t:t2('صفحة فارغة','An empty page')}], ans:0},
+  {tp:'Templates', p:t2('الدالة render_template("index.html") تبحث عن الملف داخل أي فولدر؟','render_template("index.html") looks for the file inside which folder?'), opts:[{o:'static'},{o:'templates'},{o:'pages'},{o:'html'}], ans:1},
+  {tp:'Static files', p:t2('أين نضع ملف style.css والصور في مشروع Flask؟','Where do we put style.css and images in a Flask project?'), opts:[{o:'templates/'},{o:'app.py'},{o:'static/'},{o:'routes/'}], ans:2},
+  {tp:'HTTP requests', p:t2('فورم تسجيل الدخول يرسل كلمة السر. أي HTTP method هو الأنسب؟','A login form sends a password. Which HTTP method fits best?'), opts:[{o:'GET'},{o:'POST'},{o:'PRINT'},{o:'LOAD'}], ans:1},
+  {tp:'GET & POST', p:t2('أي Route يقبل طلبات GET و POST معًا؟','Which route accepts both GET and POST requests?'), opts:[{c:'@app.route("/login", methods=["GET", "POST"])',l:'py'},{c:'@app.route("/login", method="GET+POST")',l:'py'},{c:'@app.route("/login", ["GET", "POST"])',l:'py'},{c:'@app.post_get("/login")',l:'py'}], ans:0},
+  {tp:'Forms', p:t2('الفورم فيه <input name="username">. أي سطر يقرأ ما كتبه المستخدم بعد الإرسال بـ POST؟','The form has <input name="username">. Which line reads what the user typed after a POST?'), opts:[{c:'username = request.args["username"]',l:'py'},{c:'username = form.request("username")',l:'py'},{c:'username = input("username")',l:'py'},{c:'username = request.form["username"]',l:'py'}], ans:3},
+  {tp:'Jinja templates', p:t2('ملف hi.html فيه <h1>Hello {{ name }}</h1>. ماذا يظهر عند تشغيل هذا السطر؟','hi.html contains <h1>Hello {{ name }}</h1>. What is shown when this line runs?'), lang:'py', code:'return render_template("hi.html", name="Sara")', opts:[{o:'Hello {{ name }}'},{o:'Hello name'},{o:'Hello Sara'},{o:'Sara'}], ans:2},
+  {tp:'SQL', p:t2('أي جملة SQL تجيب كل الصفوف من جدول posts؟','Which SQL statement gets all rows from the posts table?'), opts:[{c:'SELECT * FROM posts;',l:'sql'},{c:'GET ALL posts;',l:'sql'},{c:'INSERT INTO posts;',l:'sql'},{c:'DELETE FROM posts;',l:'sql'}], ans:0}
+ ]}
+ ]},
+
+/* ---------- MOBILE (FLUTTER) ---------- */
+mobile:{
+ name:t2('تطوير تطبيقات الموبايل','Mobile Apps Development'), tool:'Flutter & Dart', tint:'#e3f3fd',
+ levels:[
+ {title:t2('المستوى 1: Dart وأساسيات Flutter','Level 1: Dart & Flutter basics'), qs:[
+  {tp:'main()', p:t2('من أي دالة يبدأ تشغيل أي برنامج Dart؟','Which function does every Dart program start from?'), opts:[{o:'start()'},{o:'main()'},{o:'run()'},{o:'init()'}], ans:1},
+  {tp:'Data types', p:t2('ما نوع البيانات المناسب للقيمة 9.99؟','Which data type fits the value 9.99?'), opts:[{o:'int'},{o:'String'},{o:'double'},{o:'bool'}], ans:2},
+  {tp:'Strings', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'dart', code:'String name = "Omar";\nprint("Hi $name");', opts:[{o:'Hi $name'},{o:'Hi Omar'},{o:'Hi name'},{o:'Error'}], ans:1},
+  {tp:'Lists', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'dart', code:'List<int> nums = [4, 8, 15];\nprint(nums[1]);', opts:[{o:'4'},{o:'8'},{o:'15'},{o:'1'}], ans:1},
+  {tp:'Maps', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'dart', code:'Map<String, int> ages = {"Ali": 12, "Sara": 14};\nprint(ages["Sara"]);', opts:[{o:'12'},{o:'Sara'},{o:'14'},{o:'null'}], ans:2},
+  {tp:'for loop', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'dart', code:'for (int i = 1; i <= 3; i++) {\n  print(i * 2);\n}', opts:[{o:'1\n2\n3'},{o:'2\n4\n6'},{o:'2\n4'},{o:'6'}], ans:1},
+  {tp:'Functions', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'dart', code:'int square(int x) => x * x;\n\nvoid main() {\n  print(square(5));\n}', opts:[{o:'10'},{o:'5'},{o:'x * x'},{o:'25'}], ans:3},
+  {tp:'Classes (OOP)', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'dart', code:'class Dog {\n  String name;\n  Dog(this.name);\n\n  void bark() => print("$name says Woof");\n}\n\nvoid main() {\n  var dog = Dog("Rex");\n  dog.bark();\n}', opts:[{o:'Dog says Woof'},{o:'Rex says Woof'},{o:'$name says Woof'},{o:'Woof'}], ans:1},
+  {tp:'Layout widgets', p:t2('أي Widget يرتّب العناصر التي بداخله فوق بعض (رأسيًا)؟','Which widget places its children one under another (vertically)?'), opts:[{o:'Row'},{o:'Stack'},{o:'Column'},{o:'AppBar'}], ans:2},
+  {tp:'StatefulWidget', p:t2('داخل StatefulWidget، أي دالة نستدعيها حتى تتحدث الشاشة بعد تغيير قيمة counter؟','Inside a StatefulWidget, which method do we call so the screen updates after counter changes?'), opts:[{o:'setState()'},{o:'update()'},{o:'refresh()'},{o:'build()'}], ans:0}
+ ]},
+ {title:t2('المستوى 2: Widgets متقدمة والفورم','Level 2: Advanced widgets & forms'), qs:[
+  {tp:'Buttons', p:t2('أي زر يعرض أيقونة فقط بدون نص؟','Which button shows only an icon, with no text?'), opts:[{o:'ElevatedButton'},{o:'TextButton'},{o:'IconButton'},{o:'OutlinedButton'}], ans:2},
+  {tp:'Button events', p:t2('أي خاصية في ElevatedButton تحدد ماذا يحدث عند الضغط عليه؟','Which ElevatedButton property sets what happens when it is pressed?'), opts:[{o:'onClick'},{o:'onPressed'},{o:'action'},{o:'onChange'}], ans:1},
+  {tp:'Stateless vs Stateful', p:t2('شاشة لا يتغير محتواها أبدًا بعد ظهورها. أي نوع Widget هو الأنسب؟','A screen whose content never changes after it appears. Which kind of widget fits best?'), opts:[{o:'StatelessWidget'},{o:'StatefulWidget'},{o:'FutureBuilder'},{o:'Form'}], ans:0},
+  {tp:'ListView', p:t2('نريد عرض قائمة طويلة من المنشورات يمكن عمل Scroll فيها. أي Widget نستخدم؟','We want a long list of posts the user can scroll. Which widget do we use?'), opts:[{o:'Row'},{o:'Container'},{o:'Stack'},{o:'ListView'}], ans:3},
+  {tp:'Stack', p:t2('نريد كتابة نص فوق صورة (عنصر فوق عنصر). أي Widget نستخدم؟','We want text on top of an image (one widget over another). Which widget do we use?'), opts:[{o:'Column'},{o:'Stack'},{o:'Row'},{o:'Expanded'}], ans:1},
+  {tp:'Padding', p:t2('أي كود يضيف مسافة 16 حول النص من كل الجهات؟','Which code adds 16 pixels of space around the text on every side?'), opts:[{c:'Padding(16, Text("Hi"))',l:'dart'},{c:'Text("Hi", padding: 16)',l:'dart'},{c:'Padding(\n  padding: EdgeInsets.all(16),\n  child: Text("Hi"),\n)',l:'dart'},{c:'Padding(\n  padding: EdgeInsets.only(16),\n  child: Text("Hi"),\n)',l:'dart'}], ans:2},
+  {tp:'Forms', p:t2('أي Widget لإدخال النص له خاصية validator ويعمل داخل Form؟','Which text input widget has a validator property and works inside a Form?'), opts:[{o:'Text'},{o:'TextFormField'},{o:'TextButton'},{o:'RichText'}], ans:1},
+  {tp:'Validation', p:t2('داخل دالة validator، ماذا نرجع (return) عندما يكون الإدخال صحيحًا؟','Inside a validator function, what do we return when the input is valid?'), opts:[{o:'true'},{o:'"OK"'},{o:'false'},{o:'null'}], ans:3},
+  {tp:'App logic (BMI)', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'dart', code:'double weight = 72;\ndouble height = 1.8;\ndouble bmi = weight / (height * height);\nprint(bmi.toStringAsFixed(1));', opts:[{o:'40.0'},{o:'22.2'},{o:'129.6'},{o:'22'}], ans:1},
+  {tp:'Input widgets', p:t2('أي Widget يسمح للمستخدم باختيار عنصر واحد من قائمة منسدلة؟','Which widget lets the user pick one option from a drop-down list?'), opts:[{o:'DropdownButton'},{o:'Checkbox'},{o:'Slider'},{o:'ListView'}], ans:0}
+ ]},
+ {title:t2('المستوى 3: API و State Management وقواعد البيانات','Level 3: APIs, state management & databases'), qs:[
+  {tp:'HTTP', p:t2('التطبيق يريد جلب (قراءة) قائمة منتجات من الـ API. أي HTTP method نستخدم؟','The app wants to fetch (read) a list of products from an API. Which HTTP method do we use?'), opts:[{o:'GET'},{o:'POST'},{o:'DELETE'},{o:'PUT'}], ans:0},
+  {tp:'Status codes', p:t2('أي Status code يعني أن الطلب نجح؟','Which status code means the request succeeded?'), opts:[{o:'404'},{o:'500'},{o:'200'},{o:'301'}], ans:2},
+  {tp:'JSON', p:t2('أي دالة في Dart تحوّل نص JSON القادم من الـ API إلى Map؟','Which Dart function turns the JSON text from an API into a Map?'), opts:[{o:'JSON.parse()'},{o:'jsonDecode()'},{o:'json.load()'},{o:'toMap()'}], ans:1},
+  {tp:'async / await', p:t2('أي كلمة تجعل الكود ينتظر حتى ينتهي الـ Future؟','Which keyword makes the code wait until a Future finishes?'), opts:[{o:'wait'},{o:'async'},{o:'await'},{o:'stop'}], ans:2},
+  {tp:'FutureBuilder', p:t2('ما فائدة FutureBuilder؟','What is FutureBuilder used for?'), opts:[{t:t2('يرسم الشاشة حسب حالة الـ Future: تحميل أو بيانات أو خطأ','Builds the UI based on the Future: loading, data or error')},{t:t2('يرسل البيانات إلى السيرفر','Sends data to the server')},{t:t2('يحفظ البيانات في قاعدة البيانات','Saves data in the database')},{t:t2('ينشئ أزرار جديدة','Creates new buttons')}], ans:0},
+  {tp:'Loading UI', p:t2('أي Widget يُستخدم لعرض علامة التحميل الدوّارة أثناء انتظار البيانات؟','Which widget shows the spinning loading indicator while data is loading?'), opts:[{o:'LinearLayout'},{o:'LoadingText'},{o:'Spinner'},{o:'CircularProgressIndicator'}], ans:3},
+  {tp:'SQL', p:t2('أي أمر SQL يضيف صفًا جديدًا إلى جدول؟','Which SQL command adds a new row to a table?'), opts:[{o:'SELECT'},{o:'INSERT INTO'},{o:'UPDATE'},{o:'DROP'}], ans:1},
+  {tp:'Local database', p:t2('أي Package نستخدمه لقاعدة بيانات SQLite محلية داخل تطبيق Flutter؟','Which package do we use for a local SQLite database in a Flutter app?'), opts:[{o:'dio'},{o:'http'},{o:'sqflite'},{o:'flutter_bloc'}], ans:2},
+  {tp:'Cubit', p:t2('كيف يرسل الـ Cubit حالة (State) جديدة إلى الواجهة؟','How does a Cubit send a new state to the UI?'), opts:[{o:'emit(newState)'},{o:'setState()'},{o:'return newState'},{o:'push(newState)'}], ans:0},
+  {tp:'Bloc', p:t2('في Bloc architecture: الواجهة ترسل ___ إلى الـ Bloc، والـ Bloc يُخرج ___.','In Bloc architecture, the UI sends ___ to the Bloc, and the Bloc outputs ___.'), opts:[{o:'States / Events'},{o:'Widgets / JSON'},{o:'Events / States'},{o:'Requests / Widgets'}], ans:2}
+ ]},
+ {title:t2('المستوى 4: Firebase','Level 4: Firebase'), qs:[
+  {tp:'Setup', p:t2('أي سطر يجب تشغيله داخل main() قبل استخدام أي خدمة من Firebase؟','Which line must run in main() before using any Firebase service?'), opts:[{c:'Firebase.start();',l:'dart'},{c:'await Firebase.initializeApp();',l:'dart'},{c:'FirebaseAuth.login();',l:'dart'},{c:'runApp(Firebase());',l:'dart'}], ans:1},
+  {tp:'Authentication', p:t2('أي دالة تنشئ حسابًا جديدًا بالإيميل وكلمة السر؟','Which method creates a new account with email and password?'), opts:[{o:'signInWithEmailAndPassword'},{o:'createUserWithEmailAndPassword'},{o:'addUser'},{o:'registerEmail'}], ans:1},
+  {tp:'Authentication', p:t2('أي دالة تسجّل خروج المستخدم الحالي؟','Which line signs the current user out?'), opts:[{c:'FirebaseAuth.instance.signOut();',l:'dart'},{c:'FirebaseAuth.instance.delete();',l:'dart'},{c:'FirebaseAuth.logout;',l:'dart'},{c:'Firebase.close();',l:'dart'}], ans:0},
+  {tp:'NoSQL', p:t2('كيف يخزّن Firestore البيانات؟','How does Firestore store data?'), opts:[{t:t2('جداول فيها صفوف وأعمدة','Tables with rows and columns')},{t:t2('Documents داخل Collections','Documents inside collections')},{t:t2('ملفات Excel','Excel files')},{t:t2('نص واحد طويل','One long text')}], ans:1},
+  {tp:'Firestore: Create', p:t2('أي كود يضيف منشورًا جديدًا إلى Collection اسمها posts؟','Which code adds a new post to a collection called posts?'), opts:[{c:'FirebaseFirestore.instance\n    .collection("posts")\n    .get({"title": "Hi"});',l:'dart'},{c:'FirebaseFirestore.instance\n    .collection("posts")\n    .add({"title": "Hi"});',l:'dart'},{c:'FirebaseFirestore.instance\n    .posts\n    .insert("Hi");',l:'dart'},{c:'FirebaseFirestore.instance\n    .collection("posts")\n    .delete({"title": "Hi"});',l:'dart'}], ans:1},
+  {tp:'Firestore: Update', p:t2('نريد تعديل حقل title في منشور موجود بالفعل (id معروف). أي دالة نستخدم؟','We want to change the title field of a post that already exists (we know its id). Which method do we use?'), opts:[{o:'.add()'},{o:'.get()'},{o:'.update()'},{o:'.delete()'}], ans:2},
+  {tp:'Real-time data', p:t2('أي دالة تعطي تحديثات لحظية (Real-time) كلما تغيّرت البيانات؟','Which method gives real-time updates whenever the data changes?'), opts:[{o:'.get()'},{o:'.snapshots()'},{o:'.doc()'},{o:'.add()'}], ans:1},
+  {tp:'Firebase Storage', p:t2('Firebase Storage يُستخدم أساسًا في تخزين ماذا؟','What is Firebase Storage mainly used for?'), opts:[{t:t2('كلمات السر','Passwords')},{t:t2('ملفات مثل الصور والفيديوهات','Files like images and videos')},{t:t2('كود التطبيق','The app code')},{t:t2('إعدادات الشاشة','Screen settings')}], ans:1},
+  {tp:'Security rules', p:t2('ما فائدة Security Rules في Firebase؟','What are Firebase Security Rules for?'), opts:[{t:t2('تحدد مين يقدر يقرأ أو يكتب البيانات','They control who can read or write the data')},{t:t2('تجعل التطبيق أسرع','They make the app faster')},{t:t2('تصمم شكل الشاشة','They design the screen')},{t:t2('ترسل إشعارات','They send notifications')}], ans:0},
+  {tp:'Auth state', p:t2('أي Stream يخبرنا هل المستخدم سجّل دخول أو خرج، حتى نفتح الشاشة المناسبة؟','Which stream tells us whether the user signed in or out, so we can show the right screen?'), opts:[{o:'FirebaseAuth.instance.currentPassword'},{o:'FirebaseAuth.instance.loginList()'},{o:'FirebaseAuth.instance.userStream'},{o:'FirebaseAuth.instance.authStateChanges()'}], ans:3}
+ ]}
+ ]},
+
+/* ---------- GAMES (UNITY & C#) ---------- */
+games:{
+ name:t2('تطوير الألعاب','Games Development'), tool:'Unity & C#', tint:'#ecebfb',
+ levels:[
+ {title:t2('المستوى 1: مقدمة Unity','Level 1: Introduction to Unity'), qs:[
+  {tp:'Unity windows', p:t2('أي نافذة في Unity تعرض قائمة بكل الـ GameObjects الموجودة في المشهد؟','Which Unity window lists every GameObject in the current scene?'), opts:[{o:'Inspector'},{o:'Hierarchy'},{o:'Project'},{o:'Game'}], ans:1},
+  {tp:'Inspector', p:t2('أين نغيّر Position و Rotation و Scale للعنصر المختار؟','Where do we change the Position, Rotation and Scale of the selected object?'), opts:[{o:'Console'},{o:'Project'},{o:'Inspector'},{o:'Hierarchy'}], ans:2},
+  {tp:'Update()', p:t2('أي دالة في السكريبت تعمل مرة واحدة في كل Frame؟','Which script method runs once every frame?'), opts:[{o:'Start()'},{o:'Awake()'},{o:'OnDestroy()'},{o:'Update()'}], ans:3},
+  {tp:'C# variables', p:t2('أي سطر ينشئ متغير speed يمكن تعديله من الـ Inspector؟','Which line creates a speed variable you can edit in the Inspector?'), opts:[{c:'private float speed = 5f;',l:'cs'},{c:'public float speed = 5f;',l:'cs'},{c:'float speed = "5";',l:'cs'},{c:'public speed = 5;',l:'cs'}], ans:1},
+  {tp:'Input', p:t2('أي سطر يتحقق هل اللاعب ضاغط على زر Space؟','Which line checks if the player is holding the Space key?'), opts:[{c:'if (Input.GetKey(KeyCode.Space))',l:'cs'},{c:'if (Input.Space == true)',l:'cs'},{c:'if (Key.Press("Space"))',l:'cs'},{c:'if (KeyCode.Space())',l:'cs'}], ans:0},
+  {tp:'Rigidbody', p:t2('نريد أن تسقط الكرة بالجاذبية. أي Component نضيفه لها؟','We want the ball to fall with gravity. Which component do we add?'), opts:[{o:'Collider'},{o:'Mesh Renderer'},{o:'Rigidbody'},{o:'Light'}], ans:2},
+  {tp:'Colliders', p:t2('أي دالة تعمل تلقائيًا عندما يصطدم هذا العنصر بعنصر آخر؟','Which method runs automatically when this object hits another object?'), opts:[{c:'void OnClick()',l:'cs'},{c:'void OnCollisionEnter(Collision other)',l:'cs'},{c:'void OnHit()',l:'cs'},{c:'void Update()',l:'cs'}], ans:1},
+  {tp:'C# logic', p:t2('ما قيمة score في النهاية؟','What is the final value of score?'), lang:'cs', code:'int score = 0;\n\nfor (int i = 0; i < 3; i++)\n{\n    score += 10;\n}\n\nDebug.Log(score);', opts:[{o:'10'},{o:'3'},{o:'30'},{o:'0'}], ans:2},
+  {tp:'UI', p:t2('نص الـ Score الذي يظهر على الشاشة يجب أن يكون داخل أي عنصر؟','The score text shown on screen must be inside which object?'), opts:[{o:'Canvas'},{o:'Main Camera'},{o:'Directional Light'},{o:'Terrain'}], ans:0},
+  {tp:'Scenes', p:t2('أي سطر ينقل اللاعب إلى مشهد اسمه GameOver؟','Which line moves the player to a scene called GameOver?'), opts:[{c:'Scene.Open("GameOver");',l:'cs'},{c:'Application.Load("GameOver");',l:'cs'},{c:'LoadScene = "GameOver";',l:'cs'},{c:'SceneManager.LoadScene("GameOver");',l:'cs'}], ans:3}
+ ]},
+ {title:t2('المستوى 2: لعبة Tennis ثلاثية الأبعاد','Level 2: 3D Tennis game'), qs:[
+  {tp:'Physics Material', p:t2('ماذا نتحكم فيه باستخدام Physics Material؟','What does a Physics Material control?'), opts:[{t:t2('لون العنصر','The object\'s colour')},{t:t2('ارتداد العنصر واحتكاكه (Bounciness و Friction)','How bouncy and slippery it is (bounciness and friction)')},{t:t2('حجم العنصر','The object\'s size')},{t:t2('صوت العنصر','The object\'s sound')}], ans:1},
+  {tp:'Animator', p:t2('أي Component ينتقل بين الحركات مثل Idle و Run و Hit؟','Which component switches between animations like Idle, Run and Hit?'), opts:[{o:'Animator'},{o:'Rigidbody'},{o:'Audio Source'},{o:'Transform'}], ans:0},
+  {tp:'Animation from code', p:t2('أي سطر يشغّل Trigger اسمه Hit في الـ Animator؟','Which line fires a trigger called Hit in the Animator?'), opts:[{c:'animator.Play = "Hit";',l:'cs'},{c:'animator.Hit();',l:'cs'},{c:'animator.SetTrigger("Hit");',l:'cs'},{c:'Animator.Trigger(Hit);',l:'cs'}], ans:2},
+  {tp:'Trail Renderer', p:t2('ما وظيفة Trail Renderer في لعبة التنس؟','What does a Trail Renderer do in the tennis game?'), opts:[{t:t2('يرسم أثرًا خلف الكرة وهي تتحرك','Draws a trail behind the ball as it moves')},{t:t2('يحسب النقاط','Counts the score')},{t:t2('يحرك الكاميرا','Moves the camera')},{t:t2('يشغل الموسيقى','Plays music')}], ans:0},
+  {tp:'Forces', p:t2('أي سطر يدفع الكرة للأمام بقوة باستخدام الـ Rigidbody المسمى rb؟','Which line pushes the ball forward with force using the Rigidbody rb?'), opts:[{c:'rb.Push(10);',l:'cs'},{c:'rb.AddForce(Vector3.forward * 10, ForceMode.Impulse);',l:'cs'},{c:'transform.forward = 10;',l:'cs'},{c:'rb.velocity = "forward";',l:'cs'}], ans:1},
+  {tp:'Vector3', p:t2('ما قيمة c؟','What is the value of c?'), lang:'cs', code:'Vector3 a = new Vector3(1, 2, 3);\nVector3 b = new Vector3(2, 0, 1);\nVector3 c = a + b;', opts:[{o:'(3, 2, 4)'},{o:'(2, 0, 3)'},{o:'(1, 2, 3, 2, 0, 1)'},{o:'9'}], ans:0},
+  {tp:'Time.deltaTime', p:t2('لماذا نضرب السرعة في Time.deltaTime داخل Update()؟','Why do we multiply speed by Time.deltaTime inside Update()?'), opts:[{t:t2('حتى تكون الحركة بنفس السرعة على أي جهاز مهما كان عدد الـ Frames','So movement is the same speed on any device, whatever the frame rate')},{t:t2('حتى تتوقف اللعبة','To pause the game')},{t:t2('حتى تصبح الحركة عشوائية','To make movement random')},{t:t2('حتى يظهر الوقت على الشاشة','To show the time on screen')}], ans:0},
+  {tp:'Tags', p:t2('أي سطر يتحقق هل العنصر الذي اصطدمنا به عليه Tag اسمه Player؟','Which line checks whether the object we hit has the tag Player?'), opts:[{c:'if (other.name == Player)',l:'cs'},{c:'if (other.tag = "Player")',l:'cs'},{c:'if (other.gameObject.CompareTag("Player"))',l:'cs'},{c:'if (Player.Tag())',l:'cs'}], ans:2},
+  {tp:'GetComponent', p:t2('أي سطر يجيب الـ Rigidbody الموجود على نفس العنصر؟','Which line gets the Rigidbody attached to the same object?'), opts:[{c:'rb = Rigidbody.Find();',l:'cs'},{c:'rb = new Rigidbody();',l:'cs'},{c:'rb = gameObject.Rigidbody;',l:'cs'},{c:'rb = GetComponent<Rigidbody>();',l:'cs'}], ans:3},
+  {tp:'Score UI', p:t2('ما النص الذي سيظهر في scoreText؟','What text will scoreText show?'), lang:'cs', code:'int playerScore = 15;\nscoreText.text = "Score: " + playerScore;', opts:[{o:'Score: playerScore'},{o:'Score: 15'},{o:'15'},{o:'"Score: " + 15'}], ans:1}
+ ]},
+ {title:t2('المستوى 3: لعبة 2D','Level 3: 2D game'), qs:[
+  {tp:'Tilemap', p:t2('ما فائدة Tilemap؟','What is a Tilemap used for?'), opts:[{t:t2('رسم المستوى (Level) من مربعات صغيرة متكررة','Painting the level from small repeated tiles')},{t:t2('تشغيل الأصوات','Playing sounds')},{t:t2('حفظ اللعبة','Saving the game')},{t:t2('التحكم في الكاميرا','Controlling the camera')}], ans:0},
+  {tp:'Sorting Layers', p:t2('الخلفية تظهر فوق اللاعب بالغلط. ماذا نستخدم لنتحكم في ترتيب الرسم (مين قدام مين)؟','The background shows on top of the player by mistake. What controls the drawing order (who is in front)?'), opts:[{o:'Rigidbody 2D'},{o:'Sorting Layers'},{o:'Box Collider 2D'},{o:'Audio Source'}], ans:1},
+  {tp:'2D physics', p:t2('أي Component يعطي جاذبية وفيزياء لشخصية 2D؟','Which component gives gravity and physics to a 2D character?'), opts:[{o:'Rigidbody'},{o:'CharacterController'},{o:'Rigidbody2D'},{o:'Transform'}], ans:2},
+  {tp:'SerializeField', p:t2('ماذا يفعل [SerializeField] قبل متغير private؟','What does [SerializeField] do before a private variable?'), lang:'cs', code:'[SerializeField] private float speed = 5f;', opts:[{t:t2('يجعل المتغير public لكل السكريبتات','Makes it public to every script')},{t:t2('يحذف المتغير','Deletes the variable')},{t:t2('يُظهر المتغير في الـ Inspector مع بقائه private','Shows it in the Inspector while it stays private')},{t:t2('يجعل قيمته ثابتة لا تتغير','Makes its value constant')}], ans:2},
+  {tp:'Jump', p:t2('أي سطر يجعل اللاعب يقفز لأعلى مع الحفاظ على حركته الأفقية؟','Which line makes the player jump up while keeping its sideways movement?'), opts:[{c:'rb.velocity = new Vector2(rb.velocity.x, jumpForce);',l:'cs'},{c:'rb.velocity = new Vector2(jumpForce, 0);',l:'cs'},{c:'transform.position = jumpForce;',l:'cs'},{c:'rb.gravityScale = jumpForce;',l:'cs'}], ans:0},
+  {tp:'Flip', p:t2('أي سطر يجعل صورة اللاعب تنظر لليسار؟','Which line makes the player sprite face left?'), opts:[{c:'transform.left = true;',l:'cs'},{c:'spriteRenderer.color = Color.left;',l:'cs'},{c:'rb.rotation = "left";',l:'cs'},{c:'spriteRenderer.flipX = true;',l:'cs'}], ans:3},
+  {tp:'Cinemachine', p:t2('ما فائدة Cinemachine في اللعبة؟','What is Cinemachine used for in the game?'), opts:[{t:t2('كاميرا تتبع اللاعب بشكل ناعم','A camera that follows the player smoothly')},{t:t2('رسم الشخصيات','Drawing the characters')},{t:t2('عمل قوائم Pause','Making pause menus')},{t:t2('إضافة الأعداء','Adding enemies')}], ans:0},
+  {tp:'Pause', p:t2('أي سطر يوقف اللعبة مؤقتًا (Pause)؟','Which line pauses the game?'), opts:[{c:'Time.timeScale = 1;',l:'cs'},{c:'Time.timeScale = 0;',l:'cs'},{c:'Game.Stop();',l:'cs'},{c:'Application.Quit();',l:'cs'}], ans:1},
+  {tp:'Health system', p:t2('اللاعب أخذ ضرر مرتين بـ TakeDamage(1). كم تصبح قيمة health؟','The player takes damage twice with TakeDamage(1). What is health now?'), lang:'cs', code:'int health = 3;\n\nvoid TakeDamage(int amount)\n{\n    health -= amount;\n    if (health <= 0)\n    {\n        Die();\n    }\n}', opts:[{o:'3'},{o:'2'},{o:'1'},{o:'0'}], ans:2},
+  {tp:'Prefabs', p:t2('ما هو الـ Prefab؟','What is a Prefab?'), opts:[{t:t2('نوع من الأصوات','A kind of sound')},{t:t2('مشهد جديد','A new scene')},{t:t2('خط للكتابة','A font')},{t:t2('عنصر محفوظ كقالب يمكن استخدامه أكثر من مرة','A saved object template you can reuse many times')}], ans:3}
+ ]},
+ {title:t2('المستوى 4: لعبة Survival ثلاثية الأبعاد','Level 4: 3D Survival game'), qs:[
+  {tp:'Asset Store', p:t2('ما فائدة Unity Asset Store؟','What is the Unity Asset Store for?'), opts:[{t:t2('تحميل عناصر جاهزة مثل الشخصيات والأسلحة والبيئات','Downloading ready-made assets like characters, weapons and environments')},{t:t2('نشر اللعبة على المتجر','Publishing the game to app stores')},{t:t2('كتابة السكريبتات تلقائيًا','Writing scripts automatically')},{t:t2('شراء أجهزة','Buying devices')}], ans:0},
+  {tp:'Input System', p:t2('في Input System الجديد، ماذا نعرّف داخل Input Actions؟','In the new Input System, what do we define inside Input Actions?'), opts:[{t:t2('ألوان الأزرار على الشاشة','Button colours on screen')},{t:t2('أفعال مثل Jump و Shoot ونربطها بأزرار الكيبورد أو الذراع','Actions like Jump and Shoot, mapped to keyboard or gamepad buttons')},{t:t2('أصوات اللعبة','Game sounds')},{t:t2('مراحل اللعبة','Game levels')}], ans:1},
+  {tp:'Raycast', p:t2('أي دالة نستخدمها لنعرف السلاح موجّه على أي عنصر (ماذا أصابت الطلقة)؟','Which method tells us what the gun is pointing at (what the shot hits)?'), opts:[{o:'Physics.Raycast'},{o:'Debug.Log'},{o:'Instantiate'},{o:'GetComponent'}], ans:0},
+  {tp:'Weapon logic', p:t2('تم استدعاء Shoot() أربع مرات. ماذا يظهر في الـ Console؟','Shoot() is called four times. What appears in the Console?'), lang:'cs', code:'int ammo = 3;\n\nvoid Shoot()\n{\n    if (ammo > 0)\n    {\n        ammo--;\n        Debug.Log("Bang");\n    }\n    else\n    {\n        Debug.Log("Reload!");\n    }\n}', opts:[{o:'Bang\nBang\nBang\nBang'},{o:'Bang\nBang\nBang\nReload!'},{o:'Reload!\nBang\nBang\nBang'},{o:'Bang\nBang\nReload!\nReload!'}], ans:1},
+  {tp:'Zombie AI', p:t2('أي Component يحرّك الزومبي نحو اللاعب ويتفادى الجدران تلقائيًا؟','Which component moves the zombie toward the player and walks around walls automatically?'), opts:[{o:'Rigidbody'},{o:'Animator'},{o:'NavMeshAgent'},{o:'Canvas'}], ans:2},
+  {tp:'Zombie AI', p:t2('أي سطر يجعل الـ NavMeshAgent يمشي نحو مكان اللاعب؟','Which line makes the NavMeshAgent walk to the player?'), opts:[{c:'agent.MoveTo = player;',l:'cs'},{c:'agent.Follow("player");',l:'cs'},{c:'agent.position = player;',l:'cs'},{c:'agent.SetDestination(player.position);',l:'cs'}], ans:3},
+  {tp:'Health bar', p:t2('أي عنصر UI يُستخدم عادةً لعمل شريط الصحة (Health Bar)؟','Which UI element is usually used to make a health bar?'), opts:[{o:'Slider'},{o:'Button'},{o:'Toggle'},{o:'Input Field'}], ans:0},
+  {tp:'Spawning', p:t2('أي سطر يصنع زومبي جديد من الـ Prefab عند نقطة spawnPoint؟','Which line creates a new zombie from its prefab at spawnPoint?'), opts:[{c:'new zombiePrefab(spawnPoint);',l:'cs'},{c:'Instantiate(zombiePrefab, spawnPoint.position, Quaternion.identity);',l:'cs'},{c:'zombiePrefab.Spawn();',l:'cs'},{c:'Create(zombiePrefab);',l:'cs'}], ans:1},
+  {tp:'Destroy', p:t2('ماذا يفعل هذا السطر بعد موت الزومبي؟','What does this line do after the zombie dies?'), lang:'cs', code:'Destroy(gameObject, 2f);', opts:[{t:t2('يحذف الزومبي فورًا','Removes the zombie immediately')},{t:t2('يحذف الزومبي بعد 2 ثانية','Removes the zombie after 2 seconds')},{t:t2('يصنع زومبي اثنين','Creates two zombies')},{t:t2('يخفي الزومبي لمدة 2 ثانية ثم يرجعه','Hides the zombie for 2 seconds, then brings it back')}], ans:1},
+  {tp:'Audio', p:t2('أي Component يشغّل صوت إطلاق النار؟','Which component plays the gunshot sound?'), opts:[{o:'Audio Listener'},{o:'Animator'},{o:'Audio Source'},{o:'Light'}], ans:2}
+ ]}
+ ]},
+
+/* ---------- ARTIFICIAL INTELLIGENCE ---------- */
+ai:{
+ name:t2('الذكاء الاصطناعي وتعلم الآلة','Artificial Intelligence & ML'), tool:'Python', tint:'#e6f6ee',
+ levels:[
+ {title:t2('المستوى 1: أساسيات Python لتعلم الآلة','Level 1: Python foundations for ML'), qs:[
+  {tp:'Types of ML', p:t2('نموذج يتوقع سعر شقة (رقم). هذه مشكلة من أي نوع؟','A model predicts the price of an apartment (a number). What type of problem is this?'), opts:[{o:'Classification'},{o:'Regression'},{o:'Clustering'}], ans:1},
+  {tp:'Types of ML', p:t2('نريد تقسيم العملاء إلى مجموعات متشابهة بدون أن نعرف المجموعات مسبقًا. أي نوع نستخدم؟','We want to split customers into similar groups without knowing the groups in advance. Which type is this?'), opts:[{o:'Regression'},{o:'Classification'},{o:'Clustering'}], ans:2},
+  {tp:'String methods', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'py', code:'name = "python"\nprint(name.upper())', opts:[{o:'python'},{o:'PYTHON'},{o:'Python'},{o:'NAME'}], ans:1},
+  {tp:'List methods', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'py', code:'nums = [3, 1, 2]\nnums.append(5)\nnums.sort()\nprint(nums)', opts:[{o:'[3, 1, 2, 5]'},{o:'[5, 3, 2, 1]'},{o:'[1, 2, 3, 5]'},{o:'[1, 2, 3]'}], ans:2},
+  {tp:'Sets', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'py', code:'numbers = {1, 2, 2, 3, 3}\nprint(len(numbers))', opts:[{o:'5'},{o:'3'},{o:'2'},{o:'Error'}], ans:1},
+  {tp:'Functions', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'py', code:'def area(width, height):\n    return width * height\n\n\nprint(area(3, 4))', opts:[{o:'7'},{o:'34'},{o:'12'},{o:'width * height'}], ans:2},
+  {tp:'NumPy slicing', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'py', code:'import numpy as np\n\nscores = np.array([10, 20, 30, 40, 50])\nprint(scores[1:4])', opts:[{o:'[10 20 30 40]'},{o:'[20 30 40]'},{o:'[20 30 40 50]'},{o:'[10 20 30]'}], ans:1},
+  {tp:'NumPy reshape', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'py', code:'import numpy as np\n\nmatrix = np.arange(6).reshape(2, 3)\nprint(matrix.shape)', opts:[{o:'(3, 2)'},{o:'(6,)'},{o:'6'},{o:'(2, 3)'}], ans:3},
+  {tp:'Vectors: dot product', p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), lang:'py', code:'import numpy as np\n\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\nprint(np.dot(a, b))', opts:[{o:'32'},{o:'[4 10 18]'},{o:'21'},{o:'[5 7 9]'}], ans:0},
+  {tp:'Probability', p:t2('رمينا حجر نرد عادي (1 إلى 6). ما احتمال ظهور رقم زوجي؟','We roll a normal die (1 to 6). What is the probability of an even number?'), opts:[{o:'1/6'},{o:'1/3'},{o:'1/2'},{o:'2/3'}], ans:2}
+ ]},
+ {title:t2('المستوى 2: تحليل البيانات والرسوم البيانية','Level 2: Data analysis & visualization'), qs:[
+  {tp:'Pandas', p:t2('أي كائن في Pandas يمثل جدولًا فيه صفوف وأعمدة؟','Which Pandas object is a table with rows and columns?'), opts:[{o:'Series'},{o:'DataFrame'},{o:'List'},{o:'Array'}], ans:1},
+  {tp:'Missing values', p:t2('أي سطر يحسب عدد القيم الناقصة (Missing) في كل عمود؟','Which line counts the missing values in each column?'), opts:[{c:'df.isna().sum()',l:'py'},{c:'df.count_missing()',l:'py'},{c:'df.dropna()',l:'py'},{c:'df.info().sum()',l:'py'}], ans:0},
+  {tp:'fillna()', p:t2('ماذا يفعل هذا السطر؟','What does this line do?'), lang:'py', code:'df["age"] = df["age"].fillna(df["age"].mean())', opts:[{t:t2('يحذف الصفوف التي فيها age ناقص','Deletes rows where age is missing')},{t:t2('يحسب المتوسط فقط ويطبعه','Only calculates and prints the mean')},{t:t2('يملأ قيم age الناقصة بمتوسط الأعمار','Fills missing age values with the average age')},{t:t2('يحذف عمود age','Deletes the age column')}], ans:2},
+  {tp:'iloc', p:t2('ماذا يُرجع df.iloc[0]؟','What does df.iloc[0] return?'), opts:[{t:t2('أول عمود','The first column')},{t:t2('أول صف','The first row')},{t:t2('عدد الصفوف','The number of rows')},{t:t2('آخر صف','The last row')}], ans:1},
+  {tp:'Filtering', p:t2('ماذا يُرجع هذا الكود؟','What does this code return?'), lang:'py', code:'df[df["score"] > 80]', opts:[{t:t2('كل الصفوف التي فيها score أكبر من 80','All rows where score is greater than 80')},{t:t2('عمود score فقط','Only the score column')},{t:t2('True أو False فقط','Only True or False')},{t:t2('عدد الطلاب','The number of students')}], ans:0},
+  {tp:'groupby()', p:t2('ماذا يحسب هذا الكود؟','What does this code calculate?'), lang:'py', code:'df.groupby("city")["sales"].sum()', opts:[{t:t2('عدد المدن','The number of cities')},{t:t2('إجمالي كل المبيعات في رقم واحد','The total of all sales as one number')},{t:t2('أكبر مدينة','The biggest city')},{t:t2('إجمالي المبيعات لكل مدينة','The total sales for each city')}], ans:3},
+  {tp:'Charts', p:t2('نريد أن نرى توزيع أعمار الطلاب (كم طالب في كل فئة عمرية). أي رسم هو الأنسب؟','We want to see how students\' ages are spread out (how many in each age range). Which chart fits best?'), opts:[{o:'Pie chart'},{o:'Line plot'},{o:'Histogram'},{o:'Scatter plot'}], ans:2},
+  {tp:'Seaborn', p:t2('أي رسم في Seaborn يعرض الـ Correlation بين كل الأعمدة الرقمية بالألوان؟','Which Seaborn chart shows the correlation between all numeric columns using colours?'), opts:[{c:'sns.countplot(...)',l:'py'},{c:'sns.heatmap(df.corr(numeric_only=True), annot=True)',l:'py'},{c:'sns.lineplot(...)',l:'py'},{c:'plt.pie(...)',l:'py'}], ans:1},
+  {tp:'Encoding', p:t2('عمود color فيه Red و Green و Blue. أي طريقة تحوله إلى 3 أعمدة قيمها 0 أو 1؟','The color column has Red, Green and Blue. Which method turns it into 3 columns of 0s and 1s?'), opts:[{o:'Label Encoding'},{o:'Normalization'},{o:'Standardization'},{o:'One-Hot Encoding'}], ans:3},
+  {tp:'Normalization', p:t2('باستخدام Min-Max Normalization، أقل قيمة 0 وأكبر قيمة 200. ما القيمة الجديدة للرقم 50؟','With Min-Max normalization, the min is 0 and the max is 200. What does 50 become?'), opts:[{o:'50'},{o:'0.5'},{o:'0.25'},{o:'4'}], ans:2}
+ ]},
+ {title:t2('المستوى 3: نماذج تعلم الآلة والتصنيف','Level 3: ML modeling & classification'), qs:[
+  {tp:'Supervised learning', p:t2('ما معنى Supervised Learning؟','What does supervised learning mean?'), opts:[{t:t2('التدريب على بيانات معها الإجابات الصحيحة (Labels)','Training on data that comes with the correct answers (labels)')},{t:t2('التدريب بدون أي بيانات','Training without any data')},{t:t2('تقسيم البيانات لمجموعات بدون Labels','Grouping data without labels')},{t:t2('برمجة كل قاعدة بإيدك','Writing every rule by hand')}], ans:0},
+  {tp:'Overfitting', p:t2('نموذج دقته 99% على بيانات التدريب و60% على بيانات جديدة. هذه مشكلة؟','A model scores 99% on training data but 60% on new data. What is the problem?'), opts:[{o:'Underfitting'},{o:'Overfitting'},{o:'Clustering'},{o:'Normalization'}], ans:1},
+  {tp:'Linear regression', p:t2('معادلة الخط الأفضل هي y = 2x + 1. ما قيمة y عندما x = 3؟','The best fit line is y = 2x + 1. What is y when x = 3?'), opts:[{o:'6'},{o:'5'},{o:'7'},{o:'9'}], ans:2},
+  {tp:'Learning rate', p:t2('في Gradient Descent، ماذا يحدث غالبًا لو كان الـ Learning Rate كبيرًا جدًا؟','In gradient descent, what usually happens if the learning rate is far too big?'), opts:[{t:t2('يتعلم النموذج ببطء شديد','The model learns very slowly')},{t:t2('يتخطى أفضل نقطة ولا يستقر (Overshoot)','It jumps past the best point and never settles')},{t:t2('يصبح النموذج مثاليًا دائمًا','The model is always perfect')},{t:t2('لا يتغير أي شيء','Nothing changes')}], ans:1},
+  {tp:'Train / test split', p:t2('ما نسبة البيانات التي ستذهب لاختبار النموذج (Test)؟','What share of the data goes to testing the model?'), lang:'py', code:'X_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)', opts:[{o:'20%'},{o:'80%'},{o:'2%'},{o:'42%'}], ans:0},
+  {tp:'Scikit-learn', p:t2('أي سطر يدرّب (Train) النموذج؟','Which line trains the model?'), opts:[{c:'model.predict(X_train)',l:'py'},{c:'model.score(X_test, y_test)',l:'py'},{c:'model = LogisticRegression()',l:'py'},{c:'model.fit(X_train, y_train)',l:'py'}], ans:3},
+  {tp:'Logistic regression', p:t2('Logistic Regression يُستخدم أساسًا في أي نوع من المشاكل؟','What kind of problem is logistic regression mainly used for?'), opts:[{t:t2('Classification (مثل: هل الإيميل Spam أم لا)','Classification (e.g. is this email spam or not?)')},{t:t2('رسم الصور','Drawing images')},{t:t2('Clustering بدون Labels','Clustering without labels')},{t:t2('ترتيب القوائم','Sorting lists')}], ans:0},
+  {tp:'KNN', p:t2('باستخدام KNN و k = 3، أقرب 3 نقاط لنقطة جديدة هم: cat و dog و cat. ماذا سيتوقع النموذج؟','Using KNN with k = 3, the 3 nearest points to a new point are: cat, dog, cat. What will the model predict?'), opts:[{o:'dog'},{o:'cat'},{t:t2('لا يمكن التوقع','It cannot predict')},{o:'cat, dog'}], ans:1},
+  {tp:'Evaluation metrics', p:t2('من 100 توقع: 40 TP و 45 TN و 5 FP و 10 FN. ما الـ Accuracy؟','Out of 100 predictions: 40 TP, 45 TN, 5 FP and 10 FN. What is the accuracy?'), opts:[{o:'40%'},{o:'45%'},{o:'85%'},{o:'90%'}], ans:2},
+  {tp:'Imbalanced data', p:t2('في البيانات 95 شخص سليم و 5 مرضى. نموذج يقول دائمًا «سليم». ما الـ Accuracy الخاصة به؟','The data has 95 healthy people and 5 sick people. A model always says "healthy". What is its accuracy?'), opts:[{o:'5%'},{o:'50%'},{o:'100%'},{o:'95%'}], ans:3}
+ ]},
+ {title:t2('المستوى 4: تعلم آلة متقدم','Level 4: Advanced ML & optimization'), qs:[
+  {tp:'Regularization', p:t2('ما الهدف الأساسي من Regularization مثل Ridge و Lasso؟','What is the main goal of regularization such as Ridge and Lasso?'), opts:[{t:t2('زيادة عدد البيانات','Getting more data')},{t:t2('تقليل الـ Overfitting عن طريق معاقبة الأوزان الكبيرة','Reducing overfitting by penalising large weights')},{t:t2('رسم البيانات','Plotting the data')},{t:t2('تسريع تحميل الملفات','Loading files faster')}], ans:1},
+  {tp:'SVM', p:t2('ماذا يحاول SVM أن يجد؟','What does SVM try to find?'), opts:[{t:t2('الحد الفاصل بين الفئات بأكبر هامش (Margin) ممكن','The boundary between classes with the widest possible margin')},{t:t2('متوسط كل الأعمدة','The average of every column')},{t:t2('أقرب جار فقط','Only the nearest neighbour')},{t:t2('أكبر قيمة في البيانات','The biggest value in the data')}], ans:0},
+  {tp:'Decision tree', p:t2('كيف يتخذ Decision Tree قراره؟','How does a decision tree make its decision?'), opts:[{t:t2('يرسم خطًا مستقيمًا واحدًا','It draws one straight line')},{t:t2('يختار عشوائيًا','It picks at random')},{t:t2('يسأل أسئلة متتالية على الـ Features (مثل: هل العمر > 12؟)','It asks a series of questions about the features (e.g. is age > 12?)')},{t:t2('يحسب احتمال كل كلمة','It computes the probability of every word')}], ans:2},
+  {tp:'Random forest', p:t2('ما هو Random Forest؟','What is a random forest?'), opts:[{t:t2('شجرة قرار واحدة كبيرة جدًا','One very large decision tree')},{t:t2('رسم بياني للغابات','A chart of forests')},{t:t2('نوع من Clustering','A type of clustering')},{t:t2('مجموعة أشجار قرار كثيرة تصوّت على النتيجة','Many decision trees that vote on the answer')}], ans:3},
+  {tp:'Unsupervised learning', p:t2('في Unsupervised Learning، البيانات تكون؟','In unsupervised learning, the data is:'), opts:[{t:t2('بدون Labels (بدون إجابات صحيحة)','Without labels (no correct answers)')},{t:t2('معها Labels دائمًا','Always labelled')},{t:t2('صور فقط','Images only')},{t:t2('رقم واحد فقط','Just one number')}], ans:0},
+  {tp:'PCA', p:t2('ما فائدة PCA؟','What is PCA used for?'), opts:[{t:t2('زيادة عدد الأعمدة','Adding more columns')},{t:t2('تقليل عدد الـ Features مع الحفاظ على أغلب المعلومات','Reducing the number of features while keeping most of the information')},{t:t2('ملء القيم الناقصة','Filling missing values')},{t:t2('تقسيم البيانات Train و Test','Splitting data into train and test')}], ans:1},
+  {tp:'K-Means', p:t2('ماذا يفعل هذا الكود؟','What does this code do?'), lang:'py', code:'from sklearn.cluster import KMeans\n\nkmeans = KMeans(n_clusters=3, random_state=0)\nlabels = kmeans.fit_predict(X)', opts:[{t:t2('يتوقع 3 أرقام','Predicts 3 numbers')},{t:t2('يحذف 3 أعمدة','Deletes 3 columns')},{t:t2('يقسم البيانات إلى 3 مجموعات (Clusters)','Splits the data into 3 groups (clusters)')},{t:t2('يدرب 3 أشجار قرار','Trains 3 decision trees')}], ans:2},
+  {tp:'K-Means', p:t2('في كل خطوة من K-Means، كل نقطة تنضم إلى أي مجموعة؟','In each K-Means step, which cluster does every point join?'), opts:[{t:t2('مجموعة عشوائية','A random cluster')},{t:t2('المجموعة الأكبر','The biggest cluster')},{t:t2('المجموعة رقم 1 دائمًا','Always cluster 1')},{t:t2('المجموعة التي مركزها (Centroid) هو الأقرب لها','The cluster whose centroid is closest to it')}], ans:3},
+  {tp:'Neural networks', p:t2('Neuron له inputs = [1, 2] و weights = [0.5, 1] و bias = 1. ما قيمة weighted sum + bias (قبل الـ Activation)؟','A neuron has inputs [1, 2], weights [0.5, 1] and bias 1. What is the weighted sum + bias (before activation)?'), opts:[{o:'2.5'},{o:'3.5'},{o:'4'},{o:'1.5'}], ans:1},
+  {tp:'ML workflow', p:t2('ما الترتيب الصحيح لخطوات مشروع تعلم آلة؟','What is the right order for the steps of an ML project?'), opts:[{t:t2('تقييم ← تدريب ← تنظيف البيانات','Evaluate → train → clean the data')},{t:t2('تدريب ← تنظيف البيانات ← تقييم','Train → clean the data → evaluate')},{t:t2('تنظيف وتجهيز البيانات ← تدريب ← تقييم','Clean and prepare the data → train → evaluate')},{t:t2('تقييم فقط','Evaluate only')}], ans:2}
+ ]}
+ ]}
+
+};
+const ORDER = ['web','mobile','games','ai'];
+const ICON = {
+  web:'<svg viewBox="0 0 32 32"><path d="M11 9l-7 7 7 7" fill="none" stroke="#F7B500" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 9l7 7-7 7" fill="none" stroke="#27AAE1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 6l-4 20" stroke="#3B3B3B" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  mobile:'<svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3" fill="none" stroke="#027DFD" stroke-width="2.6"/><path d="M14 25h4" stroke="#027DFD" stroke-width="2.6" stroke-linecap="round"/><path d="M13 9l6 0M13 13h6" stroke="#54C5F8" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  games:'<svg viewBox="0 0 32 32"><rect x="3" y="10" width="26" height="14" rx="7" fill="none" stroke="#6C5CE7" stroke-width="2.6"/><path d="M10 14v6M7 17h6" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="15.5" r="1.7" fill="#3B3B3B"/><circle cx="24" cy="19" r="1.7" fill="#3B3B3B"/></svg>',
+  ai:'<svg viewBox="0 0 32 32"><g stroke="#1fa463" stroke-width="2"><path d="M8 8l8 8M8 24l8-8M16 16h9M8 8v16"/></g><circle cx="8" cy="8" r="3.2" fill="#1fa463"/><circle cx="8" cy="24" r="3.2" fill="#1fa463"/><circle cx="16" cy="16" r="3.2" fill="#27AAE1"/><circle cx="25" cy="16" r="3.2" fill="#F7B500"/></svg>'
+};
+const T = {
+ ar:{title:'امتحان تحديد المستوى <span>للمسارات المتقدمة</span>', sub:'4 مسارات، وكل مستوى له امتحان قصير من 10 أسئلة على الأساسيات فقط. اختار المسار والمستوى اللي عايز تمتحنه، وتقدر تمتحن أكتر من مستوى.',
+   facts:['من 10 إلى 15 سنة','10 أسئلة لكل مستوى','14 مستوى'], basic:'← امتحان تحديد المستوى الأساسي', levels:n=>`${n} مستويات`, newAll:'مسح كل الإجابات والبدء من جديد',
+   notStarted:'لم يبدأ', inProg:(a)=>`جارٍ الحل · ${a} من 10`, doneSt:(s)=>`انتهى · ${s} من 10`, start:'ابدأ', cont:'كمّل', view:'النتيجة', retake:'إعادة',
+   q:'سؤال', of:'من', prev:'السابق', next:'التالي', finish:'تسليم الامتحان', home:'الرئيسية', sure:'تسليم الامتحان؟', left:n=>n?`لسه فيه ${n} سؤال من غير إجابة.`:'جاوبت على كل الأسئلة.', yes:'سلّم', no:'رجوع',
+   resetSure:'البدء من جديد؟', resetP:'هيتم مسح إجابات ونتائج كل المستويات من الجهاز ده.', resetYes:'امسح وابدأ', retakeSure:'إعادة هذا المستوى؟', retakeP:'هيتم مسح إجابات هذا المستوى فقط.',
+   resT:'نتيجتك', time:'الوقت', strong:'ما يعرفه الطالب وما يحتاج تعلّمه', review:'مراجعة الإجابات (للمدرّس)', none:'بدون إجابة', nextLv:n=>`المستوى التالي: ${n}`, backHome:'الرجوع للرئيسية',
+   lv:[['مبتدئ في هذا المستوى','يبدأ هذا المستوى من البداية.'],['أساسيات جزئية','يبدأ هذا المستوى مع تسريع في الأجزاء التي يعرفها.'],['أساسيات جيدة','مراجعة سريعة ثم يكمل هذا المستوى.'],['متمكن من أساسيات هذا المستوى','جاهز للمستوى التالي.']],
+   tips:'نصيحة: اقرأ السؤال كويس واختار إجابة واحدة. تقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم.'},
+ en:{title:'Placement Test · <span>Advanced Tracks</span>', sub:'4 tracks. Every level has a short 10-question test on the basics only. Choose the track and level to test, and take as many levels as you like.',
+   facts:['Ages 10–15','10 questions per level','14 levels'], basic:'← Basic placement test', levels:n=>`${n} levels`, newAll:'Clear all answers and start over',
+   notStarted:'Not started', inProg:(a)=>`In progress · ${a} of 10`, doneSt:(s)=>`Finished · ${s} of 10`, start:'Start', cont:'Continue', view:'Result', retake:'Retake',
+   q:'Question', of:'of', prev:'Previous', next:'Next', finish:'Submit exam', home:'Home', sure:'Submit the exam?', left:n=>n?`${n} question(s) still unanswered.`:'You answered every question.', yes:'Submit', no:'Back',
+   resetSure:'Start over?', resetP:'This clears the answers and results of every level on this device.', resetYes:'Clear and start', retakeSure:'Retake this level?', retakeP:'Only this level\'s answers will be cleared.',
+   resT:'Your result', time:'Time', strong:'What the student knows and what to learn', review:'Answer review (for the teacher)', none:'No answer', nextLv:n=>`Next level: ${n}`, backHome:'Back to home',
+   lv:[['New to this level','Starts this level from the beginning.'],['Some basics','Starts this level, moving faster through what they know.'],['Good basics','Quick review, then continues this level.'],['Strong basics for this level','Ready for the next level.']],
+   tips:'Tip: read each question carefully and choose one answer. You can go back and change any answer before you submit.'}
+};
+const LVC = ['#e2493f','#f0a400','#27AAE1','#1fa463'];
+
+/* ---------- State ---------- */
+const $ = id => document.getElementById(id);
+const KEY = '3c-adv-placement-v1';
+let S = {lang:'en', ex:{}};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ex) S = s; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = () => T[S.lang];
+const tx = o => o == null ? '' : (typeof o === 'string' ? o : o[S.lang]);
+const level = sc => sc >= 9 ? 3 : sc >= 7 ? 2 : sc >= 4 ? 1 : 0;
+const parse = id => { const m = /^([a-z]+)-(\d)$/.exec(id || ''); if (!m || !TR[m[1]] || !TR[m[1]].levels[+m[2]-1]) return null; return {t:m[1], n:+m[2], tr:TR[m[1]], lvl:TR[m[1]].levels[+m[2]-1]}; };
+let timer = null, curEx = null;
+
+/* ---------- Syntax highlight ---------- */
+const KW = {
+  js:'let|const|var|if|else|for|while|function|return|new|true|false|null|undefined|of|in',
+  py:'def|return|if|elif|else|for|in|while|and|or|not|True|False|None|import|from|as',
+  dart:'void|int|double|String|bool|var|final|const|class|return|if|else|for|while|true|false|null|this|List|Map|async|await',
+  cs:'void|int|float|bool|string|public|private|class|return|if|else|for|while|new|true|false|null',
+  sql:'SELECT|FROM|INSERT|INTO|DELETE|UPDATE|WHERE|VALUES'
+};
+function hlHtml(src){
+  return src.split(/(<[^>]+>)/).map(part => {
+    if (!part.startsWith('<')) return esc(part);
+    const m = part.match(/^<(\/?)([a-zA-Z0-9]+)([\s\S]*?)(\/?)>$/);
+    if (!m) return esc(part);
+    const attrs = esc(m[3]).replace(/([a-zA-Z-]+)(=)(&quot;.*?&quot;)/g, '<span class="at">$1</span>$2<span class="s">$3</span>');
+    return `<span class="tg">&lt;${m[1]}${m[2]}</span>${attrs}<span class="tg">${m[4]}&gt;</span>`;
+  }).join('');
+}
+function hl(src, lang){
+  if (lang === 'html') return hlHtml(src);
+  const com = lang === 'py' ? '#.*$' : lang === 'sql' ? '--.*$' : '\\/\\/.*$';
+  const re = new RegExp(`(${com})|(f?"(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*')|\\b(\\d+(?:\\.\\d+)?f?)\\b|\\b(${KW[lang] || KW.py})\\b|\\b([A-Za-z_]\\w*)(?=\\s*[(<])`, 'gm');
+  let out = '', i = 0, m;
+  while ((m = re.exec(src))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    out += esc(src.slice(i, m.index));
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'nm' : m[4] ? 'k' : 'f';
+    out += `<span class="${cls}">${esc(m[0])}</span>`; i = re.lastIndex;
+  }
+  return out + esc(src.slice(i));
+}
+const codeBox = (src, lang) => `<pre class="cd" dir="ltr">${hl(src, lang)}</pre>`;
+
+/* ---------- Question parts ---------- */
+const topHtml = q => q.code ? `<div class="qcode">${codeBox(q.code, q.lang || 'py')}</div>` : '';
+function optBody(o){
+  if (o.c) return codeBox(o.c, o.l || 'py');
+  if (o.o !== undefined) return `<div class="o" dir="ltr">${esc(o.o)}</div>`;
+  return `<div class="t">${esc(tx(o.t))}</div>`;
+}
+const oneCol = q => q.opts.some(o => (o.c && o.c.split('\n').some(l => l.length > 28)) || (o.t && tx(o.t).length > 34) || (o.o && o.o.length > 26)) ? 'one' : '';
+const optHtml = (o, k, cls) => `<div class="op ${cls}" role="radio" tabindex="0" aria-checked="${cls.includes('sel')}" data-i="${k}"><span class="n">${k+1}</span><div class="b">${optBody(o)}</div></div>`;
+const exTitle = P => `${tx(P.tr.name)} · ${tx(P.lvl.title)}`;
+
+/* ---------- Views ---------- */
+function show(view){
+  ['home','exam','result'].forEach(v => $(v).hidden = v !== view);
+  $('clock').hidden = view !== 'exam';
+  if (view !== 'exam') { clearInterval(timer); timer = null; }
+  window.scrollTo(0, 0);
+}
+function lvCard(t, n, lvl){
+  const id = `${t}-${n}`, e = S.ex[id], tt = L();
+  const answered = e ? e.ans.filter(a => a !== null).length : 0;
+  const [dc, label] = !e ? ['', tt.notStarted] : e.done ? ['ok', tt.doneSt(e.score)] : ['go', tt.inProg(answered)];
+  const pct = e ? (e.done ? e.score*10 : answered*10) : 0;
+  return `<div class="lv"><b>${esc(tx(lvl.title))}</b>
+    <div class="st"><span class="dot ${dc}"></span>${esc(label)}</div>
+    <div class="mini"><i style="width:${pct}%;${e&&e.done?`background:${LVC[level(e.score)]}`:''}"></i></div>
+    <div class="row2">${e && e.done ? `<a class="btn" href="#${id}">${tt.view}</a><button class="btn ghost" data-retake="${id}">${tt.retake}</button>` : `<a class="btn" href="#${id}">${e ? tt.cont : tt.start}</a>`}</div></div>`;
+}
+function renderHome(){
+  const t = L();
+  $('home').innerHTML = `
+  <div class="hero"><div class="in one">
+    <div><a class="back" href="../">${t.basic}</a><h1 style="margin-top:8px">${t.title}</h1><p>${esc(t.sub)}</p>
+    <div class="facts">${t.facts.map(f => `<span>${esc(f)}</span>`).join('')}</div>
+    <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px"><span class="small">${esc(t.tips)}</span><button type="button" class="linkbtn" id="resetAll">${t.newAll}</button></div></div>
+  </div></div>
+  <div class="wrap">${ORDER.map(k => { const tr = TR[k]; return `<section class="track">
+    <div class="th"><div class="ic" style="background:${tr.tint}">${ICON[k]}</div><div><h3>${esc(tx(tr.name))}</h3><small>${esc(tr.tool)} · ${t.levels(tr.levels.length)}</small></div></div>
+    <div class="lvls ${tr.levels.length === 2 ? 'two' : ''}">${tr.levels.map((lvl, i) => lvCard(k, i+1, lvl)).join('')}</div></section>`; }).join('')}</div>`;
+}
+function renderExam(id){
+  curEx = id; show('exam');
+  const e = S.ex[id];
+  clearInterval(timer);
+  timer = setInterval(() => { e.elapsed++; tick(e); if (e.elapsed % 5 === 0) save(); }, 1000);
+  tick(e); renderQ();
+}
+function tick(e){ const m = Math.floor(e.elapsed/60), s = e.elapsed%60; $('clock').textContent = `⏱ ${m}:${String(s).padStart(2,'0')}`; }
+function renderQ(){
+  const id = curEx, P = parse(id), e = S.ex[id], t = L(), i = e.cur, qs = P.lvl.qs, q = qs[i];
+  const answered = e.ans.filter(a => a !== null).length;
+  $('exam').innerHTML = `
+   <div class="ehead"><div class="ic" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:${P.tr.tint}">${ICON[P.t].replace('<svg','<svg width="26" height="26"')}</div><h2>${esc(exTitle(P))}</h2><div class="sp"></div><a class="btn ghost" href="#">${t.home}</a></div>
+   <div class="prog"><i style="width:${answered*10}%"></i></div>
+   <nav class="nav">${qs.map((_, k) => `<button data-k="${k}" class="${e.ans[k]!==null?'done':''} ${k===i?'cur':''}" aria-label="${t.q} ${k+1}">${k+1}</button>`).join('')}</nav>
+   <div class="card q"><div class="qh"><span>${t.q} ${i+1} <span class="tp">${t.of} 10</span></span><span class="tp">${esc(tx(q.tp))}</span></div>
+    <div class="qb"><p class="prompt">${esc(tx(q.p))}</p>${topHtml(q)}
+     <div class="ops ${oneCol(q)}" role="radiogroup">${q.opts.map((o, k) => optHtml(o, k, e.ans[i]===k ? 'sel' : '')).join('')}</div></div></div>
+   <div class="foot"><button class="btn ghost" id="prevBtn" ${i===0?'disabled':''}>${t.prev}</button><button class="btn ${i===9?'sun':''}" id="nextBtn">${i===9?t.finish:t.next}</button></div>`;
+}
+function pick(k){ const e = S.ex[curEx]; e.ans[e.cur] = k; save(); renderQ(); }
+let modalAct = null;
+function ask(title, body, yes, act){ $('mT').textContent = title; $('mP').textContent = body; $('mYes').textContent = yes; $('mNo').textContent = L().no; modalAct = act; $('modal').hidden = false; $('mYes').focus(); }
+function submit(){
+  const e = S.ex[curEx], qs = parse(curEx).lvl.qs;
+  e.score = qs.reduce((a, q, i) => a + (e.ans[i] === q.ans ? 1 : 0), 0);
+  e.done = true; save(); clearInterval(timer); timer = null;
+  route();
+}
+function renderResult(id){
+  curEx = id; show('result');
+  const t = L(), P = parse(id), e = S.ex[id], qs = P.lvl.qs, lv = level(e.score), col = LVC[lv];
+  const C = 2*Math.PI*62, m = Math.floor(e.elapsed/60), s = e.elapsed%60;
+  const nextId = P.tr.levels[P.n] ? `${P.t}-${P.n+1}` : null;
+  const topics = qs.map((q, i) => `<div><span class="${e.ans[i]===q.ans?'y':'x'}">${e.ans[i]===q.ans?'✓':'✗'}</span>${esc(tx(q.tp))}</div>`).join('');
+  const review = qs.map((q, i) => {
+    const a = e.ans[i], st = a === null ? 'skip' : a === q.ans ? 'ok' : 'bad';
+    return `<div class="rq"><div class="h ${st}">${t.q} ${i+1} · ${esc(tx(q.tp))} · ${st==='skip'?t.none:st==='ok'?'✓':'✗'}</div><p class="prompt" style="font-size:16px">${esc(tx(q.p))}</p>${topHtml(q)}
+      <div class="ops ${oneCol(q)}">${q.opts.map((o, k) => optHtml(o, k, 'static ' + (k===q.ans ? 'right' : k===a ? 'wrong' : ''))).join('')}</div></div>`;
+  }).join('');
+  $('result').innerHTML = `
+   <div class="score"><svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#e6f5fc" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*e.score/10} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" fill="#3B3B3B" font-size="34" font-weight="800" font-family="Cairo">${e.score}/10</text></svg>
+    <div><p class="small">${esc(exTitle(P))}</p><h2>${t.resT}</h2>
+     <p><span class="badge" style="background:${col}">${esc(t.lv[lv][0])}</span> ${esc(t.lv[lv][1])}</p>
+     <p class="small">${t.time}: ${m}:${String(s).padStart(2,'0')}</p>
+     <div class="foot" style="justify-content:flex-start">${nextId ? `<a class="btn" href="#${nextId}">${esc(t.nextLv(tx(P.tr.levels[P.n].title)))}</a>` : ''}<a class="btn ghost" href="#">${t.backHome}</a></div></div></div>
+   <h3>${t.strong}</h3><div class="topics">${topics}</div>
+   <details class="rv"><summary>${t.review}</summary>${review}</details>`;
+}
+function route(){
+  const id = location.hash.slice(1), P = parse(id);
+  if (P) {
+    if (!S.ex[id]) { S.ex[id] = {ans:Array(10).fill(null), cur:0, elapsed:0, done:false, score:0}; save(); }
+    if (S.ex[id].done) renderResult(id); else renderExam(id);
+  } else { show('home'); renderHome(); }
+}
+function setLang(l){
+  S.lang = l; save();
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.title = l === 'ar' ? '3C · تحديد المستوى للمسارات المتقدمة' : '3C · Advanced Placement Test';
+  $('lang').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  route();
+}
+
+/* ---------- Events ---------- */
+$('lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
+$('home').addEventListener('click', e => {
+  const rt = e.target.closest('[data-retake]'); if (rt) { const id = rt.dataset.retake; ask(L().retakeSure, L().retakeP, L().retake, () => { delete S.ex[id]; save(); renderHome(); }); return; }
+  if (e.target.id === 'resetAll') { ask(L().resetSure, L().resetP, L().resetYes, () => { S = {lang:S.lang, ex:{}}; save(); renderHome(); }); }
+});
+$('exam').addEventListener('click', e => {
+  const o = e.target.closest('.op'); if (o) { pick(+o.dataset.i); return; }
+  const n = e.target.closest('[data-k]'); if (n) { S.ex[curEx].cur = +n.dataset.k; save(); renderQ(); return; }
+  const ex = S.ex[curEx];
+  if (e.target.id === 'prevBtn' && ex.cur > 0) { ex.cur--; save(); renderQ(); }
+  if (e.target.id === 'nextBtn') {
+    if (ex.cur < 9) { ex.cur++; save(); renderQ(); window.scrollTo({top:0}); }
+    else ask(L().sure, L().left(ex.ans.filter(a => a === null).length), L().yes, submit);
+  }
+});
+$('exam').addEventListener('keydown', e => { const o = e.target.closest('.op'); if (o && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(+o.dataset.i); } });
+$('mYes').addEventListener('click', () => { $('modal').hidden = true; const f = modalAct; modalAct = null; if (f) f(); });
+$('mNo').addEventListener('click', () => { $('modal').hidden = true; modalAct = null; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) $('mNo').click(); });
+window.addEventListener('hashchange', route);
+
+setLang(S.lang);
+}
+</script>
+</body>
+</html>
