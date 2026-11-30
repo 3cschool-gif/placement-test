@@ -493,7 +493,7 @@ function renderHome(){
     <div><h1>${t.title}</h1><p>${esc(t.sub)}</p></div>
     <form class="who" id="whoForm" autocomplete="off">
       <h2>${t.age}</h2>
-      <div class="ages" role="radiogroup">${t.ages.map(([v,l,tr]) => `<button type="button" role="radio" aria-checked="${st.age===v}" data-age="${v}" class="${st.age===v?'on':''}">${tr}<small>${l}</small></button>`).join('')}</div>
+      <div class="ages" role="radiogroup">${t.ages.map(([v,l,tr]) => `<button type="button" role="radio" aria-checked="${st.age===v}" data-age="${v}" class="${st.age===v?'on':''}">${tr}</button>`).join('')}</div>
       <div class="err" id="err" hidden>${t.needInfo}</div>
       <div class="row"><span class="small">${esc(t.tips)}</span><button type="button" class="linkbtn" id="resetAll">${t.newStudent}</button></div>
     </form>
