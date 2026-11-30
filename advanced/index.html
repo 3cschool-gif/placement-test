@@ -170,6 +170,10 @@ details.rv summary{cursor:pointer;font-weight:800;padding:6px 0}
 @media(prefers-reduced-motion:no-preference){.card.q{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 
 /* advanced page */
+.track .ph{position:relative;height:clamp(120px,18vw,180px);overflow:hidden;display:grid;place-items:center}
+.track .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.track .ph .phi svg{width:64px;height:64px;opacity:.85}
+.track .ph.fb img{display:none}
 .back{font-size:14px;font-weight:700;color:var(--blue-d);text-decoration:none;white-space:nowrap}
 .back:hover{text-decoration:underline}
 .hero .in.one{grid-template-columns:minmax(0,1fr)}
@@ -411,6 +415,12 @@ ai:{
 
 };
 const ORDER = ['web','mobile','games','ai'];
+const PHOTO = {
+  web:'https://images.unsplash.com/photo-1761123044903-1671e0edc3f6?auto=format&fit=crop&w=1100&h=360&q=70',
+  mobile:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1100&h=360&q=70',
+  games:'https://images.unsplash.com/photo-1661882805120-783e500578d0?auto=format&fit=crop&w=1100&h=360&q=70',
+  ai:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1100&h=360&q=70'
+};
 const ICON = {
   web:'<svg viewBox="0 0 32 32"><path d="M11 9l-7 7 7 7" fill="none" stroke="#F7B500" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 9l7 7-7 7" fill="none" stroke="#27AAE1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 6l-4 20" stroke="#3B3B3B" stroke-width="2.6" stroke-linecap="round"/></svg>',
   mobile:'<svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3" fill="none" stroke="#027DFD" stroke-width="2.6"/><path d="M14 25h4" stroke="#027DFD" stroke-width="2.6" stroke-linecap="round"/><path d="M13 9l6 0M13 13h6" stroke="#54C5F8" stroke-width="2.4" stroke-linecap="round"/></svg>',
@@ -419,7 +429,7 @@ const ICON = {
 };
 const T = {
  ar:{title:'امتحان تحديد المستوى <span>للمسارات المتقدمة</span>', sub:'4 مسارات، وكل مستوى له امتحان قصير من 10 أسئلة على الأساسيات فقط. اختار المسار والمستوى اللي عايز تمتحنه، وتقدر تمتحن أكتر من مستوى.',
-   facts:['من 10 إلى 15 سنة','10 أسئلة لكل مستوى','14 مستوى'], basic:'← امتحان تحديد المستوى الأساسي', levels:n=>`${n} مستويات`, newAll:'مسح كل الإجابات والبدء من جديد',
+   facts:['10 أسئلة لكل مستوى'], basic:'← امتحان تحديد المستوى الأساسي', levels:n=>`${n} مستويات`, newAll:'مسح كل الإجابات والبدء من جديد',
    notStarted:'لم يبدأ', inProg:(a)=>`جارٍ الحل · ${a} من 10`, doneSt:(s)=>`انتهى · ${s} من 10`, start:'ابدأ', cont:'كمّل', view:'النتيجة', retake:'إعادة',
    q:'سؤال', of:'من', prev:'السابق', next:'التالي', finish:'تسليم الامتحان', home:'الرئيسية', sure:'تسليم الامتحان؟', left:n=>n?`لسه فيه ${n} سؤال من غير إجابة.`:'جاوبت على كل الأسئلة.', yes:'سلّم', no:'رجوع',
    resetSure:'البدء من جديد؟', resetP:'هيتم مسح إجابات ونتائج كل المستويات من الجهاز ده.', resetYes:'امسح وابدأ', retakeSure:'إعادة هذا المستوى؟', retakeP:'هيتم مسح إجابات هذا المستوى فقط.',
@@ -427,7 +437,7 @@ const T = {
    lv:[['مبتدئ في هذا المستوى','يبدأ هذا المستوى من البداية.'],['أساسيات جزئية','يبدأ هذا المستوى مع تسريع في الأجزاء التي يعرفها.'],['أساسيات جيدة','مراجعة سريعة ثم يكمل هذا المستوى.'],['متمكن من أساسيات هذا المستوى','جاهز للمستوى التالي.']],
    tips:'نصيحة: اقرأ السؤال كويس واختار إجابة واحدة. تقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم.'},
  en:{title:'Placement Test · <span>Advanced Tracks</span>', sub:'4 tracks. Every level has a short 10-question test on the basics only. Choose the track and level to test, and take as many levels as you like.',
-   facts:['Ages 10–15','10 questions per level','14 levels'], basic:'← Basic placement test', levels:n=>`${n} levels`, newAll:'Clear all answers and start over',
+   facts:['10 questions per level'], basic:'← Basic placement test', levels:n=>`${n} levels`, newAll:'Clear all answers and start over',
    notStarted:'Not started', inProg:(a)=>`In progress · ${a} of 10`, doneSt:(s)=>`Finished · ${s} of 10`, start:'Start', cont:'Continue', view:'Result', retake:'Retake',
    q:'Question', of:'of', prev:'Previous', next:'Next', finish:'Submit exam', home:'Home', sure:'Submit the exam?', left:n=>n?`${n} question(s) still unanswered.`:'You answered every question.', yes:'Submit', no:'Back',
    resetSure:'Start over?', resetP:'This clears the answers and results of every level on this device.', resetYes:'Clear and start', retakeSure:'Retake this level?', retakeP:'Only this level\'s answers will be cleared.',
@@ -519,7 +529,8 @@ function renderHome(){
     <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px"><span class="small">${esc(t.tips)}</span><button type="button" class="linkbtn" id="resetAll">${t.newAll}</button></div></div>
   </div></div>
   <div class="wrap">${ORDER.map(k => { const tr = TR[k]; return `<section class="track">
-    <div class="th"><div class="ic" style="background:${tr.tint}">${ICON[k]}</div><div><h3>${esc(tx(tr.name))}</h3><small>${esc(tr.tool)} · ${t.levels(tr.levels.length)}</small></div></div>
+    <div class="ph" style="background:${tr.tint}"><img src="${PHOTO[k]}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="phi">${ICON[k]}</span></div>
+    <div class="th"><div class="ic" style="background:${tr.tint}">${ICON[k]}</div><div><h3>${esc(tx(tr.name))}</h3><small>${esc(tr.tool)}</small></div></div>
     <div class="lvls ${tr.levels.length === 2 ? 'two' : ''}">${tr.levels.map((lvl, i) => lvCard(k, i+1, lvl)).join('')}</div></section>`; }).join('')}</div>`;
 }
 function renderExam(id){
@@ -607,6 +618,7 @@ $('mYes').addEventListener('click', () => { $('modal').hidden = true; const f = 
 $('mNo').addEventListener('click', () => { $('modal').hidden = true; modalAct = null; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) $('mNo').click(); });
 window.addEventListener('hashchange', route);
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.parentNode.classList.contains('ph')) e.target.parentNode.classList.add('fb'); }, true);
 
 setLang(S.lang);
 }
