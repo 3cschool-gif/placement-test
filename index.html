@@ -588,7 +588,7 @@ function toast(msg){ const el = $('toast'); el.textContent = msg; el.hidden = fa
 $('lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
 $('home').addEventListener('submit', e => e.preventDefault());
 $('home').addEventListener('click', e => {
-  const ag = e.target.closest('[data-age]'); if (ag) { S.student.age = ag.dataset.age; save(); renderHome(); show('home'); return; }
+  const ag = e.target.closest('[data-age]'); if (ag) { S.student.age = ag.dataset.age; const ns = setFor(); for (const k in S.ex) { if (!S.ex[k].done && S.ex[k].set !== ns) delete S.ex[k]; } save(); renderHome(); show('home'); return; }
   const st = e.target.closest('[data-start]'); if (st) { startExam(st.dataset.start); return; }
   const rt = e.target.closest('[data-retake]'); if (rt) { const id = rt.dataset.retake; ask(L().retakeSure, L().retakeP, L().retake, () => { delete S.ex[id]; save(); renderHome(); }); return; }
   if (e.target.id === 'resetAll') { ask(L().resetSure, L().resetP, L().resetYes, () => { S = {lang:S.lang, student:{name:'',age:''}, ex:{}}; save(); renderHome(); show('home'); }); return; }
