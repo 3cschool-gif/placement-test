@@ -152,6 +152,16 @@ pre.cd{margin:0;background:var(--code);border:1.5px solid var(--line);border-rad
 .term pre{margin:0;padding:12px 14px;color:#e8e8e8;font:15px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap}
 .term u{color:#7cc4ff;text-decoration:none;font-weight:700}
 @media(max-width:600px){.pic{padding:10px}.pic2{grid-template-columns:minmax(0,1fr)}}
+.morehint{margin:14px 0 0;background:#fff8e1;border:1.5px solid #ffe3a0;border-radius:12px;padding:10px 14px;font-weight:700;color:#7a5600}
+.footr{display:flex;gap:10px;flex-wrap:wrap}
+.morebtn{border-color:var(--blue)!important;color:var(--blue-d)!important}
+.fx{display:flex;gap:8px;background:#fff;border:1.5px dashed #9aa7b4;border-radius:10px;padding:8px}.fx.col{flex-direction:column;align-items:flex-start}.fx.sb{justify-content:space-between}.fx i{display:block;width:40px;height:30px;border-radius:6px;background:#27AAE1}.fx i+i{background:#F7B500}.fx i+i+i{background:#1fa463}
+.pp{width:178px;border:4px solid #3B3B3B;border-radius:24px;overflow:hidden;background:#fff;font-family:system-ui,sans-serif}
+.pp-bar{background:#2E7D32;color:#fff;font-size:13px;font-weight:700;padding:14px 12px 9px}
+.pp-body{padding:10px;min-height:130px}
+.pp-row{border-radius:6px;margin-bottom:8px}
+.pp-field{border:1.5px solid #c4ccd4;border-radius:7px;padding:7px 8px;font-size:12px;color:#8a95a3;margin-bottom:8px}
+.pp-btn{background:#27AAE1;color:#fff;text-align:center;border-radius:7px;padding:7px;font-size:13px;font-weight:700}
 .lst{direction:ltr;text-align:left;display:inline-block;min-width:180px;background:#e9eef2;border:1.5px solid #c4ccd4;border-radius:8px;padding:6px;margin-bottom:14px;font:600 14px/1.3 system-ui,sans-serif;color:#575e75}
 .lst .lh{text-align:center;font-weight:800;padding:2px 0 6px}
 .lst .li{display:flex;gap:6px;align-items:center;margin:3px 0}
@@ -214,7 +224,7 @@ details.rv summary{cursor:pointer;font-weight:800;padding:6px 0}
 {
 /* ---------- PictoBlox block images (real images from the PictoBlox docs site) ---------- */
 const IMG = 'https://ai.thestempedia.com/wp-content/uploads/2022/07/';
-const CAT = {motion:'#4C97FF',looks:'#9966FF',control:'#FFAB19',events:'#FFBF00',vars:'#FF8C1A',ops:'#59C059',lists:'#FF661A'};
+const CAT = {motion:'#4C97FF',looks:'#9966FF',control:'#FFAB19',events:'#FFBF00',vars:'#FF8C1A',ops:'#59C059',lists:'#FF661A',myblocks:'#FF6680'};
 const B = {
   say:{u:'say-for-seconds.png',l:'say (Hello!) for (2) seconds',c:'looks'},
   move:{u:'move-block.png',l:'move (10) steps',c:'motion'},
@@ -237,6 +247,8 @@ const B = {
   lt:{u:'less-than-.png',l:'( ) < (50)',c:'ops',bool:1},
   eq:{u:'equals-to-.png',l:'( ) = (50)',c:'ops',bool:1},
   and:{u:'and-.png',l:'< > and < >',c:'ops',bool:1},
+  or:{u:'or-.png',l:'< > or < >',c:'ops',bool:1},
+  not:{u:'not-.png',l:'not < >',c:'ops',bool:1},
   or:{u:'or-.png',l:'< > or < >',c:'ops',bool:1},
   not:{u:'not-.png',l:'not < >',c:'ops',bool:1},
   addto:{u:'add-to-.png',l:'add (thing) to (my list)',c:'lists'},
@@ -412,6 +424,116 @@ const PICB = {
  }
 };
 for (const key in PICB) { const [ex, set] = key.split('-'); for (const i in PICB[key]) EX[ex][set][+i] = PICB[key][i]; }
+/* ---------- Extra questions 11-20 (unlocked 5 at a time) ---------- */
+const APH = (title, body) => `<div class="pp"><div class="pp-bar">${title}</div><div class="pp-body">${body}</div></div>`;
+const EXTRA = {
+ 'pictoblox-j':[
+  {tp:t2('واجهة PictoBlox','PictoBlox basics'), p:t2('في PictoBlox، الشخصية التي نبرمجها (مثل الدب أو Tobi) اسمها؟','In PictoBlox, the character we program (like the bear or Tobi) is called?'), opts:[{o:'Backdrop'},{o:'Sprite'},{o:'Stage'},{o:'Block'}], ans:1},
+  {tp:t2('واجهة PictoBlox','PictoBlox basics'), p:t2('الصورة التي تظهر خلف الشخصيات على المسرح اسمها؟','The picture behind the characters on the stage is called?'), opts:[{o:'Sprite'},{o:'Costume'},{o:'Backdrop'},{o:'Script'}], ans:2},
+  {tp:t2('التوقف (wait)','Waiting'), p:t2('أي بلوك يجعل الشخصية تنتظر ثانية واحدة قبل الأمر التالي؟','Which block makes the sprite wait 1 second before the next block?'), opts:['stop','wait','repeat','hide'].map(b=>({b})), ans:1},
+  {tp:t2('اكتشاف الأخطاء (Debugging)','Debugging'), p:t2('نريد أن تمشي الشخصية للأبد، لكنها تتحرك مرة واحدة فقط. أي بلوك ناقص حول move؟','The sprite should keep walking forever, but it moves only once. Which block is missing around move?'),
+     script:[{h:'when {flag} clicked',c:'events'},{t:'move (10) steps',c:'motion'},{t:'if on edge, bounce',c:'motion'}], opts:['forever','wait','hide','show'].map(b=>({b})), ans:0},
+  {tp:t2('التفكير الخوارزمي','Algorithmic thinking'), p:t2('نريد أن تقول الشخصية Hello ثم تختفي. أي سكريبت بالترتيب الصحيح؟','We want the sprite to say Hello and then disappear. Which script has the right order?'),
+     opts:[{sc:[{h:'when {flag} clicked',c:'events'},{t:'hide',c:'looks'},{t:'say (Hello) for (2) seconds',c:'looks'}]},{sc:[{h:'when {flag} clicked',c:'events'},{t:'say (Hello) for (2) seconds',c:'looks'},{t:'hide',c:'looks'}]},{sc:[{h:'when {flag} clicked',c:'events'},{t:'hide',c:'looks'}]},{sc:[{t:'say (Hello) for (2) seconds',c:'looks'},{t:'hide',c:'looks'}]}], ans:1},
+  {tp:t2('المتغيرات (Variables)','Variables'), p:t2('ما قيمة score بعد الضغط على العلم الأخضر؟','What is score after clicking the green flag?'),
+     script:[{h:'when {flag} clicked',c:'events'},{t:'set (score) to (5)',c:'vars'},{t:'change (score) by (1)',c:'vars'},{t:'change (score) by (1)',c:'vars'}], opts:[{o:'5'},{o:'6'},{o:'7'},{o:'1'}], ans:2},
+  {tp:t2('القوائم (Lists)','Lists'), p:t2('هذه هي القائمة fruits. ماذا يعطي البلوك item (3) of (fruits)؟','This is the list fruits. What does item (3) of (fruits) give?'),
+     list:{name:'fruits', items:['apple','banana','orange']}, opts:[{o:'apple'},{o:'banana'},{o:'orange'},{o:'3'}], ans:2},
+  {tp:t2('الدوال (My Blocks)','Functions (My Blocks)'), p:t2('صنعنا بلوك اسمه jump. كم مرة ستقفز الشخصية عند الضغط على المسافة (space)؟','We made our own block called jump. How many times does the sprite jump when space is pressed?'),
+     script:[{h:'define jump',c:'myblocks'},{t:'change y by (50)',c:'motion'},{t:'wait (0.5) seconds',c:'control'},{t:'change y by (-50)',c:'motion'},{h:'when [space] key pressed',c:'events'},{t:'jump',c:'myblocks'},{t:'jump',c:'myblocks'}], opts:[{o:'1'},{o:'2'},{o:'3'},{o:'50'}], ans:1},
+  {tp:'App Inventor', p:t2('في App Inventor، أي Component نضغط عليه لكي يحدث شيء (مثل تغيير لون الشاشة)؟','In App Inventor, which component do we tap to make something happen (like changing the screen colour)?'),
+     pic:APH('Coloring App', '<div class="pp-row" style="height:70px;background:#ffd3d3"></div><div class="pp-btn">Change color</div>'), opts:[{o:'Label'},{o:'Image'},{o:'Button'},{o:'Canvas'}], ans:2},
+  {tp:'App Inventor', p:t2('في App Inventor، أي Component يعرض نصًا ثابتًا (مثل عنوان) لا يكتب فيه المستخدم؟','In App Inventor, which component shows text the user cannot type in (like a title)?'), opts:[{o:'TextBox'},{o:'Label'},{o:'Button'},{o:'Slider'}], ans:1}
+ ],
+ 'pictoblox-s':[
+  {tp:t2('الشروط داخل الحلقات','Conditions inside loops'), p:t2('ما قيمة count بعد انتهاء السكريبت؟','What is count when the script finishes?'),
+     script:[{h:'when {flag} clicked',c:'events'},{t:'set (count) to (0)',c:'vars'},{t:'repeat (5)',c:'control',in:[{t:'if <(count) < (3)> then',c:'control',in:[{t:'change (count) by (1)',c:'vars'}]}]}], opts:[{o:'5'},{o:'3'},{o:'2'},{o:'0'}], ans:1},
+  {tp:t2('العمليات الحسابية','Math operators'), p:t2('نريد أن نعرف هل الرقم زوجي (باقي القسمة على 2 يساوي 0). أي بلوك يعطي باقي القسمة؟','We want to know if a number is even (the remainder of dividing by 2 is 0). Which block gives the remainder?'),
+     opts:[{sc:[{t:'( ) / ( )',c:'ops',rep:1}]},{sc:[{t:'( ) mod ( )',c:'ops',rep:1}]},{sc:[{t:'round ( )',c:'ops',rep:1}]},{sc:[{t:'( ) - ( )',c:'ops',rep:1}]}], ans:1},
+  {tp:t2('العمليات المنطقية (or)','Logic (or)'), p:t2('اللعبة تنتهي لو الأرواح = 0 أو الوقت = 0 (أي واحد منهم يكفي). أي بلوك نستخدم لنجمع الشرطين؟','The game ends if lives = 0 or time = 0 (either one is enough). Which block joins the two conditions?'), opts:['and','or','not','eq'].map(b=>({b})), ans:1},
+  {tp:t2('الدوال (Parameters)','Functions (parameters)'), p:t2('ما قيمة height عند تنفيذ jump (30)؟','What is the value of height when jump (30) runs?'),
+     script:[{h:'define jump (height)',c:'myblocks'},{t:'change y by (height)',c:'motion'},{h:'when {flag} clicked',c:'events'},{t:'jump (30)',c:'myblocks'}], opts:[{o:'0'},{o:'height'},{o:'30'},{o:'60'}], ans:2},
+  {tp:t2('فائدة الدوال','Why functions'), p:t2('لماذا نصنع بلوك خاص بنا (Function) اسمه jump بدل نسخ نفس البلوكات في أماكن كثيرة؟','Why do we make our own block (function) called jump instead of copying the same blocks in many places?'),
+     opts:[{t:t2('لنكتب الكود مرة واحدة ونستخدمه كثيرًا وبسهولة نعدّله','To write the code once, reuse it many times and change it easily')},{t:t2('لأن اللعبة لا تعمل بدونه','Because the game cannot run without it')},{t:t2('لتغيير لون الشخصية','To change the sprite colour')},{t:t2('لإضافة صوت','To add sound')}], ans:0},
+  {tp:t2('القوائم (Lists)','Lists'), p:t2('القائمة fruits كانت كما في الصورة، ثم شغّلنا البلوك الظاهر. ماذا يكون item (2) of (fruits) الآن؟','The list fruits looked like this, then the block below ran. What is item (2) of (fruits) now?'),
+     list:{name:'fruits', items:['apple','banana','orange']}, script:[{t:'replace item (2) of (fruits) with (kiwi)',c:'lists'}], opts:[{o:'banana'},{o:'apple'},{o:'orange'},{o:'kiwi'}], ans:3},
+  {tp:t2('اكتشاف الأخطاء (Debugging)','Debugging'), p:t2('الشخصية يجب أن تقول You win! عندما تكون score أكبر من 10، لكنها لا تقولها أبدًا مع score = 15. ما الخطأ؟','The sprite should say You win! when score is more than 10, but with score = 15 it never does. What is wrong?'),
+     script:[{t:'if <(score) < (10)> then',c:'control',in:[{t:'say (You win!)',c:'looks'}]}], opts:[{t:t2('يجب استخدام > بدل <','It should use > instead of <')},{t:t2('يجب حذف بلوك say','The say block must be removed')},{t:t2('يجب جعل 10 تساوي 100','10 must become 100')},{t:t2('لا يوجد خطأ','Nothing is wrong')}], ans:0},
+  {tp:'App Inventor', p:t2('في تطبيق الآلة الحاسبة في App Inventor، أي Component يسمح للمستخدم بكتابة رقم؟','In the App Inventor calculator app, which component lets the user type a number?'),
+     pic:APH('Calculator', '<div class="pp-field">Enter a number</div><div class="pp-field">Enter a number</div><div class="pp-btn">+</div><div style="font:700 14px system-ui;margin-top:8px">Result: 0</div>'), opts:[{o:'Label'},{o:'Button'},{o:'TextBox'},{o:'Image'}], ans:2},
+  {tp:'App Inventor', p:t2('في تطبيق المترجم، أي Component يجعل التطبيق ينطق النص بصوت عالٍ؟','In the Translator app, which component makes the app read text out loud?'), opts:[{o:'SpeechRecognizer'},{o:'TextToSpeech'},{o:'BarcodeScanner'},{o:'WebViewer'}], ans:1},
+  {tp:'App Inventor', p:t2('في تطبيق QR Scanner، أي Component يقرأ كود الـ QR بالكاميرا؟','In the QR Scanner app, which component reads the QR code with the camera?'), opts:[{o:'WebViewer'},{o:'Canvas'},{o:'TextToSpeech'},{o:'BarcodeScanner'}], ans:3}
+ ],
+ 'python-j':[
+  {tp:t2('حالة الأحرف (Case)','Case sensitivity'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'Name = "Ali"\nprint(name)', opts:[{o:'Ali'},{o:'name'},{o:'Error'},{o:'Name'}], ans:2},
+  {tp:t2('تغيير قيمة المتغير','Overwriting a variable'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'color = "red"\ncolor = "blue"\nprint(color)', opts:[{o:'red'},{o:'blue'},{o:'red\nblue'},{o:'color'}], ans:1},
+  {tp:t2('العمليات الحسابية','Math operators'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'print(3 * 4)', opts:[{o:'7'},{o:'34'},{o:'12'},{o:'3 * 4'}], ans:2},
+  {tp:t2('أنواع البيانات','Data types'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'print(type("5"))', opts:[{o:"<class 'int'>"},{o:"<class 'str'>"},{o:"<class 'float'>"},{o:'5'}], ans:1},
+  {tp:t2('القسمة','Division'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'print(7 / 2)', opts:[{o:'3'},{o:'3.5'},{o:'4'},{o:'7 / 2'}], ans:1},
+  {tp:t2('حلقة for و range()','for loop & range()'), p:t2('كم مرة سيطبع هذا الكود كلمة Hello؟','How many times does this code print Hello?'), code:'for i in range(5):\n    print("Hello")', opts:[{o:'4'},{o:'5'},{o:'6'},{o:'1'}], ans:1},
+  {tp:t2('القوائم (Lists)','Lists'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'pets = ["cat", "dog", "fish"]\nprint(len(pets))', opts:[{o:'2'},{o:'3'},{o:'4'},{o:'fish'}], ans:1},
+  {tp:t2('إضافة عنصر للقائمة','Adding to a list'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'pets = ["cat", "dog"]\npets.append("bird")\nprint(pets)', opts:[{o:"['cat', 'dog']"},{o:"['bird', 'cat', 'dog']"},{o:"['cat', 'dog', 'bird']"},{o:'bird'}], ans:2},
+  {tp:t2('الإيقاف break','break'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'for i in range(1, 10):\n    if i == 4:\n        break\n    print(i)', opts:[{o:'1\n2\n3'},{o:'1\n2\n3\n4'},{o:'4'},{o:'1\n2\n3\n5\n6\n7\n8\n9'}], ans:0},
+  {tp:t2('الدوال (Functions)','Functions'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'def say_hi():\n    print("Hi!")\n\n\nsay_hi()\nsay_hi()', opts:[{o:'Hi!'},{o:'Hi!\nHi!'},{o:'say_hi()'},{o:'Nothing'}], ans:1}
+ ],
+ 'python-s':[
+  {tp:t2('زوجي أم فردي','Even or odd'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'number = 7\n\nif number % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")', opts:[{o:'Even'},{o:'Odd'},{o:'1'},{o:'3.5'}], ans:1},
+  {tp:t2('continue','continue'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'for i in range(1, 6):\n    if i == 3:\n        continue\n    print(i)', opts:[{o:'1\n2'},{o:'1\n2\n3\n4\n5'},{o:'1\n2\n4\n5'},{o:'3'}], ans:2},
+  {tp:t2('أشكال range()','Forms of range()'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'for i in range(0, 10, 3):\n    print(i)', opts:[{o:'0\n3\n6\n9'},{o:'3\n6\n9'},{o:'0\n3\n6'},{o:'0\n1\n2\n3'}], ans:0},
+  {tp:t2('تقطيع القوائم (Slicing)','List slicing'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'letters = ["a", "b", "c", "d", "e"]\nprint(letters[1:3])', opts:[{o:"['a', 'b', 'c']"},{o:"['b', 'c', 'd']"},{o:"['b', 'c']"},{o:"['a', 'b']"}], ans:2},
+  {tp:t2('المرور على القائمة','Looping through a list'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'prices = [10, 20, 30]\ntotal = 0\n\nfor price in prices:\n    total += price\n\nprint(total)', opts:[{o:'30'},{o:'60'},{o:'102030'},{o:'3'}], ans:1},
+  {tp:t2('دوال القوائم (List methods)','List methods'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'nums = [5, 3, 8]\nnums.remove(3)\nnums.insert(0, 1)\nprint(nums)', opts:[{o:'[1, 5, 8]'},{o:'[5, 8, 1]'},{o:'[1, 5, 3, 8]'},{o:'[5, 1, 8]'}], ans:0},
+  {tp:t2('التحويل (Casting)','Casting'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'print(int("7") + float("2.5"))', opts:[{o:'72.5'},{o:'9'},{o:'Error'},{o:'9.5'}], ans:3},
+  {tp:t2('التحويل إلى نص','Converting to string'), p:t2('أي سطر يطبع I am 12 بدون Error؟','Which line prints I am 12 without an error?'), lang:'py', code:'age = 12', opts:[{c:'print("I am " + age)'},{c:'print("I am " + "age")'},{c:'print("I am " + str(age))'},{c:'print("I am" + str(age))'}], ans:2},
+  {tp:t2('حل المشكلات','Problem solving'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'def biggest(a, b, c):\n    if a >= b and a >= c:\n        return a\n    elif b >= c:\n        return b\n    return c\n\n\nprint(biggest(4, 9, 2))', opts:[{o:'4'},{o:'9'},{o:'2'},{o:'15'}], ans:1},
+  {tp:t2('حل المشكلات','Problem solving'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'word = "banana"\ncount = 0\n\nfor letter in word:\n    if letter == "a":\n        count += 1\n\nprint(count)', opts:[{o:'1'},{o:'2'},{o:'3'},{o:'6'}], ans:2}
+ ],
+ 'web-j':[
+  {tp:t2('سطر جديد','Line breaks'), p:t2('أي وسم ينقل النص إلى سطر جديد داخل نفس الفقرة؟','Which tag moves text to a new line inside the same paragraph?'), opts:[{o:'<hr>'},{o:'<br>'},{o:'<h1>'},{o:'<b>'}], ans:1},
+  {tp:t2('خط أفقي','Horizontal line'), p:t2('أي وسم يرسم الخط الأفقي الظاهر بين النصين؟','Which tag draws the horizontal line between the two texts?'),
+     pic:BROW('index.html','<p style="margin:2px 0">My Menu</p><hr style="margin:6px 0"><p style="margin:2px 0">Pizza - 50</p>'), opts:[{o:'<br>'},{o:'<line>'},{o:'<hr>'},{o:'<p>'}], ans:2},
+  {tp:t2('تنسيق النص','Text formatting'), p:t2('كلمة pizza مكتوبة بخط عريض (Bold). أي كود يعمل ذلك؟','The word pizza is in bold. Which code does it?'),
+     pic:BROW('index.html','<p style="font-size:18px">I love <b>pizza</b></p>'), opts:[{c:'<p>I love <i>pizza</i></p>',l:'html'},{c:'<p>I love <b>pizza</b></p>',l:'html'},{c:'<p>I love <del>pizza</del></p>',l:'html'},{c:'<b>I love pizza</b>',l:'html'}], ans:1},
+  {tp:t2('الفيديو','Video'), p:t2('أي وسم يعرض فيديو في الصفحة؟','Which tag shows a video on the page?'), opts:[{o:'<movie>'},{o:'<img>'},{o:'<play>'},{o:'<video>'}], ans:3},
+  {tp:t2('الجداول (Tables)','Tables'), p:t2('في الجدول، أي وسم يصنع صفًا (Row)؟','In a table, which tag makes a row?'),
+     pic:BROW('index.html','<table style="border-collapse:collapse;font-size:14px"><tr><td style="border:1px solid #999;padding:3px 10px">Pizza</td><td style="border:1px solid #999;padding:3px 10px">50</td></tr><tr><td style="border:1px solid #999;padding:3px 10px">Juice</td><td style="border:1px solid #999;padding:3px 10px">20</td></tr></table>'),
+     opts:[{o:'<td>'},{o:'<tr>'},{o:'<th>'},{o:'<row>'}], ans:1},
+  {tp:t2('الأزرار (Button)','Buttons'), p:t2('أي كود يعرض هذا الزر؟','Which code shows this button?'),
+     pic:BROW('index.html','<button style="font-size:15px;padding:4px 14px">Send</button>'), opts:[{c:'<button>Send</button>',l:'html'},{c:'<p>Send</p>',l:'html'},{c:'<a>Send</a>',l:'html'},{c:'<input>Send</input>',l:'html'}], ans:0},
+  {tp:t2('محاذاة النص','Text alignment'), p:t2('أي قاعدة CSS وضعت العنوان في المنتصف هكذا؟','Which CSS rule moved the heading to the centre like this?'),
+     pic:TWO(BROW('index.html','<div style="font-size:20px;font-weight:700">Welcome</div>'), BROW('index.html','<div style="font-size:20px;font-weight:700;text-align:center">Welcome</div>'), 'Before', 'After'),
+     opts:[{c:'h1 {\n  text-align: center;\n}',l:'css'},{c:'h1 {\n  color: center;\n}',l:'css'},{c:'h1 {\n  font-size: center;\n}',l:'css'},{c:'center {\n  h1: text;\n}',l:'css'}], ans:0},
+  {tp:t2('التعليقات في CSS','CSS comments'), p:t2('أي سطر هو تعليق (Comment) صحيح في CSS؟','Which line is a correct CSS comment?'), opts:[{c:'# my colors',l:'css'},{c:'// my colors',l:'css'},{c:'/* my colors */',l:'css'},{c:'<-- my colors -->',l:'css'}], ans:2},
+  {tp:t2('حالات الروابط (hover)','Link states (hover)'), p:t2('أي قاعدة CSS تغيّر لون الرابط عندما يقف الماوس عليه؟','Which CSS rule changes a link\'s colour when the mouse is over it?'), opts:[{c:'a:click {\n  color: red;\n}',l:'css'},{c:'a:hover {\n  color: red;\n}',l:'css'},{c:'a:mouse {\n  color: red;\n}',l:'css'},{c:'a {\n  hover: red;\n}',l:'css'}], ans:1},
+  {tp:'Flexbox', p:t2('المربعات كانت تحت بعض وأصبحت جنب بعض. أي CSS عمل ذلك للـ container؟','The boxes were stacked and are now side by side. Which CSS on the container did it?'),
+     pic:TWO('<div class="fx col"><i></i><i></i><i></i></div>', '<div class="fx"><i></i><i></i><i></i></div>', 'Before', 'After'),
+     opts:[{c:'.container {\n  display: block;\n}',l:'css'},{c:'.container {\n  text-align: center;\n}',l:'css'},{c:'.container {\n  display: flex;\n}',l:'css'},{c:'.container {\n  color: row;\n}',l:'css'}], ans:2}
+ ],
+ 'web-s':[
+  {tp:t2('القوائم المتداخلة','Nested lists'), p:t2('أي كود يعرض هذه القائمة المتداخلة؟','Which code shows this nested list?'),
+     pic:BROW('index.html','<ul style="margin:0;padding-left:22px"><li>Fruits<ul style="padding-left:20px"><li>Apple</li><li>Mango</li></ul></li><li>Juice</li></ul>'),
+     opts:[{c:'<ul>\n  <li>Fruits</li>\n  <li>Apple</li>\n  <li>Mango</li>\n  <li>Juice</li>\n</ul>',l:'html'},{c:'<ul>\n  <li>Fruits\n    <ul>\n      <li>Apple</li>\n      <li>Mango</li>\n    </ul>\n  </li>\n  <li>Juice</li>\n</ul>',l:'html'},{c:'<ol>\n  <li>Fruits</li>\n  <ol>Apple Mango</ol>\n</ol>',l:'html'},{c:'<li>Fruits\n  <li>Apple</li>\n</li>',l:'html'}], ans:1},
+  {tp:t2('الجداول (Tables)','Tables'), p:t2('أي وسم يجعل خلايا الصف الأول عناوين عريضة (Header) كما في الصورة؟','Which tag makes the first-row cells bold headers like in the picture?'),
+     pic:BROW('index.html','<table style="border-collapse:collapse;font-size:14px"><tr><th style="border:1px solid #999;padding:3px 10px">Name</th><th style="border:1px solid #999;padding:3px 10px">Age</th></tr><tr><td style="border:1px solid #999;padding:3px 10px">Ali</td><td style="border:1px solid #999;padding:3px 10px">12</td></tr></table>'),
+     opts:[{o:'<td>'},{o:'<tr>'},{o:'<th>'},{o:'<thead-cell>'}], ans:2},
+  {tp:t2('تنسيق النص','Text formatting'), p:t2('السعر القديم عليه خط (مشطوب). أي وسم يعمل ذلك؟','The old price is crossed out. Which tag does it?'),
+     pic:BROW('index.html','<p style="font-size:18px">Price: <del>$20</del> $15</p>'), opts:[{o:'<b>'},{o:'<i>'},{o:'<del>'},{o:'<hr>'}], ans:2},
+  {tp:t2('Iframe و YouTube','Iframes & YouTube'), p:t2('أي وسم نستخدمه لعرض فيديو YouTube داخل صفحتنا؟','Which tag do we use to show a YouTube video inside our page?'), opts:[{o:'<iframe>'},{o:'<youtube>'},{o:'<link>'},{o:'<frame-video>'}], ans:0},
+  {tp:t2('النماذج (Forms)','Forms'), p:t2('أي كود يربط الـ label بحقل الإدخال بطريقة صحيحة؟','Which code connects the label to the input correctly?'),
+     opts:[{c:'<label>Email</label>\n<input>',l:'html'},{c:'<label for="email">Email</label>\n<input id="email" type="email">',l:'html'},{c:'<label id="email">Email</label>\n<input for="email">',l:'html'},{c:'<input label="Email">',l:'html'}], ans:1},
+  {tp:t2('النماذج (Forms)','Forms'), p:t2('أي عنصر يصنع مربع كتابة كبير لعدة أسطر مثل الصورة؟','Which element makes a big multi-line text box like this?'),
+     pic:BROW('contact.html','<div style="font:14px system-ui"><div style="margin-bottom:4px">Message</div><div style="border:1.5px solid #9aa7b4;border-radius:4px;height:60px;width:200px;padding:4px;color:#999">Write here...</div></div>'),
+     opts:[{c:'<input type="text">',l:'html'},{c:'<textarea></textarea>',l:'html'},{c:'<input type="big">',l:'html'},{c:'<p contenteditable></p>',l:'html'}], ans:1},
+  {tp:t2('إضافة CSS (External)','Adding CSS (external)'), p:t2('أي سطر داخل <head> يربط الصفحة بملف style.css؟','Which line inside <head> links the page to style.css?'), opts:[{c:'<style src="style.css">',l:'html'},{c:'<css href="style.css">',l:'html'},{c:'<link rel="stylesheet" href="style.css">',l:'html'},{c:'<script href="style.css">',l:'html'}], ans:2},
+  {tp:t2('المحددات (Grouping)','Selectors (grouping)'), p:t2('أي قاعدة تجعل لون h1 و p أزرق معًا في قاعدة واحدة؟','Which single rule makes both h1 and p blue?'), opts:[{c:'h1 p {\n  color: blue;\n}',l:'css'},{c:'h1 + p {\n  color: blue;\n}',l:'css'},{c:'h1.p {\n  color: blue;\n}',l:'css'},{c:'h1, p {\n  color: blue;\n}',l:'css'}], ans:3},
+  {tp:t2('الخلفيات (Gradient)','Backgrounds (gradient)'), p:t2('أي CSS يصنع خلفية متدرجة من الأزرق إلى الأبيض مثل الصورة؟','Which CSS makes a background that fades from blue to white like this?'),
+     pic:'<div style="width:240px;height:90px;border-radius:10px;background:linear-gradient(#27AAE1,#ffffff);border:1px solid #dbe7f0"></div>',
+     opts:[{c:'background: linear-gradient(blue, white);',l:'css'},{c:'background-color: blue white;',l:'css'},{c:'color: gradient(blue, white);',l:'css'},{c:'background-repeat: blue;',l:'css'}], ans:0},
+  {tp:'Flexbox', p:t2('العناصر جنب بعض وموزعة على الأطراف كما في الصورة. أي قيمة لـ justify-content تعمل ذلك؟','The items sit side by side, spread to the edges like this. Which justify-content value does it?'),
+     pic:'<div class="fx sb" style="width:260px"><i></i><i></i><i></i></div>', opts:[{o:'center'},{o:'flex-start'},{o:'column'},{o:'space-between'}], ans:3}
+ ]
+};
+for (const key in EXTRA) { const [ex, set] = key.split('-'); EX[ex][set].push(...EXTRA[key]); }
 const ORDER = ['pictoblox','python','web'];
 const ICON = {
   pictoblox:'<svg viewBox="0 0 32 32"><rect x="3" y="4" width="17" height="8" rx="2" fill="#FFBF00"/><rect x="7" y="13" width="22" height="7" rx="2" fill="#4C97FF"/><rect x="3" y="21" width="15" height="7" rx="2" fill="#9966FF"/></svg>',
@@ -423,7 +545,7 @@ const ICON = {
 const T = {
  ar:{title:'امتحان <span>تحديد المستوى</span>', sub:'ثلاثة امتحانات قصيرة منفصلة، في كل امتحان 10 أسئلة على الأساسيات فقط. تقدر تمتحن واحد أو اثنين أو الثلاثة.',
    student:'بيانات الطالب', name:'اسم الطالب', namePh:'اكتب الاسم بالكامل', age:'الفئة العمرية', ages:[['6-9','من 6 إلى 9 سنوات','Juniors'],['9-12','من 9 إلى 12 سنة','Seniors']],
-   needInfo:'اختار الفئة العمرية الأول.', newStudent:'مسح كل الإجابات والبدء من جديد', exams:'الامتحانات', q10:'10 أسئلة', notStarted:'لم يبدأ', inProg:(a)=>`جارٍ الحل · أجاب ${a} من 10`, doneSt:(s)=>`انتهى · ${s} من 10`,
+   needInfo:'اختار الفئة العمرية الأول.', newStudent:'مسح كل الإجابات والبدء من جديد', exams:'الامتحانات', q10:'10 أسئلة، وتقدر تزودها لحد 20', notStarted:'لم يبدأ', inProg:(a,n)=>`جارٍ الحل · أجاب ${a} من ${n}`, doneSt:(s,n)=>`انتهى · ${s} من ${n}`, more:'+ 5 أسئلة كمان', moreHint:(n)=>`حليت ${n} سؤال. تقدر تسلّم دلوقتي، أو تاخد 5 أسئلة كمان.`,
    start:'ابدأ الامتحان', cont:'كمّل الامتحان', view:'عرض النتيجة', retake:'إعادة', report:'تقرير تحديد المستوى', reportSub:'يتحدّث تلقائيًا بعد كل امتحان.',
    th:['الامتحان','الدرجة','المستوى','التوصية'], rec:'الاقتراح المبدئي للبداية', copy:'نسخ التقرير', copied:'تم نسخ التقرير', noneYet:'لم يتم حل أي امتحان بعد.',
    recStart:(c)=>`يبدأ: ${c}`, recPend:(n)=>`أساسياته جيدة حتى الآن. خلّيه يمتحن «${n}» عشان نحدد المستوى بدقة.`, recAdv:'متمكن من أساسيات الثلاثة مستويات، ويمكن أن يبدأ في المستويات المتقدمة (Advanced).',
@@ -437,7 +559,7 @@ const T = {
    advBtn:'المسارات المتقدمة ←', advT:'امتحانات المسارات المتقدمة', advP:'امتحان لكل مستوى في مسارات الويب والموبايل والألعاب والذكاء الاصطناعي.', advGo:'ادخل على المسارات المتقدمة'},
  en:{title:'Placement <span>Test</span>', sub:'Three short, separate exams, 10 questions each, on the basics only. Take one, two or all three.',
    student:'Student details', name:'Student name', namePh:'Full name', age:'Age group', ages:[['6-9','6 to 9 years','Juniors'],['9-12','9 to 12 years','Seniors']],
-   needInfo:'Choose an age group first.', newStudent:'Clear all answers and start over', exams:'Exams', q10:'10 questions', notStarted:'Not started', inProg:(a)=>`In progress · ${a} of 10 answered`, doneSt:(s)=>`Finished · ${s} of 10`,
+   needInfo:'Choose an age group first.', newStudent:'Clear all answers and start over', exams:'Exams', q10:'10 questions, up to 20 if you want more', notStarted:'Not started', inProg:(a,n)=>`In progress · ${a} of ${n} answered`, doneSt:(s,n)=>`Finished · ${s} of ${n}`, more:'+ 5 more questions', moreHint:(n)=>`That was question ${n}. Submit now, or take 5 more questions.`,
    start:'Start exam', cont:'Continue', view:'View result', retake:'Retake', report:'Placement report', reportSub:'Updates after every exam.',
    th:['Exam','Score','Level','Recommendation'], rec:'Suggested starting point', copy:'Copy report', copied:'Report copied', noneYet:'No exam finished yet.',
    recStart:(c)=>`Start: ${c}`, recPend:(n)=>`Basics look good so far. Take the "${n}" exam to place the student accurately.`, recAdv:'Strong in the basics of all three levels, and can start the Advanced levels.',
@@ -461,7 +583,9 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L = () => T[S.lang];
 const tx = o => o == null ? '' : (typeof o === 'string' ? o : o[S.lang]);
-const level = sc => sc >= 9 ? 3 : sc >= 7 ? 2 : sc >= 4 ? 1 : 0;
+const level = (sc, tot) => { const r = sc / (tot || 10); return r >= 0.9 ? 3 : r >= 0.7 ? 2 : r >= 0.4 ? 1 : 0; };
+const nOf = e => e.n || 10;
+const MAXQ = 20;
 const track = () => (L().ages.find(a => a[0] === S.student.age) || [])[2] || '';
 let timer = null, curEx = null;
 const setFor = () => S.student.age === '6-9' ? 'j' : 's';
@@ -523,13 +647,14 @@ function topHtml(q){
   let h = '';
   if (q.pic) h += `<div class="pic">${q.pic}</div>`;
   if (q.code) h += `<div class="qcode">${codeBox(q.code, q.lang || 'py')}</div>`;
-  if (q.script) h += scriptHtml(q.script);
   if (q.list) h += `<div class="lst"><div class="lh">${esc(q.list.name)}</div>${q.list.items.map((x, k) => `<div class="li"><span>${k+1}</span><b>${esc(x)}</b></div>`).join('')}<div class="lf">length ${q.list.items.length}</div></div>`;
+  if (q.script) h += scriptHtml(q.script);
   if (q.pv) h += `<div class="browser"><div class="bb"><i></i><i></i><i></i><span>index.html</span></div><div class="pv">${q.pv}</div></div>`;
   return h;
 }
 function optBody(o, id){
   if (o.b) return blockImg(o.b);
+  if (o.sc) return scriptHtml(o.sc);
   if (o.c) return codeBox(o.c, o.l || (id === 'python' ? 'py' : 'html'));
   if (o.o !== undefined) return `<div class="o" dir="ltr">${esc(o.o)}</div>`;
   return `<div class="t">${esc(tx(o.t))}</div>`;
@@ -548,18 +673,18 @@ function show(view){
 function statusOf(id){
   const e = S.ex[id], t = L();
   if (!e) return ['', t.notStarted];
-  if (e.done) return ['ok', t.doneSt(e.score)];
-  return ['go', t.inProg(e.ans.filter(a => a !== null).length)];
+  if (e.done) return ['ok', t.doneSt(e.score, e.total || nOf(e))];
+  return ['go', t.inProg(e.ans.slice(0, nOf(e)).filter(a => a !== null).length, nOf(e))];
 }
 function renderHome(){
   const t = L(), st = S.student;
   const cards = ORDER.map(id => {
     const X = EX[id], e = S.ex[id], [dc, label] = statusOf(id);
-    const pct = e ? (e.done ? e.score*10 : e.ans.filter(a => a !== null).length*10) : 0;
+    const pct = e ? Math.round(100 * (e.done ? e.score / (e.total || nOf(e)) : e.ans.slice(0, nOf(e)).filter(a => a !== null).length / nOf(e))) : 0;
     return `<article class="ex">
       <div class="top"><div class="ic" style="background:${X.tint}">${ICON[id]}</div><div><h3>${esc(tx(X.name))} · ${X.tool}</h3><div class="lv">${t.q10}</div></div></div>
       <div class="bd"><ul>${tx(X.covers).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-        <div class="st"><span class="dot ${dc}"></span>${esc(label)}</div><div class="mini"><i style="width:${pct}%;${e&&e.done?`background:${LVC[level(e.score)]}`:''}"></i></div></div>
+        <div class="st"><span class="dot ${dc}"></span>${esc(label)}</div><div class="mini"><i style="width:${pct}%;${e&&e.done?`background:${LVC[level(e.score, e.total || nOf(e))]}`:''}"></i></div></div>
       <div class="ft">${e && e.done
         ? `<a class="btn" href="#${id}">${t.view}</a><button class="btn ghost" data-retake="${id}">${t.retake}</button>`
         : `<button class="btn" data-start="${id}">${e ? t.cont : t.start}</button>`}</div>
@@ -580,7 +705,7 @@ function renderHome(){
 }
 function startExam(id){
   if (!S.student.age) { location.hash = ''; renderHome(); $('err').hidden = false; $('err').scrollIntoView({block:'center'}); return; }
-  if (!S.ex[id]) S.ex[id] = {ans:Array(10).fill(null), cur:0, elapsed:0, done:false, score:0, set:setFor()};
+  if (!S.ex[id]) S.ex[id] = {ans:Array(MAXQ).fill(null), cur:0, elapsed:0, done:false, score:0, set:setFor(), n:10};
   save();
   if (location.hash !== '#' + id) location.hash = id; else route();
 }
@@ -593,16 +718,18 @@ function renderExam(id){
 }
 function tick(e){ const m = Math.floor(e.elapsed/60), s = e.elapsed%60; $('clock').textContent = `⏱ ${m}:${String(s).padStart(2,'0')}`; }
 function renderQ(){
-  const id = curEx, X = EX[id], e = S.ex[id], t = L(), i = e.cur, q = qsOf(id)[i];
-  const answered = e.ans.filter(a => a !== null).length;
+  const id = curEx, X = EX[id], e = S.ex[id], t = L(), i = e.cur, q = qsOf(id)[i], n = nOf(e), last = i === n - 1, canMore = n < Math.min(MAXQ, qsOf(id).length);
+  while (e.ans.length < MAXQ) e.ans.push(null);
+  const answered = e.ans.slice(0, n).filter(a => a !== null).length;
   $('exam').innerHTML = `
    <div class="ehead"><div class="ic" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:${X.tint}">${ICON[id].replace('<svg','<svg width="26" height="26"')}</div><h2>${esc(tx(X.name))} · ${X.tool}</h2><div class="sp"></div><a class="btn ghost" href="#">${t.home}</a></div>
-   <div class="prog"><i style="width:${answered*10}%"></i></div>
-   <nav class="nav">${qsOf(id).map((_, k) => `<button data-k="${k}" class="${e.ans[k]!==null?'done':''} ${k===i?'cur':''}" aria-label="${t.q} ${k+1}">${k+1}</button>`).join('')}</nav>
-   <div class="card q"><div class="qh"><span>${t.q} ${i+1} <span class="tp">${t.of} 10</span></span><span class="tp">${esc(tx(q.tp))}</span></div>
+   <div class="prog"><i style="width:${Math.round(answered*100/n)}%"></i></div>
+   <nav class="nav">${qsOf(id).slice(0, n).map((_, k) => `<button data-k="${k}" class="${e.ans[k]!==null?'done':''} ${k===i?'cur':''}" aria-label="${t.q} ${k+1}">${k+1}</button>`).join('')}</nav>
+   <div class="card q"><div class="qh"><span>${t.q} ${i+1} <span class="tp">${t.of} ${n}</span></span><span class="tp">${esc(tx(q.tp))}</span></div>
     <div class="qb"><p class="prompt">${esc(tx(q.p))}</p>${topHtml(q)}
      <div class="ops ${oneCol(q)}" role="radiogroup">${q.opts.map((o, k) => optHtml(o, k, e.ans[i]===k ? 'sel' : '', id)).join('')}</div></div></div>
-   <div class="foot"><button class="btn ghost" id="prevBtn" ${i===0?'disabled':''}>${t.prev}</button><button class="btn ${i===9?'sun':''}" id="nextBtn">${i===9?t.finish:t.next}</button></div>`;
+   ${last && canMore ? `<p class="morehint">${t.moreHint(n)}</p>` : ''}
+   <div class="foot"><button class="btn ghost" id="prevBtn" ${i===0?'disabled':''}>${t.prev}</button><span class="footr">${last && canMore ? `<button class="btn ghost morebtn" id="moreBtn">${t.more}</button>` : ''}<button class="btn ${last?'sun':''}" id="nextBtn">${last?t.finish:t.next}</button></span></div>`;
   checkImgs($('exam'));
 }
 function pick(k){ const e = S.ex[curEx]; e.ans[e.cur] = k; save(); renderQ(); }
@@ -610,23 +737,24 @@ let modalAct = null;
 function ask(title, body, yes, act){ $('mT').textContent = title; $('mP').textContent = body; $('mYes').textContent = yes; $('mNo').textContent = L().no; modalAct = act; $('modal').hidden = false; $('mYes').focus(); }
 function submit(){
   const e = S.ex[curEx];
-  e.score = qsOf(curEx).reduce((a, q, i) => a + (e.ans[i] === q.ans ? 1 : 0), 0);
+  e.total = nOf(e);
+  e.score = qsOf(curEx).slice(0, e.total).reduce((a, q, i) => a + (e.ans[i] === q.ans ? 1 : 0), 0);
   e.done = true; save(); clearInterval(timer); timer = null;
   route();
 }
 function renderResult(id){
   curEx = id; show('result');
-  const t = L(), X = EX[id], e = S.ex[id], lv = level(e.score), col = LVC[lv];
+  const t = L(), X = EX[id], e = S.ex[id], tot = e.total || nOf(e), lv = level(e.score, tot), col = LVC[lv];
   const C = 2*Math.PI*62, m = Math.floor(e.elapsed/60), s = e.elapsed%60;
   const nextId = ORDER.find(k => !S.ex[k] || !S.ex[k].done);
-  const topics = qsOf(id).map((q, i) => `<div><span class="${e.ans[i]===q.ans?'y':'x'}">${e.ans[i]===q.ans?'✓':'✗'}</span>${esc(tx(q.tp))}</div>`).join('');
-  const review = qsOf(id).map((q, i) => {
+  const topics = qsOf(id).slice(0, tot).map((q, i) => `<div><span class="${e.ans[i]===q.ans?'y':'x'}">${e.ans[i]===q.ans?'✓':'✗'}</span>${esc(tx(q.tp))}</div>`).join('');
+  const review = qsOf(id).slice(0, tot).map((q, i) => {
     const a = e.ans[i], st = a === null ? 'skip' : a === q.ans ? 'ok' : 'bad';
     return `<div class="rq"><div class="h ${st}">${t.q} ${i+1} · ${esc(tx(q.tp))} · ${st==='skip'?t.none:st==='ok'?'✓':'✗'}</div><p class="prompt" style="font-size:16px">${esc(tx(q.p))}</p>${topHtml(q)}
       <div class="ops ${oneCol(q)}">${q.opts.map((o, k) => optHtml(o, k, 'static ' + (k===q.ans ? 'right' : k===a ? 'wrong' : ''), id)).join('')}</div></div>`;
   }).join('');
   $('result').innerHTML = `
-   <div class="score"><svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#e6f5fc" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*e.score/10} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" fill="#3B3B3B" font-size="34" font-weight="800" font-family="Cairo">${e.score}/10</text></svg>
+   <div class="score"><svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#e6f5fc" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*e.score/tot} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" fill="#3B3B3B" font-size="34" font-weight="800" font-family="Cairo">${e.score}/${tot}</text></svg>
     <div><p class="small">${esc(tx(X.name))} · ${X.tool}</p><h2>${t.resT}</h2>
      <p><span class="badge" style="background:${col}">${esc(t.lv[lv][0])}</span> ${esc(t.lv[lv][1])}</p>
      <p class="small">${t.time}: ${m}:${String(s).padStart(2,'0')} · ${t.track}: ${esc(track())}</p>
@@ -666,8 +794,11 @@ $('exam').addEventListener('click', e => {
   const ex = S.ex[curEx];
   if (e.target.id === 'prevBtn' && ex.cur > 0) { ex.cur--; save(); renderQ(); }
   if (e.target.id === 'nextBtn') {
-    if (ex.cur < 9) { ex.cur++; save(); renderQ(); window.scrollTo({top:0}); }
-    else ask(L().sure, L().left(ex.ans.filter(a => a === null).length), L().yes, submit);
+    if (ex.cur < nOf(ex) - 1) { ex.cur++; save(); renderQ(); window.scrollTo({top:0}); }
+    else ask(L().sure, L().left(ex.ans.slice(0, nOf(ex)).filter(a => a === null).length), L().yes, submit);
+  }
+  if (e.target.id === 'moreBtn') {
+    const n = nOf(ex); ex.n = Math.min(MAXQ, n + 5, qsOf(curEx).length); ex.cur = n; save(); renderQ(); window.scrollTo({top:0});
   }
 });
 $('exam').addEventListener('keydown', e => { const o = e.target.closest('.op'); if (o && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(+o.dataset.i); } });
