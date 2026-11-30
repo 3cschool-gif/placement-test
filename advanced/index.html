@@ -175,6 +175,30 @@ details.rv summary{cursor:pointer;font-weight:800;padding:6px 0}
 .track .ph .phi svg{width:64px;height:64px;opacity:.85}
 .track .ph.fb img{display:none}
 .track .ph:not(.fb) .phi{display:none}
+.pic{display:flex;justify-content:center;align-items:center;background:#f1f6fa;border-radius:16px;padding:16px;margin-bottom:14px;direction:ltr;text-align:left;max-width:640px}
+.pic .browser{margin:0;width:100%;max-width:320px}
+.pic2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.pic2 small{display:block;font:700 12px system-ui;color:#6b7380;margin-bottom:4px}
+.pp{width:178px;border:4px solid #3B3B3B;border-radius:24px;overflow:hidden;background:#fff;font-family:system-ui,sans-serif}
+.pp-bar{background:#027DFD;color:#fff;font-size:13px;font-weight:700;padding:14px 12px 9px}
+.pp-body{padding:10px;min-height:150px;position:relative}
+.pp-row{background:#cfe4f6;border-radius:6px;margin-bottom:7px}
+.pp-post{display:flex;gap:7px;align-items:center;margin-bottom:9px}.pp-post i{width:24px;height:24px;border-radius:50%;background:#9ccaf0;flex:none}.pp-post div{flex:1}.pp-post b{display:block;height:7px;background:#dbe7f0;border-radius:4px;margin:4px 0}
+.pp-scroll{position:absolute;right:3px;top:12px;width:4px;height:44px;background:#9aa7b4;border-radius:3px}
+.pp-img{position:relative;border-radius:8px;overflow:hidden;margin-bottom:8px;line-height:0}.pp-img span{position:absolute;left:8px;top:8px;background:#e2493f;color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;line-height:1.3}
+.pp-field{border:1.5px solid #c4ccd4;border-radius:7px;padding:7px 8px;font-size:12px;color:#8a95a3;margin-bottom:8px}.pp-field.bad{border-color:#e2493f;margin-bottom:3px}
+.pp-err{color:#e2493f;font-size:11px;font-weight:600;margin-bottom:8px}
+.pp-btn{background:#027DFD;color:#fff;text-align:center;border-radius:7px;padding:7px;font-size:12px;font-weight:700;margin-top:4px}.pp-btn.alt{background:#fff;color:#3B3B3B;border:1.5px solid #c4ccd4;margin-top:8px}
+.ed{width:270px;background:#d6d6d6;border:1px solid #9a9a9a;border-radius:6px;overflow:hidden;font:12px/1.4 system-ui,sans-serif;color:#222}
+.ed-h{background:#bdbdbd;padding:5px 10px;font-weight:700}
+.ed-r{padding:6px 10px;border-top:1px solid #c2c2c2;background:#e4e4e4}.ed-r b{display:block}.ed-r span{color:#555}.ed-r.hi{background:#cfe6fb}
+.tree{font:14px/1.6 "JetBrains Mono",monospace;white-space:pre;color:#24292f;background:#fff;border:1.5px solid #dbe7f0;border-radius:10px;padding:10px 16px}.tree b{color:#e2493f}
+.fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:420px;background:#fff;border:1.5px solid #dbe7f0;border-radius:10px;overflow:hidden;font:13px system-ui}
+.fs>div{padding:8px 10px;border-inline-start:1px solid #dbe7f0}.fs>div:first-child{border:0}.fs small{display:block;color:#6b7380;font-size:11px;margin-bottom:4px}.fs b{display:block;background:#e6f5fc;border-radius:5px;padding:3px 6px;margin-bottom:3px}.fs span{display:block;padding:3px 6px;font-family:"JetBrains Mono",monospace;font-size:12px;overflow-wrap:anywhere}
+.hb{display:flex;align-items:center;gap:8px;background:#2b2b2b;border-radius:10px;padding:10px 14px;width:260px}.hb span{color:#e2493f;font-size:20px}.hb div{flex:1;height:16px;background:#555;border-radius:8px;overflow:hidden}.hb i{display:block;height:100%;background:#1fa463}
+.dt{border-collapse:collapse;background:#fff;font:13px "JetBrains Mono",monospace;width:auto}.dt th,.dt td{border:1px solid #dbe7f0;padding:5px 10px;text-align:center}.dt th{background:#eef3f8;font-family:system-ui;font-weight:700;color:#3B3B3B}.dt td.nan{color:#e2493f;font-weight:700}.dt.cm td{font-size:16px;font-weight:700}.dt td.g{background:#e6f6ee}
+.fakebtn{display:inline-block;background:#27AAE1;color:#fff;border-radius:6px;padding:5px 14px;font:700 13px system-ui}
+@media(max-width:600px){.pic{padding:10px}.pic2{grid-template-columns:minmax(0,1fr)}.ed{width:100%}.dt{font-size:12px}.dt th,.dt td{padding:4px 6px}}
 .back{font-size:14px;font-weight:700;color:var(--blue-d);text-decoration:none;white-space:nowrap}
 .back:hover{text-decoration:underline}
 .hero .in.one{grid-template-columns:minmax(0,1fr)}
@@ -221,6 +245,22 @@ details.rv summary{cursor:pointer;font-weight:800;padding:6px 0}
 <script>
 {
 const t2 = (ar, en) => ({ar, en});
+/* ---------- Picture helpers (drawn, so they always load) ---------- */
+const PIC = {
+  phone:(title, body) => `<div class="pp"><div class="pp-bar">${title}</div><div class="pp-body">${body}</div></div>`,
+  browser:(url, body) => `<div class="browser"><div class="bb"><i></i><i></i><i></i><span>${url}</span></div><div class="pv">${body}</div></div>`,
+  panel:(title, rows) => `<div class="ed"><div class="ed-h">${title}</div>${rows.map(r => `<div class="ed-r ${r.hi ? 'hi' : ''}" style="${r.pad ? 'padding-left:' + (10 + r.pad*16) + 'px' : ''}">${r.t}</div>`).join('')}</div>`,
+  two:(a, b, la, lb) => `<div class="pic2"><div><small>${la}</small>${a}</div><div><small>${lb}</small>${b}</div></div>`,
+  svg:(w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" style="max-width:100%;height:auto" font-family="system-ui,sans-serif">${inner}</svg>`,
+  axes:(w, h, xl, yl) => `<line x1="30" y1="${h-24}" x2="${w-8}" y2="${h-24}" stroke="#9aa7b4"/><line x1="30" y1="8" x2="30" y2="${h-24}" stroke="#9aa7b4"/>${xl ? `<text x="${w-10}" y="${h-8}" text-anchor="end" font-size="12" fill="#6b7380">${xl}</text>` : ''}${yl ? `<text x="12" y="16" font-size="12" fill="#6b7380" transform="rotate(-90 12 16)" text-anchor="end">${yl}</text>` : ''}`,
+  dots:(pts, c) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${c || '#27AAE1'}"/>`).join(''),
+  curve:pts => { let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || p2; d += ` C${(p1[0] + (p2[0]-p0[0])/6).toFixed(1)} ${(p1[1] + (p2[1]-p0[1])/6).toFixed(1)},${(p2[0] - (p3[0]-p1[0])/6).toFixed(1)} ${(p2[1] - (p3[1]-p1[1])/6).toFixed(1)},${p2[0]} ${p2[1]}`; } return d; },
+  table:(head, rows) => `<table class="dt"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td class="${c === 'NaN' ? 'nan' : ''}">${c}</td>`).join('')}</tr>`).join('')}</table>`,
+  box:(x, y, w, h, t, fill, col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill || '#e6f5fc'}" stroke="${col || '#27AAE1'}"/><text x="${x + w/2}" y="${y + h/2 + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#3B3B3B">${t}</text>`,
+  arrow:(x1, y1, x2, y2, label) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6b7380" stroke-width="1.6" marker-end="url(#ah)"/>${label ? `<text x="${(x1+x2)/2 + 6}" y="${(y1+y2)/2 - 4}" font-size="12" font-weight="700" fill="#1386b8">${label}</text>` : ''}`,
+  defs:'<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7380"/></marker></defs>'
+};
+
 const TR = {
 /* ---------- WEB FULL STACK ---------- */
 web:{
@@ -415,6 +455,137 @@ ai:{
  ]}
 
 };
+/* ---------- Picture questions: replace a text question on the same topic ---------- */
+const PH = (h, extra) => `<div class="pp-row" style="height:${h || 26}px;${extra || ''}"></div>`;
+const PICQ = {
+ 'web-1':{
+  0:{tp:'DOM & variables', p:t2('الرقم يزيد 1 مع كل ضغطة على الزر. أي سطر نكتبه مكان // ???','The number goes up by 1 on every click. Which line replaces // ???'),
+     pic:PIC.browser('index.html','<div style="text-align:center;padding:8px"><div style="font-size:22px;margin-bottom:10px">Clicked: 3</div><span class="fakebtn">Click me</span></div>'),
+     lang:'js', code:'let count = 0;\n\nbtn.addEventListener("click", () => {\n  // ???\n  counter.textContent = "Clicked: " + count;\n});',
+     opts:[{c:'count = 1;',l:'js'},{c:'count++;',l:'js'},{c:'count--;',l:'js'},{c:'count = count;',l:'js'}], ans:1},
+  3:{tp:'DOM styles', p:t2('الضغط على الزر يجعل العنوان أحمر. أي سطر يعمل ذلك؟ (title هو الـ h1)','Clicking the button turns the heading red. Which line does it? (title is the h1)'),
+     pic:PIC.two(PIC.browser('index.html','<div style="font-size:22px;font-weight:700;margin:4px 0 8px">Welcome</div><span class="fakebtn">Change</span>'), PIC.browser('index.html','<div style="font-size:22px;font-weight:700;margin:4px 0 8px;color:#e2493f">Welcome</div><span class="fakebtn">Change</span>'), 'Before click', 'After click'),
+     opts:[{c:'title.color = "red";',l:'js'},{c:'title.textContent = "red";',l:'js'},{c:'title.style.color = "red";',l:'js'},{c:'title.style = red;',l:'js'}], ans:2}
+ },
+ 'web-2':{
+  2:{tp:'Dynamic routes', p:t2('فتح الرابط /hello/Sara يعرض هذه الصفحة. أي كود يعمل ذلك؟','Opening /hello/Sara shows this page. Which code does it?'),
+     pic:PIC.browser('127.0.0.1:5000/hello/Sara','<div style="font-size:22px;padding:6px 0">Hello Sara</div>'),
+     opts:[{c:'@app.route("/hello")\ndef hello(name):\n    return f"Hello {name}"',l:'py'},{c:'@app.route("/hello/name")\ndef hello():\n    return "Hello name"',l:'py'},{c:'@app.route("/hello/<name>")\ndef hello(name):\n    return "Hello {name}"',l:'py'},{c:'@app.route("/hello/<name>")\ndef hello(name):\n    return f"Hello {name}"',l:'py'}], ans:3},
+  3:{tp:'Project structure', p:t2('هذا مشروع Flask. ما اسم الفولدر الناقص الذي يحتوي على index.html؟','This is a Flask project. What is the missing folder that holds index.html?'),
+     pic:'<div class="tree">my_blog/\n├── app.py\n├── <b>???</b>/\n│   └── index.html\n└── static/\n    └── style.css</div>',
+     opts:[{o:'templates'},{o:'static'},{o:'pages'},{o:'html'}], ans:0}
+ },
+ 'mobile-1':{
+  1:{tp:'Scaffold & AppBar', p:t2('ما اسم الـ Widget الذي يعرض شريط العنوان أعلى الشاشة (المحدد بالخط المتقطع)؟','What is the widget that shows the title bar at the top (the dashed box)?'),
+     pic:`<div class="pp"><div class="pp-bar" style="outline:3px dashed #F7B500;outline-offset:-4px">My App</div><div class="pp-body">${PH(26)}${PH(26)}${PH(60)}</div></div>`,
+     opts:[{o:'Scaffold'},{o:'TopBar'},{o:'Header'},{o:'AppBar'}], ans:3},
+  8:{tp:'Layout widgets', p:t2('أي Widget يرتّب المربعات الثلاثة تحت بعض كما في الصورة؟','Which widget places the three boxes one under another like this?'),
+     pic:PIC.phone('My Shop', PH(34)+PH(34)+PH(34)),
+     opts:[{o:'Row'},{o:'Stack'},{o:'Column'},{o:'Wrap'}], ans:2}
+ },
+ 'mobile-2':{
+  3:{tp:'ListView', p:t2('شاشة فيها منشورات كثيرة نعمل لها Scroll لأسفل. أي Widget نستخدم؟','A screen with many posts that scrolls down. Which widget do we use?'),
+     pic:PIC.phone('Feed', [1,2,3,4].map(() => '<div class="pp-post"><i></i><div><b></b><b style="width:60%"></b></div></div>').join('') + '<div class="pp-scroll"></div>'),
+     opts:[{o:'Row'},{o:'Container'},{o:'Stack'},{o:'ListView'}], ans:3},
+  4:{tp:'Stack', p:t2('النص «Sale 50%» مكتوب فوق الصورة. أي Widget يضع عنصرًا فوق عنصر؟','The text "Sale 50%" sits on top of the image. Which widget puts one widget over another?'),
+     pic:PIC.phone('Shop', '<div class="pp-img"><svg viewBox="0 0 140 90" width="100%"><rect width="140" height="90" fill="#bfe3f5"/><path d="M0 90L45 40L75 70L100 45L140 90z" fill="#5aa86a"/><circle cx="110" cy="22" r="10" fill="#FFC93C"/></svg><span>Sale 50%</span></div>' + PH(22)),
+     opts:[{o:'Column'},{o:'Stack'},{o:'Row'},{o:'Expanded'}], ans:1},
+  7:{tp:'Validation', p:t2('الـ validator أظهر هذه الرسالة لأن الحقل فارغ. ماذا أرجع الـ validator؟','The validator showed this message because the field is empty. What did the validator return?'),
+     pic:PIC.phone('Login', '<div class="pp-field bad">Email</div><div class="pp-err">Please enter your email</div><div class="pp-field">Password</div><div class="pp-btn">Log in</div>'),
+     opts:[{o:'null'},{o:'"Please enter your email"'},{o:'true'},{o:'false'}], ans:1}
+ },
+ 'mobile-3':{
+  5:{tp:'Loading UI', p:t2('أثناء تحميل البيانات يظهر هذا الشكل. أي Widget يرسم الدائرة التي تدور؟','While data loads, the app shows this. Which widget draws the spinning circle?'),
+     pic:PIC.phone('Products', '<div style="display:grid;place-items:center;height:150px"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="none" stroke="#d6e6f2" stroke-width="5"/><path d="M22 5a17 17 0 0 1 17 17" fill="none" stroke="#027DFD" stroke-width="5" stroke-linecap="round"/></svg></div>'),
+     opts:[{o:'LinearLayout'},{o:'LoadingText'},{o:'Spinner'},{o:'CircularProgressIndicator'}], ans:3},
+  9:{tp:'Bloc', p:t2('في هذا الرسم لـ Bloc architecture، ما هما A و B؟','In this Bloc architecture diagram, what are A and B?'),
+     pic:PIC.svg(340, 90, PIC.defs + PIC.box(8, 25, 70, 40, 'UI') + PIC.arrow(80, 45, 135, 45, 'A') + PIC.box(137, 25, 70, 40, 'Bloc', '#ecebfb', '#6C5CE7') + PIC.arrow(209, 45, 262, 45, 'B') + PIC.box(264, 25, 70, 40, 'UI')),
+     opts:[{o:'A = States, B = Events'},{o:'A = Widgets, B = JSON'},{o:'A = Events, B = States'},{o:'A = Requests, B = Widgets'}], ans:2}
+ },
+ 'mobile-4':{
+  2:{tp:'Authentication', p:t2('أي خدمة من Firebase مسؤولة عن شاشة تسجيل الدخول هذه؟','Which Firebase service handles this sign-in screen?'),
+     pic:PIC.phone('Welcome', '<div class="pp-field">Email</div><div class="pp-field">Password</div><div class="pp-btn">Sign in</div><div class="pp-btn alt">Sign in with Google</div>'),
+     opts:[{o:'Firebase Authentication'},{o:'Cloud Firestore'},{o:'Firebase Storage'},{o:'Firebase Hosting'}], ans:0},
+  3:{tp:'NoSQL', p:t2('هذه قاعدة بيانات Firestore. ماذا يكون posts؟','This is a Firestore database. What is posts?'),
+     pic:'<div class="fs"><div><small>Collection</small><b>posts</b></div><div><small>Document</small><b>abc123</b><span>xyz789</span></div><div><small>Fields</small><span>title: "Hi"</span><span>likes: 5</span></div></div>',
+     opts:[{t:t2('Document','A document')},{t:t2('Collection','A collection')},{t:t2('Field','A field')},{t:t2('جدول SQL','An SQL table')}], ans:1}
+ },
+ 'games-1':{
+  5:{tp:'Rigidbody', p:t2('الكرة عليها هذه الـ Components. ماذا يحدث عند الضغط على Play؟','The ball has these components. What happens when you press Play?'),
+     pic:PIC.panel('Inspector · Ball', [{t:'<b>Transform</b><span>Position  X 0  Y 5  Z 0</span>'},{t:'<b>Sphere Collider</b>'},{t:'<b>Rigidbody</b><span>Use Gravity ☑</span>', hi:1}]),
+     opts:[{t:t2('لا يحدث شيء','Nothing happens')},{t:t2('تسقط لأسفل','It falls down')},{t:t2('تدور حول نفسها','It spins')},{t:t2('تختفي','It disappears')}], ans:1},
+  8:{tp:'Hierarchy', p:t2('انظر إلى نافذة Hierarchy. أي عنصر هو الـ Parent الخاص بـ ScoreText؟','Look at the Hierarchy. Which object is the parent of ScoreText?'),
+     pic:PIC.panel('Hierarchy · SampleScene', [{t:'Main Camera'},{t:'Directional Light'},{t:'Player'},{t:'▾ Canvas'},{t:'ScoreText', pad:1, hi:1}]),
+     opts:[{o:'Canvas'},{o:'Player'},{o:'Main Camera'},{o:'Directional Light'}], ans:0}
+ },
+ 'games-2':{
+  1:{tp:'Animator', p:t2('هذه النافذة تعرض حالات الحركة (Idle و Run و Hit) والأسهم بينها. ما اسمها؟','This window shows animation states (Idle, Run, Hit) and the arrows between them. What is it?'),
+     pic:PIC.svg(330, 130, PIC.defs + PIC.box(10, 45, 70, 34, 'Entry', '#e6f6ee', '#1fa463') + PIC.arrow(82, 62, 118, 62) + PIC.box(120, 45, 80, 34, 'Idle', '#fff4e0', '#F7B500') + PIC.arrow(202, 55, 238, 30) + PIC.box(240, 10, 80, 34, 'Run', '#e6f5fc') + PIC.arrow(202, 70, 238, 95) + PIC.box(240, 82, 80, 34, 'Hit', '#e6f5fc')),
+     opts:[{o:'Animator'},{o:'Hierarchy'},{o:'Console'},{o:'Project'}], ans:0},
+  3:{tp:'Trail Renderer', p:t2('أي Component يرسم الخط الباهت خلف الكرة؟','Which component draws the fading line behind the ball?'),
+     pic:PIC.svg(300, 110, '<rect width="300" height="110" rx="10" fill="#2f8f5b"/><line x1="150" y1="6" x2="150" y2="104" stroke="#fff" stroke-width="3"/><path d="M20 85 Q120 10 230 45" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".35"/><path d="M120 34 Q180 20 230 45" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".7"/><circle cx="234" cy="47" r="10" fill="#d9f23b" stroke="#9bb020" stroke-width="2"/>'),
+     opts:[{o:'Rigidbody'},{o:'Trail Renderer'},{o:'Animator'},{o:'Audio Source'}], ans:1}
+ },
+ 'games-3':{
+  1:{tp:'Sorting Layers', p:t2('الشجرة تغطي اللاعب بالغلط. ماذا نغيّر ليظهر اللاعب أمام الشجرة؟','The tree covers the player by mistake. What do we change so the player shows in front?'),
+     pic:PIC.svg(280, 130, '<rect width="280" height="130" rx="10" fill="#cfeaf7"/><rect y="100" width="280" height="30" fill="#8bc56a"/><rect x="96" y="40" width="34" height="62" rx="5" fill="#e2493f"/><circle cx="113" cy="30" r="13" fill="#f2c9a0"/><rect x="118" y="58" width="16" height="44" fill="#7a5230"/><circle cx="126" cy="45" r="34" fill="#3f9a55"/><text x="200" y="40" font-size="12" fill="#3B3B3B">Player</text><path d="M196 44 L140 60" stroke="#3B3B3B" stroke-width="1.5"/>'),
+     opts:[{o:'Rigidbody 2D'},{o:'Sorting Layer / Order in Layer'},{o:'Box Collider 2D'},{o:'Audio Source'}], ans:1},
+  5:{tp:'Flip', p:t2('اللاعب ينظر لليمين ونريده ينظر لليسار. أي سطر يعمل ذلك؟','The player faces right and we want it to face left. Which line does it?'),
+     pic:PIC.two(PIC.svg(130, 90, '<rect width="130" height="90" rx="10" fill="#cfeaf7"/><rect x="50" y="30" width="30" height="45" rx="5" fill="#6C5CE7"/><circle cx="74" cy="40" r="4" fill="#fff"/><path d="M84 52 L100 52 M94 46 L100 52 L94 58" stroke="#3B3B3B" stroke-width="2.5" fill="none"/>'), PIC.svg(130, 90, '<rect width="130" height="90" rx="10" fill="#cfeaf7"/><rect x="50" y="30" width="30" height="45" rx="5" fill="#6C5CE7"/><circle cx="56" cy="40" r="4" fill="#fff"/><path d="M46 52 L30 52 M36 46 L30 52 L36 58" stroke="#3B3B3B" stroke-width="2.5" fill="none"/>'), 'Now', 'Wanted'),
+     opts:[{c:'transform.left = true;',l:'cs'},{c:'spriteRenderer.color = Color.left;',l:'cs'},{c:'rb.rotation = "left";',l:'cs'},{c:'spriteRenderer.flipX = true;',l:'cs'}], ans:3}
+ },
+ 'games-4':{
+  2:{tp:'Raycast', p:t2('نريد أن نعرف ماذا يصيب هذا الخط غير المرئي الخارج من السلاح. أي دالة نستخدم؟','We want to know what this invisible line from the gun hits. Which method do we use?'),
+     pic:PIC.svg(300, 110, '<rect width="300" height="110" rx="10" fill="#e9e4da"/><rect x="20" y="50" width="34" height="14" rx="3" fill="#3B3B3B"/><line x1="56" y1="57" x2="228" y2="57" stroke="#e2493f" stroke-width="2" stroke-dasharray="6 5"/><rect x="232" y="28" width="30" height="62" rx="6" fill="#7fa35a"/><circle cx="247" cy="22" r="12" fill="#9cc27a"/><path d="M226 50 l6 7 -6 7" stroke="#F7B500" stroke-width="3" fill="none"/>'),
+     opts:[{o:'Instantiate'},{o:'Physics.Raycast'},{o:'Debug.Log'},{o:'GetComponent'}], ans:1},
+  6:{tp:'Health bar', p:t2('شريط الصحة Slider أقصى قيمة له (Max Value) هي 100، ويظهر هكذا. ما قيمته (value)؟','The health bar is a Slider with Max Value 100, and it looks like this. What is its value?'),
+     pic:'<div class="hb"><span>♥</span><div><i style="width:60%"></i></div></div>',
+     opts:[{o:'60'},{o:'40'},{o:'0.6'},{o:'100'}], ans:0}
+ },
+ 'ai-1':{
+  0:{tp:'Types of ML', p:t2('النموذج رسم هذا الخط ليتوقع سعر الشقة (رقم) من مساحتها. هذه مشكلة من أي نوع؟','The model drew this line to predict an apartment\'s price (a number) from its size. What type of problem is this?'),
+     pic:PIC.svg(280, 160, PIC.axes(280, 160, 'Size', 'Price') + PIC.dots([[55,118],[75,110],[95,98],[118,92],[140,80],[160,70],[185,62],[210,48],[235,40]]) + '<line x1="40" y1="128" x2="255" y2="30" stroke="#e2493f" stroke-width="2.5"/>'),
+     opts:[{o:'Classification'},{o:'Regression'},{o:'Clustering'}], ans:1},
+  1:{tp:'Types of ML', p:t2('هؤلاء عملاء بدون Labels، ونريد تقسيمهم لمجموعات متشابهة. ما نوع المشكلة؟','These customers have no labels, and we want to split them into similar groups. What type of problem is this?'),
+     pic:PIC.svg(280, 160, PIC.axes(280, 160, 'Visits', 'Spending') + PIC.dots([[60,40],[72,32],[55,30],[78,48],[66,52],[175,38],[190,46],[182,28],[198,34],[120,110],[132,100],[110,104],[138,116],[124,122]], '#8a95a3')),
+     opts:[{o:'Regression'},{o:'Classification'},{o:'Clustering'}], ans:2}
+ },
+ 'ai-2':{
+  1:{tp:'Missing values', p:t2('هذا هو df. ما الرقم الذي يظهر لعمود age عند تشغيل df.isna().sum()؟','This is df. What number does df.isna().sum() show for the age column?'),
+     pic:PIC.table(['', 'name', 'age', 'city'], [['0','Ali','12','Cairo'],['1','Sara','NaN','Giza'],['2','Omar','14','NaN'],['3','Mona','NaN','Alex']]),
+     opts:[{o:'0'},{o:'1'},{o:'2'},{o:'3'}], ans:2},
+  6:{tp:'Charts', p:t2('هذا الرسم يوضح عدد الطلاب في كل فئة عمرية. ما اسمه؟','This chart shows how many students fall in each age range. What is it called?'),
+     pic:PIC.svg(280, 160, PIC.axes(280, 160, '', 'Students') + [[8,30],[9,55],[10,90],[11,110],[12,80],[13,50],[14,25]].map(([a,h],i) => `<rect x="${40 + i*32}" y="${136-h}" width="31" height="${h}" fill="#27AAE1" stroke="#fff"/><text x="${55 + i*32}" y="150" font-size="11" text-anchor="middle" fill="#6b7380">${a}</text>`).join('')),
+     opts:[{o:'Pie chart'},{o:'Line plot'},{o:'Histogram'},{o:'Scatter plot'}], ans:2},
+  7:{tp:'Seaborn', p:t2('أي كود في Seaborn يرسم شكلًا مثل هذا؟','Which Seaborn code draws a chart like this?'),
+     pic:PIC.svg(250, 160, (() => { const L = ['age','height','score'], M = [[1,0.8,-0.2],[0.8,1,0.1],[-0.2,0.1,1]], col = v => v >= 0.9 ? '#1386b8' : v >= 0.6 ? '#4fb6e3' : v >= 0 ? '#cde9f7' : '#fbd9c9'; let s = ''; M.forEach((r,i) => r.forEach((v,j) => { s += `<rect x="${70 + j*58}" y="${10 + i*44}" width="56" height="42" fill="${col(v)}"/><text x="${98 + j*58}" y="${36 + i*44}" text-anchor="middle" font-size="13" font-weight="700" fill="${v >= 0.6 ? '#fff' : '#3B3B3B'}">${v.toFixed(1)}</text>`; })); L.forEach((l,i) => { s += `<text x="64" y="${36 + i*44}" text-anchor="end" font-size="12" fill="#6b7380">${l}</text>`; }); return s; })()),
+     opts:[{c:'sns.countplot(...)',l:'py'},{c:'sns.heatmap(df.corr(numeric_only=True), annot=True)',l:'py'},{c:'sns.lineplot(...)',l:'py'},{c:'plt.pie(...)',l:'py'}], ans:1}
+ },
+ 'ai-3':{
+  1:{tp:'Overfitting', p:t2('النموذج تعلّم هذا المنحنى الذي يمر بكل نقطة تدريب بالظبط، لكنه ضعيف جدًا على بيانات جديدة. ما اسم هذه المشكلة؟','The model learned this curve that passes through every training point exactly, but it does badly on new data. What is this called?'),
+     pic:PIC.svg(280, 160, PIC.axes(280, 160) + `<path d="${PIC.curve([[45,110],[75,60],[105,98],[135,45],[165,92],[195,52],[230,100],[255,60]])}" fill="none" stroke="#e2493f" stroke-width="2.5"/>` + PIC.dots([[45,110],[75,60],[105,98],[135,45],[165,92],[195,52],[230,100],[255,60]])),
+     opts:[{o:'Underfitting'},{o:'Overfitting'},{o:'Clustering'},{o:'Normalization'}], ans:1},
+  7:{tp:'KNN', p:t2('مع k = 3، الدائرة فيها أقرب 3 نقاط للنقطة «?». ماذا سيتوقع KNN؟','With k = 3, the circle holds the 3 nearest points to "?". What will KNN predict?'),
+     pic:PIC.svg(280, 160, `<circle cx="140" cy="80" r="40" fill="#fff4e0" stroke="#F7B500" stroke-dasharray="5 4"/>` + [[115,62],[156,104],[50,40],[70,128]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#27AAE1"/>`).join('') + [[162,58],[230,34],[240,120],[205,138]].map(([x,y]) => `<path d="M${x} ${y-8}L${x+8} ${y+6}L${x-8} ${y+6}z" fill="#e2493f"/>`).join('') + '<text x="140" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#3B3B3B">?</text><circle cx="20" cy="150" r="5" fill="#27AAE1"/><text x="30" y="154" font-size="12" fill="#3B3B3B">cat</text><path d="M70 144L77 156L63 156z" fill="#e2493f"/><text x="82" y="154" font-size="12" fill="#3B3B3B">dog</text>'),
+     opts:[{o:'dog'},{o:'cat'},{t:t2('لا يمكن التوقع','It cannot predict')},{o:'cat, dog'}], ans:1},
+  8:{tp:'Evaluation metrics', p:t2('هذه Confusion Matrix لـ 100 توقع. ما الـ Accuracy؟','This is a confusion matrix for 100 predictions. What is the accuracy?'),
+     pic:'<table class="dt cm"><tr><th></th><th>Predicted: Yes</th><th>Predicted: No</th></tr><tr><th>Actual: Yes</th><td class="g">40</td><td>10</td></tr><tr><th>Actual: No</th><td>5</td><td class="g">45</td></tr></table>',
+     opts:[{o:'40%'},{o:'45%'},{o:'85%'},{o:'90%'}], ans:2}
+ },
+ 'ai-4':{
+  2:{tp:'Decision tree', p:t2('طالب عمره 10 سنين ويحب الرياضيات. أي نادي ستختاره هذه الشجرة له؟','A student is 10 years old and likes math. Which club does this tree choose?'),
+     pic:PIC.svg(320, 170, PIC.defs + PIC.box(105, 8, 110, 34, 'age > 12 ?', '#fff4e0', '#F7B500') + PIC.arrow(135, 43, 75, 75, 'Yes') + PIC.arrow(185, 43, 245, 75, 'No') + PIC.box(15, 78, 120, 34, 'likes math ?', '#fff4e0', '#F7B500') + PIC.box(195, 78, 110, 34, 'Games club', '#e6f6ee', '#1fa463') + PIC.arrow(50, 113, 40, 128, 'Yes') + PIC.arrow(100, 113, 125, 128, 'No') + PIC.box(2, 130, 92, 34, 'Python club', '#e6f6ee', '#1fa463') + PIC.box(100, 130, 90, 34, 'Art club', '#e6f6ee', '#1fa463')),
+     opts:[{o:'Python club'},{o:'Art club'},{o:'Games club'},{t:t2('لا يوجد نادي','No club')}], ans:2},
+  6:{tp:'K-Means', p:t2('K-Means قسّم البيانات بهذا الشكل (كل X هو Centroid). كم قيمة n_clusters التي استخدمناها؟','K-Means grouped the data like this (each X is a centroid). What n_clusters did we use?'),
+     pic:PIC.svg(280, 160, PIC.axes(280, 160) + PIC.dots([[60,40],[72,32],[55,30],[78,48],[66,52]], '#27AAE1') + PIC.dots([[175,38],[190,46],[182,28],[198,34]], '#F7B500') + PIC.dots([[120,110],[132,100],[110,104],[138,116],[124,122]], '#1fa463') + [[66,40],[186,37],[125,110]].map(([x,y]) => `<path d="M${x-7} ${y-7}L${x+7} ${y+7}M${x+7} ${y-7}L${x-7} ${y+7}" stroke="#3B3B3B" stroke-width="3"/>`).join('')),
+     opts:[{o:'2'},{o:'3'},{o:'4'},{o:'5'}], ans:1},
+  8:{tp:'Neural networks', p:t2('ما القيمة التي تدخل الـ Neuron قبل الـ Activation (weighted sum + bias)؟','What value goes into the neuron before activation (weighted sum + bias)?'),
+     pic:PIC.svg(300, 140, '<line x1="62" y1="34" x2="200" y2="70" stroke="#9aa7b4" stroke-width="2"/><line x1="62" y1="106" x2="200" y2="70" stroke="#9aa7b4" stroke-width="2"/><text x="118" y="38" font-size="13" font-weight="700" fill="#1386b8">w = 0.5</text><text x="118" y="112" font-size="13" font-weight="700" fill="#1386b8">w = 1</text><circle cx="45" cy="34" r="18" fill="#e6f5fc" stroke="#27AAE1" stroke-width="2"/><text x="45" y="39" text-anchor="middle" font-size="14" font-weight="800" fill="#3B3B3B">1</text><circle cx="45" cy="106" r="18" fill="#e6f5fc" stroke="#27AAE1" stroke-width="2"/><text x="45" y="111" text-anchor="middle" font-size="14" font-weight="800" fill="#3B3B3B">2</text><circle cx="222" cy="70" r="24" fill="#fff4e0" stroke="#F7B500" stroke-width="2"/><text x="222" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#3B3B3B">?</text><text x="222" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#1fa463">bias = +1</text>'),
+     opts:[{o:'2.5'},{o:'3.5'},{o:'4'},{o:'1.5'}], ans:1}
+ }
+};
+for (const id in PICQ) { const [t, n] = id.split('-'); for (const i in PICQ[id]) TR[t].levels[+n-1].qs[+i] = PICQ[id][i]; }
+
 const ORDER = ['web','mobile','games','ai'];
 const PHOTO = {
   web:'https://images.unsplash.com/photo-1761123044903-1671e0edc3f6?auto=format&fit=crop&w=1100&h=360&q=70',
@@ -494,7 +665,7 @@ function hl(src, lang){
 const codeBox = (src, lang) => `<pre class="cd" dir="ltr">${hl(src, lang)}</pre>`;
 
 /* ---------- Question parts ---------- */
-const topHtml = q => q.code ? `<div class="qcode">${codeBox(q.code, q.lang || 'py')}</div>` : '';
+const topHtml = q => (q.pic ? `<div class="pic">${q.pic}</div>` : '') + (q.code ? `<div class="qcode">${codeBox(q.code, q.lang || 'py')}</div>` : '');
 function optBody(o){
   if (o.c) return codeBox(o.c, o.l || 'py');
   if (o.o !== undefined) return `<div class="o" dir="ltr">${esc(o.o)}</div>`;
