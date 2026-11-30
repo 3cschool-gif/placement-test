@@ -52,6 +52,14 @@ button{cursor:pointer}
 .err{color:var(--bad);font-weight:700;font-size:14px;margin-top:8px}
 .who .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .linkbtn{border:0;background:none;color:var(--mut);text-decoration:underline;padding:6px 0;font-size:14px}
+.advbtn{margin-top:16px}
+.advcard{margin-top:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,#27AAE1,#1386b8);color:#fff;border-radius:20px;padding:20px 22px;text-decoration:none}
+.advcard b{display:block;font-size:20px;line-height:1.3}
+.advcard>div>span{display:block;opacity:.92;margin-top:2px}
+.advcard .btn{background:#fff;color:#1386b8;flex:none}
+.advcard:hover .btn{background:var(--sun);color:#3B3B3B}
+.advtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.advtags i{font-style:normal;font-weight:700;font-size:13px;background:#ffffff26;border-radius:999px;padding:2px 12px}
 .sec-t{font-size:22px;margin:6px 0 12px}
 .exams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ex{background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
@@ -359,7 +367,8 @@ const T = {
    resT:'نتيجتك', time:'الوقت', strong:'ما يعرفه الطالب وما يحتاج تعلّمه', review:'مراجعة الإجابات (للمدرّس)', yours:'إجابة الطالب', right:'الإجابة الصحيحة', none:'بدون إجابة',
    nextEx:(n)=>`الامتحان التالي: ${n}`, backHome:'الرجوع للرئيسية', minutes:'دقيقة', track:'المسار',
    lv:[['مبتدئ','يبدأ المستوى من البداية.'],['أساسيات جزئية','يبدأ المستوى من البداية مع تسريع في الأجزاء التي يعرفها.'],['أساسيات جيدة','مراجعة سريعة ثم يكمل المستوى.'],['متمكن من الأساسيات','جاهز للمستوى التالي.']],
-   tips:'نصيحة: اقرأ السؤال كويس، واختار إجابة واحدة. تقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم.'},
+   tips:'نصيحة: اقرأ السؤال كويس، واختار إجابة واحدة. تقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم.',
+   advBtn:'المسارات المتقدمة ←', advT:'امتحانات المسارات المتقدمة', advP:'امتحان لكل مستوى في مسارات الويب والموبايل والألعاب والذكاء الاصطناعي.', advGo:'ادخل على المسارات المتقدمة'},
  en:{title:'Placement <span>Test</span>', sub:'Three short, separate exams, 10 questions each, on the basics only. Take one, two or all three.',
    student:'Student details', name:'Student name', namePh:'Full name', age:'Age group', ages:[['6-9','6 to 9 years','Juniors'],['9-12','9 to 12 years','Seniors']],
    needInfo:'Choose an age group first.', newStudent:'Clear all answers and start over', exams:'Exams', q10:'10 questions', notStarted:'Not started', inProg:(a)=>`In progress · ${a} of 10 answered`, doneSt:(s)=>`Finished · ${s} of 10`,
@@ -372,7 +381,8 @@ const T = {
    resT:'Your result', time:'Time', strong:'What the student knows and what to learn', review:'Answer review (for the teacher)', yours:'Student answer', right:'Correct answer', none:'No answer',
    nextEx:(n)=>`Next exam: ${n}`, backHome:'Back to home', minutes:'min', track:'Track',
    lv:[['Beginner','Starts the level from the beginning.'],['Some basics','Starts the level from the beginning, moving faster through what they know.'],['Good basics','Quick review, then continues the level.'],['Strong basics','Ready for the next level.']],
-   tips:'Tip: read each question carefully and choose one answer. You can go back and change any answer before you submit.'}
+   tips:'Tip: read each question carefully and choose one answer. You can go back and change any answer before you submit.',
+   advBtn:'Advanced tracks →', advT:'Advanced tracks placement tests', advP:'A test for every level of the Web, Mobile, Games and AI tracks.', advGo:'Go to advanced tracks'}
 };
 const LVC = ['#e2493f','#f0a400','#27AAE1','#1fa463'];
 
@@ -490,7 +500,7 @@ function renderHome(){
   }).join('');
   $('home').innerHTML = `
   <div class="hero"><div class="in">
-    <div><h1>${t.title}</h1><p>${esc(t.sub)}</p></div>
+    <div><h1>${t.title}</h1><p>${esc(t.sub)}</p><a class="btn ghost advbtn" href="./advanced/">${t.advBtn}</a></div>
     <form class="who" id="whoForm" autocomplete="off">
       <h2>${t.age}</h2>
       <div class="ages" role="radiogroup">${t.ages.map(([v,l,tr]) => `<button type="button" role="radio" aria-checked="${st.age===v}" data-age="${v}" class="${st.age===v?'on':''}">${tr}</button>`).join('')}</div>
@@ -498,7 +508,8 @@ function renderHome(){
       <div class="row"><span class="small">${esc(t.tips)}</span><button type="button" class="linkbtn" id="resetAll">${t.newStudent}</button></div>
     </form>
   </div></div>
-  <div class="wrap"><h2 class="sec-t">${t.exams}</h2><div class="exams">${cards}</div></div>`;
+  <div class="wrap"><h2 class="sec-t">${t.exams}</h2><div class="exams">${cards}</div>
+  <a class="advcard" href="./advanced/"><div><b>${t.advT}</b><span>${t.advP}</span><div class="advtags">${['Web Full Stack','Mobile Apps (Flutter)','Games (Unity)','AI & ML'].map(x => `<i>${x}</i>`).join('')}</div></div><span class="btn">${t.advGo}</span></a></div>`;
 }
 function startExam(id){
   if (!S.student.age) { location.hash = ''; renderHome(); $('err').hidden = false; $('err').scrollIntoView({block:'center'}); return; }
