@@ -135,6 +135,12 @@ pre.cd{margin:0;background:var(--code);border:1.5px solid var(--line);border-rad
 .script{max-width:100%;direction:ltr;text-align:left;display:inline-flex;flex-direction:column;gap:2px;background:#f9f9f9;border:1.5px dashed #cdd8e4;border-radius:14px;padding:14px 18px;margin-bottom:14px}
 .script .blk{display:block;width:max-content;max-width:100%}
 .script .cb>em .blk{display:block}
+.lst{direction:ltr;text-align:left;display:inline-block;min-width:180px;background:#e9eef2;border:1.5px solid #c4ccd4;border-radius:8px;padding:6px;margin-bottom:14px;font:600 14px/1.3 system-ui,sans-serif;color:#575e75}
+.lst .lh{text-align:center;font-weight:800;padding:2px 0 6px}
+.lst .li{display:flex;gap:6px;align-items:center;margin:3px 0}
+.lst .li span{width:18px;text-align:right}
+.lst .li b{flex:1;background:#FF661A;color:#fff;border-radius:4px;padding:4px 8px;font-weight:700}
+.lst .lf{text-align:center;font-size:12px;padding-top:4px}
 .ic-v{display:inline-block;background:#fff;color:#555;border-radius:999px;padding:0 8px;margin:0 2px;font-weight:700}
 /* results */
 .score{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:22px;background:#fff;border:1.5px solid var(--line);border-radius:20px;margin-bottom:16px}
@@ -214,6 +220,8 @@ const B = {
   lt:{u:'less-than-.png',l:'( ) < (50)',c:'ops',bool:1},
   eq:{u:'equals-to-.png',l:'( ) = (50)',c:'ops',bool:1},
   and:{u:'and-.png',l:'< > and < >',c:'ops',bool:1},
+  or:{u:'or-.png',l:'< > or < >',c:'ops',bool:1},
+  not:{u:'not-.png',l:'not < >',c:'ops',bool:1},
   addto:{u:'add-to-.png',l:'add (thing) to (my list)',c:'lists'},
   itemof:{u:'item-of-.png',l:'item (1) of (my list)',c:'lists',rep:1},
   deleteof:{u:'delete-of-.png',l:'delete (1) of (my list)',c:'lists'},
@@ -227,7 +235,7 @@ const EX = {
   name:t2('البرمجة بالبلوكات','Block-Based Coding'), tool:'PictoBlox', color:'#FFAB19', tint:'#fff4e0',
   course:t2('المستوى 1: البرمجة بالبلوكات (PictoBlox و App Inventor)','Level 1: Block-Based Coding (PictoBlox & App Inventor)'),
   covers:t2(['الأحداث والحلقات','الشروط والمتغيرات','العمليات والقوائم'],['Events and loops','Conditions and variables','Operators and lists']),
-  qs:[
+  j:[
    {tp:t2('المظهر (Looks)','Looks'), p:t2('أي بلوك يجعل الشخصية تتكلم وتظهر فوقها فقاعة كلام؟','Which block makes the sprite talk with a speech bubble?'), opts:['move','say','hide','costume'].map(b=>({b})), ans:1},
    {tp:t2('الحلقات (Loops)','Loops'), p:t2('أي بلوك يكرر الأوامر التي بداخله عددًا محددًا من المرات؟','Which block repeats the blocks inside it a set number of times?'), opts:['forever','wait','repeat','ifthen'].map(b=>({b})), ans:2},
    {tp:t2('الحلقات (Loops)','Loops'), p:t2('أي بلوك يكرر الأوامر التي بداخله للأبد بدون توقف؟','Which block repeats the blocks inside it forever, without stopping?'), opts:['forever','repeat','stop','waituntil'].map(b=>({b})), ans:0},
@@ -240,12 +248,30 @@ const EX = {
     script:[{h:'when {flag} clicked',c:'events'},{t:'set (score) to (0)',c:'vars'},{t:'repeat (3)',c:'control',in:[{t:'change (score) by (2)',c:'vars'}]},{t:'say (score) for (2) seconds',c:'looks'}],
     opts:[{o:'5'},{o:'6'},{o:'3'},{o:'2'}], ans:1},
    {tp:t2('القوائم (Lists)','Lists'), p:t2('أي بلوك يضيف عنصرًا جديدًا إلى القائمة (List)؟','Which block adds a new item to a list?'), opts:['itemof','deleteof','addto','lengthof'].map(b=>({b})), ans:2}
+  ], s:[
+   {tp:t2('الأحداث (Events)','Events'), p:t2('أي بلوك يبدأ تشغيل الكود عندما نضغط على الشخصية (Sprite)؟','Which block starts the code when we click on the sprite?'), opts:['show','ifthen','nextcostume','spriteclick'].map(b=>({b})), ans:3},
+   {tp:t2('الشروط (Conditions)','Conditions'), p:t2('نريد أن يختار البرنامج بين أمرين: إذا كانت الإجابة صحيحة يقول «أحسنت»، وإلا يقول «حاول مرة أخرى». أي بلوك نستخدم؟','The program must choose between two things: if the answer is right it says "Well done", otherwise it says "Try again". Which block do we use?'), opts:['ifelse','ifthen','repeat','waituntil'].map(b=>({b})), ans:0},
+   {tp:t2('المتغيرات (Variables)','Variables'), p:t2('في لعبة، كلما جمع اللاعب نجمة تزيد النقاط بمقدار 1. أي بلوك نستخدم؟','In a game, every time the player collects a star the score goes up by 1. Which block do we use?'), opts:['setvar','showvar','changevar','wait'].map(b=>({b})), ans:2},
+   {tp:t2('العمليات (Operators)','Operators'), p:t2('أي بلوك يتحقق إذا كان رقم «أكبر من» رقم آخر؟','Which block checks if one number is "greater than" another?'), opts:['gt','lt','eq','and'].map(b=>({b})), ans:0},
+   {tp:t2('العمليات المنطقية (and)','Logic (and)'), p:t2('اللاعب يفوز فقط إذا كانت النقاط أكبر من 10 والوقت أقل من 30 في نفس الوقت. أي بلوك نستخدم لنجمع الشرطين؟','The player wins only if the score is more than 10 and the time is less than 30, both at once. Which block joins the two conditions?'), opts:['and','or','not','eq'].map(b=>({b})), ans:0},
+   {tp:t2('الحلقات والمتغيرات','Loops & variables'), p:t2('ما قيمة المتغير score بعد الضغط على العلم الأخضر؟','What is the value of score after clicking the green flag?'),
+    script:[{h:'when {flag} clicked',c:'events'},{t:'set (score) to (10)',c:'vars'},{t:'repeat (4)',c:'control',in:[{t:'change (score) by (3)',c:'vars'}]},{t:'say (score) for (2) seconds',c:'looks'}],
+    opts:[{o:'13'},{o:'17'},{o:'12'},{o:'22'}], ans:3},
+   {tp:t2('الحلقات المتداخلة','Nested loops'), p:t2('كم خطوة ستتحركها الشخصية في المجموع؟','How many steps will the sprite move in total?'),
+    script:[{h:'when {flag} clicked',c:'events'},{t:'repeat (2)',c:'control',in:[{t:'repeat (3)',c:'control',in:[{t:'move (10) steps',c:'motion'}]}]}],
+    opts:[{o:'30'},{o:'50'},{o:'60'},{o:'23'}], ans:2},
+   {tp:t2('الشروط (if / else)','if / else'), p:t2('ماذا ستقول الشخصية بعد الضغط على العلم الأخضر؟','What will the sprite say after clicking the green flag?'),
+    script:[{h:'when {flag} clicked',c:'events'},{t:'set (age) to (8)',c:'vars'},{t:'if <(age) > (10)> then',c:'control',in:[{t:'say (Big!)',c:'looks'}],el:[{t:'say (Small!)',c:'looks'}]}],
+    opts:[{o:'Big!'},{o:'Small!'},{o:'Big!\nSmall!'},{o:'8'}], ans:1},
+   {tp:t2('القوائم (Lists)','Lists'), p:t2('أي بلوك يضيف عنصرًا جديدًا إلى القائمة (List)؟','Which block adds a new item to a list?'), opts:['itemof','deleteof','addto','lengthof'].map(b=>({b})), ans:2},
+   {tp:t2('القوائم (Lists)','Lists'), p:t2('هذه هي القائمة fruits. ماذا يعطي البلوك item (2) of (fruits)؟','This is the list fruits. What does the block item (2) of (fruits) give?'),
+    list:{name:'fruits', items:['apple','banana','orange']}, opts:[{o:'apple'},{o:'banana'},{o:'orange'},{o:'2'}], ans:1}
   ]},
  python:{
   name:t2('البرمجة النصية','Text-Based Coding'), tool:'Python', color:'#3776AB', tint:'#e8f0f8',
   course:t2('المستوى 2: البرمجة النصية باستخدام Python','Level 2: Text-Based Coding using Python'),
   covers:t2(['print والمتغيرات وأنواع البيانات','العمليات و input والتحويل','if والحلقات والقوائم والدوال'],['print, variables, data types','Operators, input, casting','if, loops, lists, functions']),
-  qs:[
+  s:[
    {tp:t2('الطباعة print()','print()'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'print("Hello, World!")', opts:[{o:'Hello, World!'},{o:'"Hello, World!"'},{o:'print("Hello, World!")'},{o:'Error'}], ans:0},
    {tp:t2('أنواع البيانات','Data types'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'student_age = 10\nprint(type(student_age))', opts:[{o:"<class 'int'>"},{o:"<class 'str'>"},{o:"<class 'float'>"},{o:"<class 'bool'>"}], ans:0},
    {tp:t2('أسماء المتغيرات','Variable names'), p:t2('أي سطر يستخدم اسم متغير صحيح في بايثون؟','Which line uses a valid variable name in Python?'), opts:[{c:'2nd_player = "Omar"'},{c:'player-name = "Omar"'},{c:'player_name = "Omar"'},{c:'player name = "Omar"'}], ans:2},
@@ -257,12 +283,23 @@ const EX = {
    {tp:t2('حلقة while','while loop'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'countdown = 3\n\nwhile countdown > 0:\n    print(countdown)\n    countdown -= 1\n\nprint("Go!")', opts:[{o:'3\n2\n1\nGo!'},{o:'3\n2\n1\n0\nGo!'},{o:'Go!'},{o:'1\n2\n3\nGo!'}], ans:0},
    {tp:t2('القوائم (Lists)','Lists'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'colors = ["red", "green", "blue"]\nprint(colors[1])', opts:[{o:'red'},{o:'green'},{o:'blue'},{o:'Error'}], ans:1},
    {tp:t2('الدوال (Functions)','Functions'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'def calculate_area(width, height):\n    return width * height\n\n\narea = calculate_area(4, 5)\nprint(f"Area: {area}")', opts:[{o:'Area: 9'},{o:'Area: {area}'},{o:'Area: 20'},{o:'20'}], ans:2}
+  ], j:[
+   {tp:t2('الطباعة print()','print()'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'print("Hello")', opts:[{o:'print("Hello")'},{o:'Hello'},{o:'"Hello"'},{o:'Error'}], ans:1},
+   {tp:t2('المتغيرات','Variables'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'name = "Sara"\nprint(name)', opts:[{o:'name'},{o:'"Sara"'},{o:'Sara'},{o:'Error'}], ans:2},
+   {tp:t2('دمج النصوص','Joining text'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'print("Hi " + "Ali")', opts:[{o:'Hi Ali'},{o:'"Hi " + "Ali"'},{o:'HiAli Hi'},{o:'Error'}], ans:0},
+   {tp:t2('تغيير قيمة المتغير','Updating a variable'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'score = 5\nscore = score + 1\nprint(score)', opts:[{o:'5'},{o:'score'},{o:'51'},{o:'6'}], ans:3},
+   {tp:t2('الإدخال input()','input()'), p:t2('أي سطر يسأل المستخدم عن اسمه وينتظر إجابته؟','Which line asks the user for their name and waits for the answer?'), opts:[{c:'print("What is your name?")'},{c:'name = input("What is your name? ")'},{c:'name = "What is your name?"'},{c:'input = name'}], ans:1},
+   {tp:t2('المقارنة','Comparison'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'print(10 > 3)', opts:[{o:'10 > 3'},{o:'False'},{o:'True'},{o:'7'}], ans:2},
+   {tp:t2('الشروط if / else','if / else'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'temperature = 30\n\nif temperature > 25:\n    print("Hot")\nelse:\n    print("Cold")', opts:[{o:'Hot'},{o:'Cold'},{o:'Hot\nCold'},{o:'30'}], ans:0},
+   {tp:t2('حلقة for','for loop'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'for i in range(3):\n    print("Hi")', opts:[{o:'Hi'},{o:'Hi\nHi'},{o:'Hi\nHi\nHi'},{o:'Hi\nHi\nHi\nHi'}], ans:2},
+   {tp:t2('القوائم (Lists)','Lists'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'fruits = ["apple", "banana", "mango"]\nprint(fruits[0])', opts:[{o:'banana'},{o:'apple'},{o:'mango'},{o:'fruits'}], ans:1},
+   {tp:t2('التعليقات (Comments)','Comments'), p:t2('أي سطر هو تعليق (Comment) في بايثون ولا يتم تنفيذه؟','Which line is a comment in Python and does not run?'), opts:[{c:'// Say hello'},{c:'<!-- Say hello -->'},{c:'/* Say hello */'},{c:'# Say hello'}], ans:3}
   ]},
  web:{
   name:t2('مقدمة الويب','Intro to Web'), tool:'HTML & CSS', color:'#E44D26', tint:'#fdece7',
   course:t2('المستوى 3: مقدمة الويب باستخدام HTML و CSS','Level 3: Intro to Web using HTML & CSS'),
   covers:t2(['هيكل الصفحة والعناوين والروابط','الصور والقوائم والنماذج','أساسيات CSS والـ Box Model و Flexbox'],['Page structure, headings, links','Images, lists, forms','CSS basics, box model, Flexbox']),
-  qs:[
+  s:[
    {tp:t2('هيكل صفحة HTML','HTML page structure'), p:t2('داخل أي وسم (Tag) نكتب المحتوى الذي يظهر للزائر في الصفحة؟','Inside which tag do we put the content that visitors see on the page?'), code:'<!DOCTYPE html>\n<html>\n  <head>...</head>\n  <body>...</body>\n</html>', lang:'html', opts:[{o:'<head>'},{o:'<title>'},{o:'<body>'},{o:'<meta>'}], ans:2},
    {tp:t2('العناوين والفقرات','Headings & paragraphs'), p:t2('أي كود يعرض هذه الصفحة في المتصفح؟','Which code shows this page in the browser?'), pv:'<h1>My Portfolio</h1><p>I love coding.</p>',
     opts:[{c:'<h6>My Portfolio</h6>\n<p>I love coding.</p>',l:'html'},{c:'<p>My Portfolio</p>\n<h1>I love coding.</h1>',l:'html'},{c:'<title>My Portfolio</title>\n<p>I love coding.</p>',l:'html'},{c:'<h1>My Portfolio</h1>\n<p>I love coding.</p>',l:'html'}], ans:3},
@@ -283,6 +320,22 @@ const EX = {
    {tp:t2('Flexbox','Flexbox'), p:t2('القائمة مكتوبة بهذا الكود. أي CSS يعرضها مثل الصورة: في صف واحد وفي المنتصف؟','The menu is written with this code. Which CSS shows it like the picture: in one row, in the centre?'),
     code:'<nav class="menu">\n  <a href="#">Home</a>\n  <a href="#">About</a>\n  <a href="#">Contact</a>\n</nav>', lang:'html', pv:'<nav class="menu"><a>Home</a><a>About</a><a>Contact</a></nav>',
     opts:[{c:'.menu {\n  display: block;\n  justify-content: center;\n}',l:'css'},{c:'.menu {\n  display: flex;\n  flex-direction: column;\n}',l:'css'},{c:'.menu {\n  display: flex;\n  justify-content: center;\n}',l:'css'},{c:'.menu {\n  display: flex;\n  justify-content: space-between;\n}',l:'css'}], ans:2}
+  ], j:[
+   {tp:t2('العناوين (Headings)','Headings'), p:t2('أي وسم (Tag) يكتب أكبر عنوان في الصفحة؟','Which tag makes the biggest heading on the page?'), opts:[{o:'<h6>'},{o:'<p>'},{o:'<h1>'},{o:'<head>'}], ans:2},
+   {tp:t2('الفقرات (Paragraphs)','Paragraphs'), p:t2('أي كود يعرض هذه الصفحة في المتصفح؟','Which code shows this page in the browser?'), pv:'<h1>My Pet</h1><p>I have a cat.</p>',
+    opts:[{c:'<h1>My Pet</h1>\n<p>I have a cat.</p>',l:'html'},{c:'<p>My Pet</p>\n<h1>I have a cat.</h1>',l:'html'},{c:'<h1>My Pet</h1>\n<h1>I have a cat.</h1>',l:'html'},{c:'<title>My Pet</title>\n<p>I have a cat.</p>',l:'html'}], ans:0},
+   {tp:t2('وسم الإغلاق','Closing tags'), p:t2('ما هو وسم الإغلاق الصحيح للوسم <p>؟','What is the correct closing tag for <p>?'), opts:[{o:'<p>'},{o:'</p>'},{o:'<\\p>'},{o:'<p/>'}], ans:1},
+   {tp:t2('هيكل صفحة HTML','HTML page structure'), p:t2('داخل أي وسم (Tag) نكتب المحتوى الذي يظهر للزائر في الصفحة؟','Inside which tag do we put the content that visitors see on the page?'), code:'<!DOCTYPE html>\n<html>\n  <head>...</head>\n  <body>...</body>\n</html>', lang:'html', opts:[{o:'<head>'},{o:'<title>'},{o:'<body>'},{o:'<meta>'}], ans:2},
+   {tp:t2('الروابط (Links)','Links'), p:t2('أي كود يصنع رابطًا مكتوبًا عليه Google ويفتح موقع جوجل؟','Which code makes a link that says "Google" and opens Google?'),
+    opts:[{c:'<a src="https://google.com">Google</a>',l:'html'},{c:'<link>Google</link>',l:'html'},{c:'<a>Google</a>',l:'html'},{c:'<a href="https://google.com">Google</a>',l:'html'}], ans:3},
+   {tp:t2('الصور (Images)','Images'), p:t2('أي كود يعرض الصورة dog.png؟','Which code shows the image dog.png?'),
+    opts:[{c:'<img src="dog.png">',l:'html'},{c:'<img>dog.png</img>',l:'html'},{c:'<picture>dog.png',l:'html'},{c:'<p>dog.png</p>',l:'html'}], ans:0},
+   {tp:t2('القوائم (Lists)','Lists'), p:t2('أي كود يعرض هذه القائمة بالنقاط؟','Which code shows this bulleted list?'), pv:'<ul><li>Red</li><li>Blue</li><li>Green</li></ul>',
+    opts:[{c:'<ol>\n  <li>Red</li>\n  <li>Blue</li>\n  <li>Green</li>\n</ol>',l:'html'},{c:'<ul>\n  <li>Red</li>\n  <li>Blue</li>\n  <li>Green</li>\n</ul>',l:'html'},{c:'<ul>\n  <p>Red</p>\n  <p>Blue</p>\n  <p>Green</p>\n</ul>',l:'html'},{c:'<h1>Red</h1>\n<h1>Blue</h1>\n<h1>Green</h1>',l:'html'}], ans:1},
+   {tp:t2('لون النص في CSS','Text colour in CSS'), p:t2('أي قاعدة CSS تجعل لون العنوان h1 أحمر؟','Which CSS rule makes the h1 heading red?'),
+    opts:[{c:'h1 {\n  background: red;\n}',l:'css'},{c:'h1 {\n  color: red;\n}',l:'css'},{c:'red {\n  color: h1;\n}',l:'css'},{c:'h1 {\n  font-size: red;\n}',l:'css'}], ans:1},
+   {tp:t2('لون الخلفية','Background colour'), p:t2('أي خاصية CSS تغيّر لون خلفية الصفحة؟','Which CSS property changes the background colour of the page?'), opts:[{o:'color'},{o:'font-size'},{o:'border'},{o:'background-color'}], ans:3},
+   {tp:t2('حجم الخط','Font size'), p:t2('أي خاصية CSS تجعل النص أكبر؟','Which CSS property makes the text bigger?'), opts:[{o:'font-size'},{o:'text-big'},{o:'font-color'},{o:'margin'}], ans:0}
   ]}
 };
 const ORDER = ['pictoblox','python','web'];
@@ -335,6 +388,8 @@ const tx = o => o == null ? '' : (typeof o === 'string' ? o : o[S.lang]);
 const level = sc => sc >= 9 ? 3 : sc >= 7 ? 2 : sc >= 4 ? 1 : 0;
 const track = () => (L().ages.find(a => a[0] === S.student.age) || [])[2] || '';
 let timer = null, curEx = null;
+const setFor = () => S.student.age === '6-9' ? 'j' : 's';
+const qsOf = id => EX[id][(S.ex[id] && S.ex[id].set) || setFor()];
 
 /* ---------- Syntax highlight ---------- */
 function hlPy(src){
@@ -378,7 +433,7 @@ const FLAG = '<svg width="18" height="18" viewBox="0 0 18 18" style="vertical-al
 const blockImg = k => `<span class="bk"><img src="${IMG + B[k].u}" alt="${esc(B[k].l)}" referrerpolicy="no-referrer"><span class="fbk">${fbHtml(k)}</span></span>`;
 function scriptHtml(items){
   const one = it => it.in
-    ? `<span class="blk cb" style="--c:${CAT[it.c]}"><b>${esc(it.t)}</b><em>${it.in.map(one).join('')}</em><u></u></span>`
+    ? `<span class="blk cb" style="--c:${CAT[it.c]}"><b>${esc(it.t)}</b><em>${it.in.map(one).join('')}</em>${it.el ? `<b style="border-radius:0">else</b><em>${it.el.map(one).join('')}</em>` : ''}<u></u></span>`
     : `<span class="blk ${it.h?'hat':''}" style="--c:${CAT[it.c]}">${esc(it.h || it.t).replace('{flag}', FLAG)}</span>`;
   return `<div class="script">${items.map(one).join('')}</div>`;
 }
@@ -392,6 +447,7 @@ function topHtml(q){
   let h = '';
   if (q.code) h += `<div class="qcode">${codeBox(q.code, q.lang || 'py')}</div>`;
   if (q.script) h += scriptHtml(q.script);
+  if (q.list) h += `<div class="lst"><div class="lh">${esc(q.list.name)}</div>${q.list.items.map((x, k) => `<div class="li"><span>${k+1}</span><b>${esc(x)}</b></div>`).join('')}<div class="lf">length ${q.list.items.length}</div></div>`;
   if (q.pv) h += `<div class="browser"><div class="bb"><i></i><i></i><i></i><span>index.html</span></div><div class="pv">${q.pv}</div></div>`;
   return h;
 }
@@ -446,7 +502,7 @@ function renderHome(){
 }
 function startExam(id){
   if (!S.student.age) { location.hash = ''; renderHome(); $('err').hidden = false; $('err').scrollIntoView({block:'center'}); return; }
-  if (!S.ex[id]) S.ex[id] = {ans:Array(10).fill(null), cur:0, elapsed:0, done:false, score:0};
+  if (!S.ex[id]) S.ex[id] = {ans:Array(10).fill(null), cur:0, elapsed:0, done:false, score:0, set:setFor()};
   save();
   if (location.hash !== '#' + id) location.hash = id; else route();
 }
@@ -459,12 +515,12 @@ function renderExam(id){
 }
 function tick(e){ const m = Math.floor(e.elapsed/60), s = e.elapsed%60; $('clock').textContent = `⏱ ${m}:${String(s).padStart(2,'0')}`; }
 function renderQ(){
-  const id = curEx, X = EX[id], e = S.ex[id], t = L(), i = e.cur, q = X.qs[i];
+  const id = curEx, X = EX[id], e = S.ex[id], t = L(), i = e.cur, q = qsOf(id)[i];
   const answered = e.ans.filter(a => a !== null).length;
   $('exam').innerHTML = `
    <div class="ehead"><div class="ic" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:${X.tint}">${ICON[id].replace('<svg','<svg width="26" height="26"')}</div><h2>${esc(tx(X.name))} · ${X.tool}</h2><div class="sp"></div><a class="btn ghost" href="#">${t.home}</a></div>
    <div class="prog"><i style="width:${answered*10}%"></i></div>
-   <nav class="nav">${X.qs.map((_, k) => `<button data-k="${k}" class="${e.ans[k]!==null?'done':''} ${k===i?'cur':''}" aria-label="${t.q} ${k+1}">${k+1}</button>`).join('')}</nav>
+   <nav class="nav">${qsOf(id).map((_, k) => `<button data-k="${k}" class="${e.ans[k]!==null?'done':''} ${k===i?'cur':''}" aria-label="${t.q} ${k+1}">${k+1}</button>`).join('')}</nav>
    <div class="card q"><div class="qh"><span>${t.q} ${i+1} <span class="tp">${t.of} 10</span></span><span class="tp">${esc(tx(q.tp))}</span></div>
     <div class="qb"><p class="prompt">${esc(tx(q.p))}</p>${topHtml(q)}
      <div class="ops ${oneCol(q)}" role="radiogroup">${q.opts.map((o, k) => optHtml(o, k, e.ans[i]===k ? 'sel' : '', id)).join('')}</div></div></div>
@@ -476,7 +532,7 @@ let modalAct = null;
 function ask(title, body, yes, act){ $('mT').textContent = title; $('mP').textContent = body; $('mYes').textContent = yes; $('mNo').textContent = L().no; modalAct = act; $('modal').hidden = false; $('mYes').focus(); }
 function submit(){
   const e = S.ex[curEx];
-  e.score = EX[curEx].qs.reduce((a, q, i) => a + (e.ans[i] === q.ans ? 1 : 0), 0);
+  e.score = qsOf(curEx).reduce((a, q, i) => a + (e.ans[i] === q.ans ? 1 : 0), 0);
   e.done = true; save(); clearInterval(timer); timer = null;
   route();
 }
@@ -485,8 +541,8 @@ function renderResult(id){
   const t = L(), X = EX[id], e = S.ex[id], lv = level(e.score), col = LVC[lv];
   const C = 2*Math.PI*62, m = Math.floor(e.elapsed/60), s = e.elapsed%60;
   const nextId = ORDER.find(k => !S.ex[k] || !S.ex[k].done);
-  const topics = X.qs.map((q, i) => `<div><span class="${e.ans[i]===q.ans?'y':'x'}">${e.ans[i]===q.ans?'✓':'✗'}</span>${esc(tx(q.tp))}</div>`).join('');
-  const review = X.qs.map((q, i) => {
+  const topics = qsOf(id).map((q, i) => `<div><span class="${e.ans[i]===q.ans?'y':'x'}">${e.ans[i]===q.ans?'✓':'✗'}</span>${esc(tx(q.tp))}</div>`).join('');
+  const review = qsOf(id).map((q, i) => {
     const a = e.ans[i], st = a === null ? 'skip' : a === q.ans ? 'ok' : 'bad';
     return `<div class="rq"><div class="h ${st}">${t.q} ${i+1} · ${esc(tx(q.tp))} · ${st==='skip'?t.none:st==='ok'?'✓':'✗'}</div><p class="prompt" style="font-size:16px">${esc(tx(q.p))}</p>${topHtml(q)}
       <div class="ops ${oneCol(q)}">${q.opts.map((o, k) => optHtml(o, k, 'static ' + (k===q.ans ? 'right' : k===a ? 'wrong' : ''), id)).join('')}</div></div>`;
