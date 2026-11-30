@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3C · امتحان تحديد المستوى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, kid-sized; calm for a placement test
+   IDEA: the 3C classroom placement card: one student, three subject tickets, one report
+   PICTURE: the live question card (real PictoBlox blocks, real code, a browser preview)
+   COLOUR and TYPE: white ground, 3C blue #27AAE1 dominant, 3C grey #3B3B3B ink, sunny #FFC93C accent; Cairo + Montserrat + JetBrains Mono
+   LAYOUT: logo bar, student panel + three exam cards + report; exam = progress, one question, nav */
+:root{color-scheme:light;--bg:#f4fafe;--card:#fff;--ink:#3B3B3B;--mut:#6b7380;--line:#dbe7f0;--blue:#27AAE1;--blue-d:#1386b8;--tint:#e6f5fc;--sun:#FFC93C;--ok:#1fa463;--bad:#e2493f;--code:#f6f9fc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px)}
+.bar a.logo{display:block;line-height:0}
+.bar svg{height:46px;width:151px;display:block}
+.sp{flex:1}
+.pill{background:var(--tint);color:var(--blue-d);border-radius:999px;padding:4px 14px;font-weight:700;white-space:nowrap;font-size:14px}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;color:var(--ink);padding:6px 14px;min-height:40px;font-weight:700}
+.lang button.on{background:var(--blue);color:#fff}
+.btn{border:0;border-radius:999px;padding:10px 22px;min-height:46px;font-weight:800;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{background:var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue-d)}
+.btn.sun{background:var(--sun);color:#3B3B3B}
+.btn[disabled]{opacity:.4;cursor:default}
+.wrap{max-width:1120px;margin:0 auto;padding:22px max(3vw,12px) 60px}
+/* home */
+.hero{background:linear-gradient(180deg,#fff 0%,var(--tint) 100%);border-bottom:1.5px solid var(--line)}
+.hero .in{max-width:1120px;margin:0 auto;padding:clamp(22px,4vw,46px) max(3vw,12px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.hero h1 span{color:var(--blue)}
+.hero p{margin:0;color:var(--mut);max-width:52ch}
+.who{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px #27aae11a}
+.who h2{margin:0 0 10px;font-size:18px}
+.who label{display:block;font-weight:700;font-size:14px;margin:8px 0 4px}
+.who input{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:16px;background:#fff;color:var(--ink)}
+.who input:focus{border-color:var(--blue);outline:0}
+.ages{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ages button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:8px;min-height:52px;font-weight:800;line-height:1.2}
+.ages button small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.ages button.on{border-color:var(--blue);background:var(--tint);color:var(--blue-d)}
+.err{color:var(--bad);font-weight:700;font-size:14px;margin-top:8px}
+.who .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.linkbtn{border:0;background:none;color:var(--mut);text-decoration:underline;padding:6px 0;font-size:14px}
+.sec-t{font-size:22px;margin:6px 0 12px}
+.exams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ex{background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ex .top{padding:16px;display:flex;gap:12px;align-items:center;border-bottom:1.5px solid var(--line)}
+.ex .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center}
+.ex .ic svg{width:32px;height:32px}
+.ex h3{margin:0;font-size:18px;line-height:1.25}
+.ex .lv{font-size:13px;color:var(--mut)}
+.ex .bd{padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:10px}
+.ex ul{margin:0;padding-inline-start:18px;color:var(--mut);font-size:14px}
+.ex .st{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#c9d3dc;flex:none}
+.dot.go{background:var(--sun)}.dot.ok{background:var(--ok)}
+.ex .ft{padding:0 16px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.ex .ft .btn{flex:1}
+.mini{height:8px;background:var(--tint);border-radius:9px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.report{margin-top:22px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px}
+.report h2{margin:0 0 4px;font-size:20px}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.n{text-align:end;white-space:nowrap;font-weight:800}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+.rec{background:var(--tint);border-radius:14px;padding:12px 14px;font-weight:700;border-inline-start:6px solid var(--blue)}
+.rec small{display:block;font-weight:600;color:var(--mut)}
+/* exam */
+.ehead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ehead h2{margin:0;font-size:20px}
+.prog{height:10px;background:#fff;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.nav button{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:800}
+.nav button.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.nav button.cur{outline:3px solid var(--sun);outline-offset:1px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.qh{background:var(--tint);color:var(--blue-d);padding:9px 16px;display:flex;justify-content:space-between;gap:8px;font-weight:800;flex-wrap:wrap}
+.qh .tp{font-weight:700;color:var(--mut);font-size:14px}
+.qb{padding:18px}
+.prompt{font-weight:800;font-size:19px;margin:0 0 12px;line-height:1.45}
+pre.cd{margin:0;background:var(--code);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow:visible;text-align:left;direction:ltr;color:#24292f;tab-size:4;font-variant-ligatures:none}
+.qcode{margin-bottom:14px;max-width:640px}
+.browser{background:#fff;border:1.5px solid #cdd8e4;border-radius:12px;overflow:hidden;color:#111;text-align:left;direction:ltr;max-width:520px;margin-bottom:14px;box-shadow:0 6px 18px #0000000d}
+.browser .bb{background:#eef3f8;border-bottom:1px solid #dfe6ee;padding:6px 10px;display:flex;gap:6px;align-items:center;font-size:12px;color:#5b6675}
+.browser .bb i{width:10px;height:10px;border-radius:50%;background:#f26b5e}.browser .bb i+i{background:#f6c045}.browser .bb i+i+i{background:#4fc263}
+.browser .bb span{margin-inline-start:8px;background:#fff;border-radius:6px;padding:1px 10px;flex:1}
+.pv{padding:10px 14px;font:15px/1.4 "Times New Roman",serif}
+.pv h1{font-size:30px;margin:4px 0}.pv p{margin:6px 0}.pv ol,.pv ul{margin:6px 0;padding-left:26px}
+.pv .menu{display:flex;justify-content:center;gap:0}
+.pv .menu a{background:#27AAE1;color:#fff;padding:8px 14px;margin:4px;border-radius:6px;font-family:system-ui;text-decoration:none}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ops.one{grid-template-columns:minmax(0,1fr)}
+.op{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px;background:#fff;cursor:pointer;text-align:start;color:inherit;width:100%;min-height:64px}
+.op:hover{border-color:var(--blue)}
+.op .n{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #b8c6d2;display:grid;place-items:center;font-weight:800;color:var(--mut)}
+.op .b{flex:1;overflow:hidden}
+.op .b pre.cd{border:0;padding:6px 8px;font-size:13.5px;background:var(--code)}
+.op .t{font-weight:700;font-size:17px}
+.op .o{font:700 16px/1.5 "JetBrains Mono",monospace;font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;unicode-bidi:plaintext}
+.op.sel{border-color:var(--blue);background:var(--tint)}
+.op.sel .n{background:var(--blue);border-color:var(--blue);color:#fff}
+.op.right{border-color:var(--ok);background:#ebf9f1}.op.right .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.wrong{border-color:var(--bad);background:#fdeeee}.op.wrong .n{background:var(--bad);border-color:var(--bad);color:#fff}
+.op.static{cursor:default}
+.foot{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+/* blocks */
+.bk{display:inline-block;direction:ltr;line-height:0}
+.bk{max-width:100%}.bk img{max-height:86px;max-width:100%;height:auto;display:block}
+.bk .fbk{display:none}
+.bk.fb img{display:none}
+.bk.fb .fbk{display:inline-block}
+.blk{display:inline-block;max-width:100%;background:var(--c);color:#fff;font:700 14px/1.2 system-ui,sans-serif;padding:10px 14px;border-radius:6px;border:1px solid #0000001f;white-space:normal;box-shadow:inset 0 -3px 0 #00000026;text-align:left}
+.blk.hat{border-radius:22px 22px 6px 6px;padding-top:16px}
+.blk.rep{border-radius:22px}
+.blk.bool{clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);border-radius:0;padding-inline:20px}
+.blk.cb{padding:0;background:none;border:0;box-shadow:none;color:#fff}
+.cb>b,.cb>u{display:block;background:var(--c);padding:10px 14px;border-radius:6px 6px 0 0;font-weight:700;text-decoration:none}
+.cb>u{border-radius:0 0 6px 6px;height:16px;padding:0}
+.cb>em{display:block;border-inline-start:16px solid var(--c);direction:ltr;border-left:16px solid var(--c);border-right:0;min-height:22px;padding:2px 0 2px 2px;font-style:normal}
+.cb>em.e{min-height:24px}
+.script{max-width:100%;direction:ltr;text-align:left;display:inline-flex;flex-direction:column;gap:2px;background:#f9f9f9;border:1.5px dashed #cdd8e4;border-radius:14px;padding:14px 18px;margin-bottom:14px}
+.script .blk{display:block;width:max-content;max-width:100%}
+.script .cb>em .blk{display:block}
+.ic-v{display:inline-block;background:#fff;color:#555;border-radius:999px;padding:0 8px;margin:0 2px;font-weight:700}
+/* results */
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:22px;background:#fff;border:1.5px solid var(--line);border-radius:20px;margin-bottom:16px}
+.ring{width:150px;height:150px;flex:none}
+.score h2{margin:0;font-size:clamp(24px,4vw,36px);line-height:1.15}
+.score p{margin:6px 0}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:12px 0 16px}
+.topics div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;display:flex;gap:8px;align-items:center}
+.topics .y{color:var(--ok)}.topics .x{color:var(--bad)}
+details.rv{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 16px}
+details.rv summary{cursor:pointer;font-weight:800;padding:6px 0}
+.rq{border-top:1px solid var(--line);padding:14px 0}
+.rq .h{font-weight:800;margin-bottom:8px}
+.rq .h.ok{color:var(--ok)}.rq .h.bad{color:var(--bad)}.rq .h.skip{color:var(--mut)}
+.modal{position:fixed;inset:0;background:#3b3b3b80;display:grid;place-items:center;z-index:9;padding:16px}
+.modal>div{background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%}
+.modal h3{margin:0 0 8px}
+.modal .foot{justify-content:flex-start}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;z-index:10}
+[dir=ltr] .toast{transform:translateX(-50%)}
+.small{font-size:13px;color:var(--mut)}
+/* syntax */
+.k{color:#cf222e;font-weight:700}.s{color:#0a7a3e}.nm{color:#0550ae}.f{color:#8250df}.c{color:#6e7781;font-style:italic}
+.tg{color:#116329;font-weight:700}.at{color:#953800}.sl{color:#8250df;font-weight:700}.pr{color:#0550ae}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.exams{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ops{grid-template-columns:minmax(0,1fr)}.bar svg{height:38px;width:124px}.pill{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:no-preference){.card.q{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#" aria-label="3C Coding School">
+    <svg viewBox="0 0 360 110" role="img" aria-hidden="true" direction="ltr" style="direction:ltr">
+      <circle cx="55" cy="55" r="46" fill="#27AAE1"/>
+      <text x="55" y="57" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="Nunito, Montserrat, 'Arial Rounded MT Bold', sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">3C</text>
+      <text x="118" y="49" fill="#3B3B3B" font-family="Montserrat, Poppins, 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="0.5">3C CODING</text>
+      <text x="118" y="81" fill="#3B3B3B" font-family="Montserrat, Poppins, 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="0.5">SCHOOL</text>
+    </svg>
+  </a>
+  <div class="sp"></div>
+  <span class="pill" id="who" hidden></span>
+  <span class="pill" id="clock" hidden></span>
+  <div class="lang" id="lang"><button data-l="ar">عربي</button><button data-l="en">English</button></div>
+</header>
+
+<section id="home"></section>
+<main class="wrap" id="exam" hidden></main>
+<main class="wrap" id="result" hidden></main>
+
+<div class="modal" id="modal" hidden><div><h3 id="mT"></h3><p id="mP"></p><div class="foot"><button class="btn" id="mYes"></button><button class="btn ghost" id="mNo"></button></div></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+/* ---------- PictoBlox block images (real images from the PictoBlox docs site) ---------- */
+const IMG = 'https://ai.thestempedia.com/wp-content/uploads/2022/07/';
+const CAT = {motion:'#4C97FF',looks:'#9966FF',control:'#FFAB19',events:'#FFBF00',vars:'#FF8C1A',ops:'#59C059',lists:'#FF661A'};
+const B = {
+  say:{u:'say-for-seconds.png',l:'say (Hello!) for (2) seconds',c:'looks'},
+  move:{u:'move-block.png',l:'move (10) steps',c:'motion'},
+  costume:{u:'switch-costume-to-.png',l:'switch costume to (costume2)',c:'looks'},
+  hide:{u:'hide.png',l:'hide',c:'looks'},
+  show:{u:'show.png',l:'show',c:'looks'},
+  nextcostume:{u:'next-costume.png',l:'next costume',c:'looks'},
+  repeat:{u:'repeat-.png',l:'repeat (10)',c:'control',cb:1},
+  forever:{u:'forever-1.png',l:'forever',c:'control',cb:1},
+  ifthen:{u:'if-then.png',l:'if < > then',c:'control',cb:1},
+  ifelse:{u:'if-then-else.png',l:'if < > then … else',c:'control',cb:2},
+  wait:{u:'wait-seconds.png',l:'wait (1) seconds',c:'control'},
+  waituntil:{u:'wait-until-.png',l:'wait until < >',c:'control'},
+  stop:{u:'stop-.png',l:'stop (all)',c:'control'},
+  spriteclick:{u:'when-this-sprite-clicked.png',l:'when this sprite clicked',c:'events',hat:1},
+  setvar:{u:'set-to-.png',l:'set (my variable) to (0)',c:'vars'},
+  changevar:{u:'change-by-.png',l:'change (my variable) by (1)',c:'vars'},
+  showvar:{u:'show-variable-.png',l:'show variable (my variable)',c:'vars'},
+  gt:{u:'greater-than-.png',l:'( ) > (50)',c:'ops',bool:1},
+  lt:{u:'less-than-.png',l:'( ) < (50)',c:'ops',bool:1},
+  eq:{u:'equals-to-.png',l:'( ) = (50)',c:'ops',bool:1},
+  and:{u:'and-.png',l:'< > and < >',c:'ops',bool:1},
+  addto:{u:'add-to-.png',l:'add (thing) to (my list)',c:'lists'},
+  itemof:{u:'item-of-.png',l:'item (1) of (my list)',c:'lists',rep:1},
+  deleteof:{u:'delete-of-.png',l:'delete (1) of (my list)',c:'lists'},
+  lengthof:{u:'length-of-2.png',l:'length of (my list)',c:'lists',rep:1}
+};
+
+/* ---------- Exams ---------- */
+const t2 = (ar, en) => ({ar, en});
+const EX = {
+ pictoblox:{
+  name:t2('البرمجة بالبلوكات','Block-Based Coding'), tool:'PictoBlox', color:'#FFAB19', tint:'#fff4e0',
+  course:t2('المستوى 1: البرمجة بالبلوكات (PictoBlox و App Inventor)','Level 1: Block-Based Coding (PictoBlox & App Inventor)'),
+  covers:t2(['الأحداث والحلقات','الشروط والمتغيرات','العمليات والقوائم'],['Events and loops','Conditions and variables','Operators and lists']),
+  qs:[
+   {tp:t2('المظهر (Looks)','Looks'), p:t2('أي بلوك يجعل الشخصية تتكلم وتظهر فوقها فقاعة كلام؟','Which block makes the sprite talk with a speech bubble?'), opts:['move','say','hide','costume'].map(b=>({b})), ans:1},
+   {tp:t2('الحلقات (Loops)','Loops'), p:t2('أي بلوك يكرر الأوامر التي بداخله عددًا محددًا من المرات؟','Which block repeats the blocks inside it a set number of times?'), opts:['forever','wait','repeat','ifthen'].map(b=>({b})), ans:2},
+   {tp:t2('الحلقات (Loops)','Loops'), p:t2('أي بلوك يكرر الأوامر التي بداخله للأبد بدون توقف؟','Which block repeats the blocks inside it forever, without stopping?'), opts:['forever','repeat','stop','waituntil'].map(b=>({b})), ans:0},
+   {tp:t2('الأحداث (Events)','Events'), p:t2('أي بلوك يبدأ تشغيل الكود عندما نضغط على الشخصية (Sprite)؟','Which block starts the code when we click on the sprite?'), opts:['show','ifthen','nextcostume','spriteclick'].map(b=>({b})), ans:3},
+   {tp:t2('الشروط (Conditions)','Conditions'), p:t2('نريد أن يختار البرنامج بين أمرين: إذا كانت الإجابة صحيحة يقول «أحسنت»، وإلا يقول «حاول مرة أخرى». أي بلوك نستخدم؟','The program must choose between two things: if the answer is right it says "Well done", otherwise it says "Try again". Which block do we use?'), opts:['ifelse','ifthen','repeat','waituntil'].map(b=>({b})), ans:0},
+   {tp:t2('المتغيرات (Variables)','Variables'), p:t2('في لعبة، كلما جمع اللاعب نجمة تزيد النقاط بمقدار 1. أي بلوك نستخدم؟','In a game, every time the player collects a star the score goes up by 1. Which block do we use?'), opts:['setvar','showvar','changevar','wait'].map(b=>({b})), ans:2},
+   {tp:t2('المتغيرات (Variables)','Variables'), p:t2('عند بداية اللعبة نريد أن تبدأ النقاط من صفر. أي بلوك نستخدم؟','When the game starts, the score must start at zero. Which block do we use?'), opts:['changevar','showvar','move','setvar'].map(b=>({b})), ans:3},
+   {tp:t2('العمليات (Operators)','Operators'), p:t2('أي بلوك يتحقق إذا كان رقم «أكبر من» رقم آخر؟','Which block checks if one number is "greater than" another?'), opts:['gt','lt','eq','and'].map(b=>({b})), ans:0},
+   {tp:t2('التفكير الخوارزمي','Algorithmic thinking'), p:t2('ما قيمة المتغير score بعد الضغط على العلم الأخضر؟','What is the value of score after clicking the green flag?'),
+    script:[{h:'when {flag} clicked',c:'events'},{t:'set (score) to (0)',c:'vars'},{t:'repeat (3)',c:'control',in:[{t:'change (score) by (2)',c:'vars'}]},{t:'say (score) for (2) seconds',c:'looks'}],
+    opts:[{o:'5'},{o:'6'},{o:'3'},{o:'2'}], ans:1},
+   {tp:t2('القوائم (Lists)','Lists'), p:t2('أي بلوك يضيف عنصرًا جديدًا إلى القائمة (List)؟','Which block adds a new item to a list?'), opts:['itemof','deleteof','addto','lengthof'].map(b=>({b})), ans:2}
+  ]},
+ python:{
+  name:t2('البرمجة النصية','Text-Based Coding'), tool:'Python', color:'#3776AB', tint:'#e8f0f8',
+  course:t2('المستوى 2: البرمجة النصية باستخدام Python','Level 2: Text-Based Coding using Python'),
+  covers:t2(['print والمتغيرات وأنواع البيانات','العمليات و input والتحويل','if والحلقات والقوائم والدوال'],['print, variables, data types','Operators, input, casting','if, loops, lists, functions']),
+  qs:[
+   {tp:t2('الطباعة print()','print()'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'print("Hello, World!")', opts:[{o:'Hello, World!'},{o:'"Hello, World!"'},{o:'print("Hello, World!")'},{o:'Error'}], ans:0},
+   {tp:t2('أنواع البيانات','Data types'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'student_age = 10\nprint(type(student_age))', opts:[{o:"<class 'int'>"},{o:"<class 'str'>"},{o:"<class 'float'>"},{o:"<class 'bool'>"}], ans:0},
+   {tp:t2('أسماء المتغيرات','Variable names'), p:t2('أي سطر يستخدم اسم متغير صحيح في بايثون؟','Which line uses a valid variable name in Python?'), opts:[{c:'2nd_player = "Omar"'},{c:'player-name = "Omar"'},{c:'player_name = "Omar"'},{c:'player name = "Omar"'}], ans:2},
+   {tp:t2('العمليات المنطقية and / or','Logical operators and / or'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'age = 11\nhas_ticket = True\n\nprint(age >= 10 and has_ticket)\nprint(age < 10 or has_ticket)', opts:[{o:'False\nTrue'},{o:'True\nTrue'},{o:'True\nFalse'},{o:'False\nFalse'}], ans:1},
+   {tp:t2('الإدخال والتحويل (Casting)','Input & casting'), p:t2('المستخدم سيكتب الرقم 10. أي برنامج يطبع 11؟','The user types 10. Which program prints 11?'),
+    opts:[{c:'age = input("Enter your age: ")\nprint(age + 1)'},{c:'age = str(input("Enter your age: "))\nprint(age + 1)'},{c:'age = int(input("Enter your age: "))\nprint("age" + 1)'},{c:'age = int(input("Enter your age: "))\nprint(age + 1)'}], ans:3},
+   {tp:t2('الشروط if / elif / else','if / elif / else'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'score = 75\n\nif score >= 90:\n    print("Excellent")\nelif score >= 70:\n    print("Very good")\nelse:\n    print("Keep practicing")', opts:[{o:'Excellent'},{o:'Very good'},{o:'Keep practicing'},{o:'Very good\nKeep practicing'}], ans:1},
+   {tp:t2('حلقة for و range()','for loop & range()'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'for number in range(1, 4):\n    print(number)', opts:[{o:'1\n2\n3'},{o:'0\n1\n2\n3'},{o:'1\n2\n3\n4'},{o:'4'}], ans:0},
+   {tp:t2('حلقة while','while loop'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'countdown = 3\n\nwhile countdown > 0:\n    print(countdown)\n    countdown -= 1\n\nprint("Go!")', opts:[{o:'3\n2\n1\nGo!'},{o:'3\n2\n1\n0\nGo!'},{o:'Go!'},{o:'1\n2\n3\nGo!'}], ans:0},
+   {tp:t2('القوائم (Lists)','Lists'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'colors = ["red", "green", "blue"]\nprint(colors[1])', opts:[{o:'red'},{o:'green'},{o:'blue'},{o:'Error'}], ans:1},
+   {tp:t2('الدوال (Functions)','Functions'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'def calculate_area(width, height):\n    return width * height\n\n\narea = calculate_area(4, 5)\nprint(f"Area: {area}")', opts:[{o:'Area: 9'},{o:'Area: {area}'},{o:'Area: 20'},{o:'20'}], ans:2}
+  ]},
+ web:{
+  name:t2('مقدمة الويب','Intro to Web'), tool:'HTML & CSS', color:'#E44D26', tint:'#fdece7',
+  course:t2('المستوى 3: مقدمة الويب باستخدام HTML و CSS','Level 3: Intro to Web using HTML & CSS'),
+  covers:t2(['هيكل الصفحة والعناوين والروابط','الصور والقوائم والنماذج','أساسيات CSS والـ Box Model و Flexbox'],['Page structure, headings, links','Images, lists, forms','CSS basics, box model, Flexbox']),
+  qs:[
+   {tp:t2('هيكل صفحة HTML','HTML page structure'), p:t2('داخل أي وسم (Tag) نكتب المحتوى الذي يظهر للزائر في الصفحة؟','Inside which tag do we put the content that visitors see on the page?'), code:'<!DOCTYPE html>\n<html>\n  <head>...</head>\n  <body>...</body>\n</html>', lang:'html', opts:[{o:'<head>'},{o:'<title>'},{o:'<body>'},{o:'<meta>'}], ans:2},
+   {tp:t2('العناوين والفقرات','Headings & paragraphs'), p:t2('أي كود يعرض هذه الصفحة في المتصفح؟','Which code shows this page in the browser?'), pv:'<h1>My Portfolio</h1><p>I love coding.</p>',
+    opts:[{c:'<h6>My Portfolio</h6>\n<p>I love coding.</p>',l:'html'},{c:'<p>My Portfolio</p>\n<h1>I love coding.</h1>',l:'html'},{c:'<title>My Portfolio</title>\n<p>I love coding.</p>',l:'html'},{c:'<h1>My Portfolio</h1>\n<p>I love coding.</p>',l:'html'}], ans:3},
+   {tp:t2('الروابط (Links)','Links'), p:t2('أي كود يصنع رابطًا مكتوبًا عليه Search on Google ويفتح موقع جوجل؟','Which code makes a link that says "Search on Google" and opens Google?'),
+    opts:[{c:'<a href="https://www.google.com">Search on Google</a>',l:'html'},{c:'<a src="https://www.google.com">Search on Google</a>',l:'html'},{c:'<link href="https://www.google.com">Search on Google</link>',l:'html'},{c:'<a>https://www.google.com</a>',l:'html'}], ans:0},
+   {tp:t2('الصور (Images)','Images'), p:t2('أي كود يعرض الصورة cat.jpg بطريقة صحيحة؟','Which code shows the image cat.jpg correctly?'),
+    opts:[{c:'<img href="cat.jpg" alt="A cute cat">',l:'html'},{c:'<img src="cat.jpg" alt="A cute cat">',l:'html'},{c:'<img>cat.jpg</img>',l:'html'},{c:'<img alt="cat.jpg">',l:'html'}], ans:1},
+   {tp:t2('القوائم (Lists)','Lists'), p:t2('أي كود يعرض هذه القائمة المرقّمة؟','Which code shows this numbered list?'), pv:'<ol><li>Pizza</li><li>Burger</li><li>Salad</li></ol>',
+    opts:[{c:'<ul>\n  <li>Pizza</li>\n  <li>Burger</li>\n  <li>Salad</li>\n</ul>',l:'html'},{c:'<ol>\n  <p>Pizza</p>\n  <p>Burger</p>\n  <p>Salad</p>\n</ol>',l:'html'},{c:'<li>Pizza</li>\n<li>Burger</li>\n<li>Salad</li>',l:'html'},{c:'<ol>\n  <li>Pizza</li>\n  <li>Burger</li>\n  <li>Salad</li>\n</ol>',l:'html'}], ans:3},
+   {tp:t2('النماذج (Forms)','Forms'), p:t2('في صفحة تسجيل الدخول، أي حقل يُخفي الحروف التي يكتبها المستخدم (كلمة السر)؟','On a sign-in page, which input hides the letters the user types (the password)?'),
+    opts:[{c:'<input type="text">',l:'html'},{c:'<input type="password">',l:'html'},{c:'<input type="email">',l:'html'},{c:'<input type="hidden">',l:'html'}], ans:1},
+   {tp:t2('كتابة قاعدة CSS','CSS syntax'), p:t2('أي قاعدة CSS تجعل لون كل الفقرات أزرق؟','Which CSS rule makes all paragraphs blue?'),
+    opts:[{c:'p {\n  color: blue;\n}',l:'css'},{c:'p {\n  colour: blue;\n}',l:'css'},{c:'.p {\n  color: blue;\n}',l:'css'},{c:'p = color: blue;',l:'css'}], ans:0},
+   {tp:t2('المحددات (Selectors)','Selectors'), p:t2('أي محدد (Selector) يختار العنوان فقط؟','Which selector picks the heading only?'), code:'<h1 id="main-title">Welcome</h1>\n<p class="note">Read the rules first.</p>', lang:'html',
+    opts:[{o:'.main-title'},{o:'#main-title'},{o:'main-title'},{o:'.note'}], ans:1},
+   {tp:t2('نموذج الصندوق (Box Model)','Box model'), p:t2('أي خاصية تضيف مسافة داخل الصندوق، بين النص والإطار (border)؟','Which property adds space inside the box, between the text and the border?'),
+    opts:[{o:'margin'},{o:'border-radius'},{o:'text-align'},{o:'padding'}], ans:3},
+   {tp:t2('Flexbox','Flexbox'), p:t2('القائمة مكتوبة بهذا الكود. أي CSS يعرضها مثل الصورة: في صف واحد وفي المنتصف؟','The menu is written with this code. Which CSS shows it like the picture: in one row, in the centre?'),
+    code:'<nav class="menu">\n  <a href="#">Home</a>\n  <a href="#">About</a>\n  <a href="#">Contact</a>\n</nav>', lang:'html', pv:'<nav class="menu"><a>Home</a><a>About</a><a>Contact</a></nav>',
+    opts:[{c:'.menu {\n  display: block;\n  justify-content: center;\n}',l:'css'},{c:'.menu {\n  display: flex;\n  flex-direction: column;\n}',l:'css'},{c:'.menu {\n  display: flex;\n  justify-content: center;\n}',l:'css'},{c:'.menu {\n  display: flex;\n  justify-content: space-between;\n}',l:'css'}], ans:2}
+  ]}
+};
+const ORDER = ['pictoblox','python','web'];
+const ICON = {
+  pictoblox:'<svg viewBox="0 0 32 32"><rect x="3" y="4" width="17" height="8" rx="2" fill="#FFBF00"/><rect x="7" y="13" width="22" height="7" rx="2" fill="#4C97FF"/><rect x="3" y="21" width="15" height="7" rx="2" fill="#9966FF"/></svg>',
+  python:'<svg viewBox="0 0 32 32"><path d="M15.8 3c-6 0-5.6 2.6-5.6 2.6V9h5.8v1H8S4 9.5 4 15.8s3.4 6 3.4 6h2.1v-2.9s-.1-3.4 3.4-3.4h5.8s3.3.1 3.3-3.2V6.4S22.5 3 15.8 3zm-3.2 1.9a1 1 0 110 2.1 1 1 0 010-2.1z" fill="#3776AB"/><path d="M16.2 29c6 0 5.6-2.6 5.6-2.6V23H16v-1h8s4 .5 4-5.8-3.4-6-3.4-6h-2.1v2.9s.1 3.4-3.4 3.4h-5.8s-3.3-.1-3.3 3.2v5.9S9.5 29 16.2 29zm3.2-1.9a1 1 0 110-2.1 1 1 0 010 2.1z" fill="#FFC93C"/></svg>',
+  web:'<svg viewBox="0 0 32 32"><path d="M11 9l-7 7 7 7" fill="none" stroke="#E44D26" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 9l7 7-7 7" fill="none" stroke="#264de4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 6l-4 20" stroke="#3B3B3B" stroke-width="2.6" stroke-linecap="round"/></svg>'
+};
+
+/* ---------- Text ---------- */
+const T = {
+ ar:{title:'امتحان <span>تحديد المستوى</span>', sub:'ثلاثة امتحانات قصيرة منفصلة، في كل امتحان 10 أسئلة على الأساسيات فقط. تقدر تمتحن واحد أو اثنين أو الثلاثة.',
+   student:'بيانات الطالب', name:'اسم الطالب', namePh:'اكتب الاسم بالكامل', age:'الفئة العمرية', ages:[['6-9','من 6 إلى 9 سنوات','Juniors'],['9-12','من 9 إلى 12 سنة','Seniors']],
+   needInfo:'اختار الفئة العمرية الأول.', newStudent:'مسح كل الإجابات والبدء من جديد', exams:'الامتحانات', q10:'10 أسئلة', notStarted:'لم يبدأ', inProg:(a)=>`جارٍ الحل · أجاب ${a} من 10`, doneSt:(s)=>`انتهى · ${s} من 10`,
+   start:'ابدأ الامتحان', cont:'كمّل الامتحان', view:'عرض النتيجة', retake:'إعادة', report:'تقرير تحديد المستوى', reportSub:'يتحدّث تلقائيًا بعد كل امتحان.',
+   th:['الامتحان','الدرجة','المستوى','التوصية'], rec:'الاقتراح المبدئي للبداية', copy:'نسخ التقرير', copied:'تم نسخ التقرير', noneYet:'لم يتم حل أي امتحان بعد.',
+   recStart:(c)=>`يبدأ: ${c}`, recPend:(n)=>`أساسياته جيدة حتى الآن. خلّيه يمتحن «${n}» عشان نحدد المستوى بدقة.`, recAdv:'متمكن من أساسيات الثلاثة مستويات، ويمكن أن يبدأ في المستويات المتقدمة (Advanced).',
+   recNote:'الاقتراح مبني على ترتيب المستويات: البلوكات ثم بايثون ثم الويب. القرار النهائي للمدرّس.',
+   q:'سؤال', of:'من', prev:'السابق', next:'التالي', finish:'تسليم الامتحان', home:'الرئيسية', sure:'تسليم الامتحان؟', left:n=>n?`لسه فيه ${n} سؤال من غير إجابة.`:'جاوبت على كل الأسئلة.', yes:'سلّم', no:'رجوع',
+   resetSure:'البدء من جديد؟', resetP:'هيتم مسح إجابات ونتائج الامتحانات الثلاثة من الجهاز ده.', resetYes:'امسح وابدأ', retakeSure:'إعادة هذا الامتحان؟', retakeP:'هيتم مسح إجابات هذا الامتحان فقط.',
+   resT:'نتيجتك', time:'الوقت', strong:'ما يعرفه الطالب وما يحتاج تعلّمه', review:'مراجعة الإجابات (للمدرّس)', yours:'إجابة الطالب', right:'الإجابة الصحيحة', none:'بدون إجابة',
+   nextEx:(n)=>`الامتحان التالي: ${n}`, backHome:'الرجوع للرئيسية', minutes:'دقيقة', track:'المسار',
+   lv:[['مبتدئ','يبدأ المستوى من البداية.'],['أساسيات جزئية','يبدأ المستوى من البداية مع تسريع في الأجزاء التي يعرفها.'],['أساسيات جيدة','مراجعة سريعة ثم يكمل المستوى.'],['متمكن من الأساسيات','جاهز للمستوى التالي.']],
+   tips:'نصيحة: اقرأ السؤال كويس، واختار إجابة واحدة. تقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم.'},
+ en:{title:'Placement <span>Test</span>', sub:'Three short, separate exams, 10 questions each, on the basics only. Take one, two or all three.',
+   student:'Student details', name:'Student name', namePh:'Full name', age:'Age group', ages:[['6-9','6 to 9 years','Juniors'],['9-12','9 to 12 years','Seniors']],
+   needInfo:'Choose an age group first.', newStudent:'Clear all answers and start over', exams:'Exams', q10:'10 questions', notStarted:'Not started', inProg:(a)=>`In progress · ${a} of 10 answered`, doneSt:(s)=>`Finished · ${s} of 10`,
+   start:'Start exam', cont:'Continue', view:'View result', retake:'Retake', report:'Placement report', reportSub:'Updates after every exam.',
+   th:['Exam','Score','Level','Recommendation'], rec:'Suggested starting point', copy:'Copy report', copied:'Report copied', noneYet:'No exam finished yet.',
+   recStart:(c)=>`Start: ${c}`, recPend:(n)=>`Basics look good so far. Take the "${n}" exam to place the student accurately.`, recAdv:'Strong in the basics of all three levels, and can start the Advanced levels.',
+   recNote:'Based on the level order: Blocks, then Python, then Web. The teacher makes the final call.',
+   q:'Question', of:'of', prev:'Previous', next:'Next', finish:'Submit exam', home:'Home', sure:'Submit the exam?', left:n=>n?`${n} question(s) still unanswered.`:'You answered every question.', yes:'Submit', no:'Back',
+   resetSure:'Start over?', resetP:'This clears the answers and results of all three exams on this device.', resetYes:'Clear and start', retakeSure:'Retake this exam?', retakeP:'Only this exam\'s answers will be cleared.',
+   resT:'Your result', time:'Time', strong:'What the student knows and what to learn', review:'Answer review (for the teacher)', yours:'Student answer', right:'Correct answer', none:'No answer',
+   nextEx:(n)=>`Next exam: ${n}`, backHome:'Back to home', minutes:'min', track:'Track',
+   lv:[['Beginner','Starts the level from the beginning.'],['Some basics','Starts the level from the beginning, moving faster through what they know.'],['Good basics','Quick review, then continues the level.'],['Strong basics','Ready for the next level.']],
+   tips:'Tip: read each question carefully and choose one answer. You can go back and change any answer before you submit.'}
+};
+const LVC = ['#e2493f','#f0a400','#27AAE1','#1fa463'];
+
+/* ---------- State ---------- */
+const $ = id => document.getElementById(id);
+const KEY = '3c-placement-v1';
+let S = {lang:'ar', student:{name:'',age:''}, ex:{}};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ex) S = s; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = () => T[S.lang];
+const tx = o => o == null ? '' : (typeof o === 'string' ? o : o[S.lang]);
+const level = sc => sc >= 9 ? 3 : sc >= 7 ? 2 : sc >= 4 ? 1 : 0;
+const track = () => (L().ages.find(a => a[0] === S.student.age) || [])[2] || '';
+let timer = null, curEx = null;
+
+/* ---------- Syntax highlight ---------- */
+function hlPy(src){
+  const re = /(#.*$)|(f?"(?:[^"\\]|\\.)*"|f?'(?:[^'\\]|\\.)*')|\b(\d+(?:\.\d+)?)\b|\b(def|return|if|elif|else|for|in|while|and|or|not|True|False|None|import|break|continue)\b|\b(print|input|int|str|float|type|range|len)\b(?=\()/gm;
+  let out = '', i = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(i, m.index));
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'nm' : m[4] ? 'k' : 'f';
+    out += `<span class="${cls}">${esc(m[0])}</span>`; i = re.lastIndex;
+  }
+  return out + esc(src.slice(i));
+}
+function hlHtml(src){
+  return src.split(/(<[^>]+>)/).map(part => {
+    if (!part.startsWith('<')) return esc(part);
+    if (part.startsWith('<!')) return `<span class="c">${esc(part)}</span>`;
+    const m = part.match(/^<(\/?)([a-zA-Z0-9]+)([\s\S]*?)(\/?)>$/);
+    if (!m) return esc(part);
+    const attrs = esc(m[3]).replace(/([a-zA-Z-]+)(=)(&quot;.*?&quot;)/g, '<span class="at">$1</span>$2<span class="s">$3</span>');
+    return `<span class="tg">&lt;${m[1]}${m[2]}</span>${attrs}<span class="tg">${m[4]}&gt;</span>`;
+  }).join('');
+}
+function hlCss(src){
+  return src.split('\n').map(line => {
+    let m;
+    if ((m = line.match(/^(\s*)([a-zA-Z-]+)(\s*:\s*)(.*?)(;?)$/)) && !line.includes('{')) return `${m[1]}<span class="pr">${esc(m[2])}</span>${esc(m[3])}${esc(m[4]).replace(/\b(\d+)(px|%)?/g,'<span class="nm">$1$2</span>')}${m[5]}`;
+    if ((m = line.match(/^([^{=]*?)(\s*\{\s*)$/))) return `<span class="sl">${esc(m[1])}</span>${esc(m[2])}`;
+    return esc(line);
+  }).join('\n');
+}
+const hl = (src, lang) => lang === 'html' ? hlHtml(src) : lang === 'css' ? hlCss(src) : hlPy(src);
+const codeBox = (src, lang) => `<pre class="cd" dir="ltr">${hl(src, lang)}</pre>`;
+
+/* ---------- Blocks ---------- */
+function fbHtml(k){
+  const b = B[k], c = CAT[b.c];
+  if (b.cb) return `<span class="blk cb" style="--c:${c}"><b>${esc(b.l.split(' … ')[0])}</b><em class="e"></em>${b.cb===2?`<b style="border-radius:0">else</b><em class="e"></em>`:''}<u></u></span>`;
+  return `<span class="blk ${b.hat?'hat':''} ${b.bool?'bool':''} ${b.rep?'rep':''}" style="--c:${c}">${esc(b.l)}</span>`;
+}
+const FLAG = '<svg width="18" height="18" viewBox="0 0 18 18" style="vertical-align:-3px"><path d="M4 2v15" stroke="#3a7d1e" stroke-width="2" stroke-linecap="round"/><path d="M5 3c3-2 5 2 9 0v7c-4 2-6-2-9 0z" fill="#4cbf56" stroke="#3a7d1e"/></svg>';
+const blockImg = k => `<span class="bk"><img src="${IMG + B[k].u}" alt="${esc(B[k].l)}" referrerpolicy="no-referrer"><span class="fbk">${fbHtml(k)}</span></span>`;
+function scriptHtml(items){
+  const one = it => it.in
+    ? `<span class="blk cb" style="--c:${CAT[it.c]}"><b>${esc(it.t)}</b><em>${it.in.map(one).join('')}</em><u></u></span>`
+    : `<span class="blk ${it.h?'hat':''}" style="--c:${CAT[it.c]}">${esc(it.h || it.t).replace('{flag}', FLAG)}</span>`;
+  return `<div class="script">${items.map(one).join('')}</div>`;
+}
+function checkImgs(root){
+  root.querySelectorAll('.bk img').forEach(img => { if (img.complete && img.naturalWidth === 0) img.parentNode.classList.add('fb'); });
+}
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.parentNode.classList.contains('bk')) e.target.parentNode.classList.add('fb'); }, true);
+
+/* ---------- Question parts ---------- */
+function topHtml(q){
+  let h = '';
+  if (q.code) h += `<div class="qcode">${codeBox(q.code, q.lang || 'py')}</div>`;
+  if (q.script) h += scriptHtml(q.script);
+  if (q.pv) h += `<div class="browser"><div class="bb"><i></i><i></i><i></i><span>index.html</span></div><div class="pv">${q.pv}</div></div>`;
+  return h;
+}
+function optBody(o, id){
+  if (o.b) return blockImg(o.b);
+  if (o.c) return codeBox(o.c, o.l || (id === 'python' ? 'py' : 'html'));
+  if (o.o !== undefined) return `<div class="o" dir="ltr">${esc(o.o)}</div>`;
+  return `<div class="t">${esc(tx(o.t))}</div>`;
+}
+const oneCol = q => q.opts.some(o => o.c && o.c.split('\n').some(l => l.length > 28)) ? 'one' : '';
+const optHtml = (o, k, cls, id) => `<div class="op ${cls}" role="radio" tabindex="0" aria-checked="${cls.includes('sel')}" data-i="${k}"><span class="n">${k+1}</span><div class="b">${optBody(o, id)}</div></div>`;
+
+/* ---------- Views ---------- */
+function show(view){
+  ['home','exam','result'].forEach(v => $(v).hidden = v !== view);
+  $('clock').hidden = view !== 'exam';
+  const w = $('who'); w.hidden = !S.student.age; w.textContent = S.student.age ? `${track()} · ${S.student.age}` : '';
+  if (view !== 'exam') { clearInterval(timer); timer = null; }
+  window.scrollTo(0, 0);
+}
+function statusOf(id){
+  const e = S.ex[id], t = L();
+  if (!e) return ['', t.notStarted];
+  if (e.done) return ['ok', t.doneSt(e.score)];
+  return ['go', t.inProg(e.ans.filter(a => a !== null).length)];
+}
+function renderHome(){
+  const t = L(), st = S.student;
+  const cards = ORDER.map(id => {
+    const X = EX[id], e = S.ex[id], [dc, label] = statusOf(id);
+    const pct = e ? (e.done ? e.score*10 : e.ans.filter(a => a !== null).length*10) : 0;
+    return `<article class="ex">
+      <div class="top"><div class="ic" style="background:${X.tint}">${ICON[id]}</div><div><h3>${esc(tx(X.name))} · ${X.tool}</h3><div class="lv">${t.q10}</div></div></div>
+      <div class="bd"><ul>${tx(X.covers).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+        <div class="st"><span class="dot ${dc}"></span>${esc(label)}</div><div class="mini"><i style="width:${pct}%;${e&&e.done?`background:${LVC[level(e.score)]}`:''}"></i></div></div>
+      <div class="ft">${e && e.done
+        ? `<a class="btn" href="#${id}">${t.view}</a><button class="btn ghost" data-retake="${id}">${t.retake}</button>`
+        : `<button class="btn" data-start="${id}">${e ? t.cont : t.start}</button>`}</div>
+    </article>`;
+  }).join('');
+  $('home').innerHTML = `
+  <div class="hero"><div class="in">
+    <div><h1>${t.title}</h1><p>${esc(t.sub)}</p></div>
+    <form class="who" id="whoForm" autocomplete="off">
+      <h2>${t.age}</h2>
+      <div class="ages" role="radiogroup">${t.ages.map(([v,l,tr]) => `<button type="button" role="radio" aria-checked="${st.age===v}" data-age="${v}" class="${st.age===v?'on':''}">${tr}<small>${l}</small></button>`).join('')}</div>
+      <div class="err" id="err" hidden>${t.needInfo}</div>
+      <div class="row"><span class="small">${esc(t.tips)}</span><button type="button" class="linkbtn" id="resetAll">${t.newStudent}</button></div>
+    </form>
+  </div></div>
+  <div class="wrap"><h2 class="sec-t">${t.exams}</h2><div class="exams">${cards}</div></div>`;
+}
+function startExam(id){
+  if (!S.student.age) { location.hash = ''; renderHome(); $('err').hidden = false; $('err').scrollIntoView({block:'center'}); return; }
+  if (!S.ex[id]) S.ex[id] = {ans:Array(10).fill(null), cur:0, elapsed:0, done:false, score:0};
+  save();
+  if (location.hash !== '#' + id) location.hash = id; else route();
+}
+function renderExam(id){
+  curEx = id; const e = S.ex[id];
+  show('exam');
+  clearInterval(timer);
+  timer = setInterval(() => { e.elapsed++; tick(e); if (e.elapsed % 5 === 0) save(); }, 1000);
+  tick(e); renderQ();
+}
+function tick(e){ const m = Math.floor(e.elapsed/60), s = e.elapsed%60; $('clock').textContent = `⏱ ${m}:${String(s).padStart(2,'0')}`; }
+function renderQ(){
+  const id = curEx, X = EX[id], e = S.ex[id], t = L(), i = e.cur, q = X.qs[i];
+  const answered = e.ans.filter(a => a !== null).length;
+  $('exam').innerHTML = `
+   <div class="ehead"><div class="ic" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:${X.tint}">${ICON[id].replace('<svg','<svg width="26" height="26"')}</div><h2>${esc(tx(X.name))} · ${X.tool}</h2><div class="sp"></div><a class="btn ghost" href="#">${t.home}</a></div>
+   <div class="prog"><i style="width:${answered*10}%"></i></div>
+   <nav class="nav">${X.qs.map((_, k) => `<button data-k="${k}" class="${e.ans[k]!==null?'done':''} ${k===i?'cur':''}" aria-label="${t.q} ${k+1}">${k+1}</button>`).join('')}</nav>
+   <div class="card q"><div class="qh"><span>${t.q} ${i+1} <span class="tp">${t.of} 10</span></span><span class="tp">${esc(tx(q.tp))}</span></div>
+    <div class="qb"><p class="prompt">${esc(tx(q.p))}</p>${topHtml(q)}
+     <div class="ops ${oneCol(q)}" role="radiogroup">${q.opts.map((o, k) => optHtml(o, k, e.ans[i]===k ? 'sel' : '', id)).join('')}</div></div></div>
+   <div class="foot"><button class="btn ghost" id="prevBtn" ${i===0?'disabled':''}>${t.prev}</button><button class="btn ${i===9?'sun':''}" id="nextBtn">${i===9?t.finish:t.next}</button></div>`;
+  checkImgs($('exam'));
+}
+function pick(k){ const e = S.ex[curEx]; e.ans[e.cur] = k; save(); renderQ(); }
+let modalAct = null;
+function ask(title, body, yes, act){ $('mT').textContent = title; $('mP').textContent = body; $('mYes').textContent = yes; $('mNo').textContent = L().no; modalAct = act; $('modal').hidden = false; $('mYes').focus(); }
+function submit(){
+  const e = S.ex[curEx];
+  e.score = EX[curEx].qs.reduce((a, q, i) => a + (e.ans[i] === q.ans ? 1 : 0), 0);
+  e.done = true; save(); clearInterval(timer); timer = null;
+  route();
+}
+function renderResult(id){
+  curEx = id; show('result');
+  const t = L(), X = EX[id], e = S.ex[id], lv = level(e.score), col = LVC[lv];
+  const C = 2*Math.PI*62, m = Math.floor(e.elapsed/60), s = e.elapsed%60;
+  const nextId = ORDER.find(k => !S.ex[k] || !S.ex[k].done);
+  const topics = X.qs.map((q, i) => `<div><span class="${e.ans[i]===q.ans?'y':'x'}">${e.ans[i]===q.ans?'✓':'✗'}</span>${esc(tx(q.tp))}</div>`).join('');
+  const review = X.qs.map((q, i) => {
+    const a = e.ans[i], st = a === null ? 'skip' : a === q.ans ? 'ok' : 'bad';
+    return `<div class="rq"><div class="h ${st}">${t.q} ${i+1} · ${esc(tx(q.tp))} · ${st==='skip'?t.none:st==='ok'?'✓':'✗'}</div><p class="prompt" style="font-size:16px">${esc(tx(q.p))}</p>${topHtml(q)}
+      <div class="ops ${oneCol(q)}">${q.opts.map((o, k) => optHtml(o, k, 'static ' + (k===q.ans ? 'right' : k===a ? 'wrong' : ''), id)).join('')}</div></div>`;
+  }).join('');
+  $('result').innerHTML = `
+   <div class="score"><svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#e6f5fc" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*e.score/10} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" fill="#3B3B3B" font-size="34" font-weight="800" font-family="Cairo">${e.score}/10</text></svg>
+    <div><p class="small">${esc(tx(X.name))} · ${X.tool}</p><h2>${t.resT}</h2>
+     <p><span class="badge" style="background:${col}">${esc(t.lv[lv][0])}</span> ${esc(t.lv[lv][1])}</p>
+     <p class="small">${t.time}: ${m}:${String(s).padStart(2,'0')} · ${t.track}: ${esc(track())}</p>
+     <div class="foot" style="justify-content:flex-start">${nextId ? `<button class="btn" data-start="${nextId}">${esc(t.nextEx(tx(EX[nextId].name) + ' · ' + EX[nextId].tool))}</button>` : ''}<a class="btn ghost" href="#">${t.backHome}</a></div></div></div>
+   <h3>${t.strong}</h3><div class="topics">${topics}</div>
+   <details class="rv"><summary>${t.review}</summary>${review}</details>`;
+  checkImgs($('result'));
+}
+function route(){
+  const id = location.hash.slice(1);
+  if (EX[id]) {
+    if (!S.ex[id]) { if (S.student.age) { startExam(id); return; } location.hash = ''; return; }
+    if (S.ex[id].done) renderResult(id); else renderExam(id);
+  } else { show('home'); renderHome(); }
+}
+function setLang(l){
+  S.lang = l; save();
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.title = l === 'ar' ? '3C · امتحان تحديد المستوى' : '3C · Placement Test';
+  $('lang').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  route();
+}
+function toast(msg){ const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); }
+
+/* ---------- Events ---------- */
+$('lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
+$('home').addEventListener('submit', e => e.preventDefault());
+$('home').addEventListener('click', e => {
+  const ag = e.target.closest('[data-age]'); if (ag) { S.student.age = ag.dataset.age; save(); renderHome(); show('home'); return; }
+  const st = e.target.closest('[data-start]'); if (st) { startExam(st.dataset.start); return; }
+  const rt = e.target.closest('[data-retake]'); if (rt) { const id = rt.dataset.retake; ask(L().retakeSure, L().retakeP, L().retake, () => { delete S.ex[id]; save(); renderHome(); }); return; }
+  if (e.target.id === 'resetAll') { ask(L().resetSure, L().resetP, L().resetYes, () => { S = {lang:S.lang, student:{name:'',age:''}, ex:{}}; save(); renderHome(); show('home'); }); return; }
+});
+$('exam').addEventListener('click', e => {
+  const o = e.target.closest('.op'); if (o) { pick(+o.dataset.i); return; }
+  const n = e.target.closest('[data-k]'); if (n) { S.ex[curEx].cur = +n.dataset.k; save(); renderQ(); return; }
+  const ex = S.ex[curEx];
+  if (e.target.id === 'prevBtn' && ex.cur > 0) { ex.cur--; save(); renderQ(); }
+  if (e.target.id === 'nextBtn') {
+    if (ex.cur < 9) { ex.cur++; save(); renderQ(); window.scrollTo({top:0}); }
+    else ask(L().sure, L().left(ex.ans.filter(a => a === null).length), L().yes, submit);
+  }
+});
+$('exam').addEventListener('keydown', e => { const o = e.target.closest('.op'); if (o && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(+o.dataset.i); } });
+$('result').addEventListener('click', e => { const st = e.target.closest('[data-start]'); if (st) startExam(st.dataset.start); });
+$('mYes').addEventListener('click', () => { $('modal').hidden = true; const f = modalAct; modalAct = null; if (f) f(); });
+$('mNo').addEventListener('click', () => { $('modal').hidden = true; modalAct = null; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) $('mNo').click(); });
+window.addEventListener('hashchange', route);
+
+setLang(S.lang);
+}
+</script>
+</body>
+</html>
