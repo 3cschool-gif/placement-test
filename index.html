@@ -464,7 +464,7 @@ const optHtml = (o, k, cls, id) => `<div class="op ${cls}" role="radio" tabindex
 function show(view){
   ['home','exam','result'].forEach(v => $(v).hidden = v !== view);
   $('clock').hidden = view !== 'exam';
-  const w = $('who'); w.hidden = !S.student.age; w.textContent = S.student.age ? `${track()} · ${S.student.age}` : '';
+  const w = $('who'); w.hidden = !S.student.age; w.textContent = S.student.age ? track() : '';
   if (view !== 'exam') { clearInterval(timer); timer = null; }
   window.scrollTo(0, 0);
 }
