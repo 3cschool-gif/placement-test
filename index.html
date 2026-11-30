@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3C · امتحان تحديد المستوى</title>
+<title>3C · Placement Test</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -326,7 +326,7 @@ const LVC = ['#e2493f','#f0a400','#27AAE1','#1fa463'];
 /* ---------- State ---------- */
 const $ = id => document.getElementById(id);
 const KEY = '3c-placement-v1';
-let S = {lang:'ar', student:{name:'',age:''}, ex:{}};
+let S = {lang:'en', student:{name:'',age:''}, ex:{}};
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ex) S = s; } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
