@@ -608,6 +608,10 @@ const PICQ = {
  }
 };
 for (const id in PICQ) { const [t, n] = id.split('-'); for (const i in PICQ[id]) TR[t].levels[+n-1].qs[+i] = PICQ[id][i]; }
+/* ---------- Balanced answer positions: every exam has the right answer spread evenly over options 1-4, in a mixed order with no runs or repeating pattern ---------- */
+const swapTo = (q, t) => { if (t >= q.opts.length || q.ans === t) return; const o = q.opts.slice(); [o[q.ans], o[t]] = [o[t], o[q.ans]]; q.opts = o; q.ans = t; };
+const POS = {"web-1": "3123103120", "web-2": "3022103011", "mobile-1": "1323023101", "mobile-2": "1220113032", "mobile-3": "2313213200", "mobile-4": "3003310221", "games-1": "3032003211", "games-2": "0131021320", "games-3": "1202310132", "games-4": "1013302321", "ai-1": "2101321302", "ai-2": "2302133010", "ai-3": "1300323012", "ai-4": "3011021223"};
+for (const id in POS) { const [t, n] = id.split('-'); TR[t].levels[+n-1].qs.forEach((q, i) => swapTo(q, +POS[id][i])); }
 
 /* ---------- Practical tasks (2 per level, solved live, graded by the teacher) ---------- */
 const TERM = body => `<div class="term"><div class="th">Output</div><pre>${body}</pre></div>`;
@@ -784,7 +788,7 @@ const LVC = ['#e2493f','#f0a400','#27AAE1','#1fa463'];
 
 /* ---------- State ---------- */
 const $ = id => document.getElementById(id);
-const KEY = '3c-adv-placement-v1';
+const KEY = '3c-adv-placement-v2';
 let S = {lang:'en', ex:{}};
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ex) S = s; } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
