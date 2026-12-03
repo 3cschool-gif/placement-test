@@ -150,7 +150,10 @@ pre.cd{margin:0;background:var(--code);border:1.5px solid var(--line);border-rad
 small.exp{display:block;font:700 12px system-ui;color:#6b7380;margin-bottom:6px;text-align:center}
 .pic .term,.pic .browser{margin-inline:auto}
 .need{background:#f6f9fc;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;max-width:640px}
-.need ul{margin:4px 0 0;padding-inline-start:20px}.need li{margin:2px 0}
+.need ol{margin:6px 0 0;padding-inline-start:22px}.need li{margin:3px 0}.need li.u{color:#7a5600}
+.need .nh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.hintbtn{margin-top:10px;min-height:40px;padding:6px 16px;border-color:var(--sun)!important;color:#7a5600!important}
+@media(prefers-reduced-motion:no-preference){.need li:last-child{animation:in .25s ease}}
 .tbox{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px dashed #ffd97a;background:#fffdf5;border-radius:14px;padding:10px 14px}
 .tbox b{display:block}.tbox .small{display:block;max-width:46ch}
 .grade{display:flex;gap:6px;flex-wrap:wrap}
@@ -762,7 +765,7 @@ const T = {
    q:'سؤال', of:'من', prev:'السابق', next:'التالي', finish:'تسليم الامتحان', home:'الرئيسية', sure:'تسليم الامتحان؟', left:n=>n?`لسه فيه ${n} سؤال من غير إجابة.`:'جاوبت على كل الأسئلة.', yes:'سلّم', no:'رجوع',
    resetSure:'البدء من جديد؟', resetP:'هيتم مسح إجابات ونتائج كل المستويات من الجهاز ده.', resetYes:'امسح وابدأ', retakeSure:'إعادة هذا المستوى؟', retakeP:'هيتم مسح إجابات هذا المستوى فقط.',
    resT:'نتيجتك', time:'الوقت', strong:'ما يعرفه الطالب وما يحتاج تعلّمه', review:'مراجعة الإجابات (للمدرّس)', none:'بدون إجابة', nextLv:n=>`المستوى التالي: ${n}`, backHome:'الرجوع للرئيسية',
-   pTask:'مهمة عملية', toPrac:'المهام العملية ←', expect:'الناتج المطلوب', needT:'المطلوب في الحل:', tFor:'للمهندس: التقييم', tHint:'الطالب يحل على جهازه وأنت بتشوف شاشته، وبعدين تختار التقييم.', gl:['✓ صح','½ جزئي','✗ لم يحل'],
+   pTask:'مهمة عملية', toPrac:'المهام العملية ←', expect:'الناتج المطلوب', needT:'المطلوب في الحل:', hintT:'💡 تلميحات', hintFirst:'اعرض تلميح', hintNext:'تلميح كمان', hintNone:'لسه مفيش تلميحات. حاول لوحدك الأول، ولو احتجت مساعدة اضغط الزرار.', hintUsed:(u,n)=>u ? `الطالب فتح ${u} من ${n} تلميحات` : 'الطالب حلها من غير تلميحات', tFor:'للمهندس: التقييم', tHint:'الطالب يحل على جهازه وأنت بتشوف شاشته، وبعدين تختار التقييم.', gl:['✓ صح','½ جزئي','✗ لم يحل'],
    pracT:'المهام العملية', notGraded:'لم يتم التقييم بعد', pracNote:'يقيّمها المهندس، ومش داخلة في نسبة الاختيارات. تقدر تعدّل التقييم هنا.', model:'نموذج إجابة (للمهندس)', pLeft:n=>`ولسه ${n} مهمة عملية من غير تقييم (تقدر تقيّمها من صفحة النتيجة).`,
    lv:[['مبتدئ في هذا المستوى','يبدأ هذا المستوى من البداية.'],['أساسيات جزئية','يبدأ هذا المستوى مع تسريع في الأجزاء التي يعرفها.'],['أساسيات جيدة','مراجعة سريعة ثم يكمل هذا المستوى.'],['متمكن من أساسيات هذا المستوى','جاهز للمستوى التالي.']],
    tips:'نصيحة: اقرأ السؤال كويس واختار إجابة واحدة. تقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم.'},
@@ -772,7 +775,7 @@ const T = {
    q:'Question', of:'of', prev:'Previous', next:'Next', finish:'Submit exam', home:'Home', sure:'Submit the exam?', left:n=>n?`${n} question(s) still unanswered.`:'You answered every question.', yes:'Submit', no:'Back',
    resetSure:'Start over?', resetP:'This clears the answers and results of every level on this device.', resetYes:'Clear and start', retakeSure:'Retake this level?', retakeP:'Only this level\'s answers will be cleared.',
    resT:'Your result', time:'Time', strong:'What the student knows and what to learn', review:'Answer review (for the teacher)', none:'No answer', nextLv:n=>`Next level: ${n}`, backHome:'Back to home',
-   pTask:'Practical task', toPrac:'Practical tasks →', expect:'Expected result', needT:'What the solution needs:', tFor:'For the teacher: grade', tHint:'The student solves it on their own device while you watch their screen, then you choose a grade.', gl:['✓ Correct','½ Partly','✗ Not solved'],
+   pTask:'Practical task', toPrac:'Practical tasks →', expect:'Expected result', needT:'What the solution needs:', hintT:'💡 Hints', hintFirst:'Show a hint', hintNext:'Another hint', hintNone:'No hints yet. Try on your own first, and press the button if you need help.', hintUsed:(u,n)=>u ? `The student opened ${u} of ${n} hints` : 'Solved without hints', tFor:'For the teacher: grade', tHint:'The student solves it on their own device while you watch their screen, then you choose a grade.', gl:['✓ Correct','½ Partly','✗ Not solved'],
    pracT:'Practical tasks', notGraded:'Not graded yet', pracNote:'Graded by the teacher, and not counted in the multiple-choice score. You can change the grade here.', model:'Model answer (for the teacher)', pLeft:n=>`${n} practical task(s) not graded yet (you can grade them on the result page).`,
    lv:[['New to this level','Starts this level from the beginning.'],['Some basics','Starts this level, moving faster through what they know.'],['Good basics','Quick review, then continues this level.'],['Strong basics for this level','Ready for the next level.']],
    tips:'Tip: read each question carefully and choose one answer. You can go back and change any answer before you submit.'}
@@ -847,17 +850,26 @@ function gradeHtml(k, g){
 }
 const BDR = /[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$](?:[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$.:;,!?]*[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$])?(?:[\s.:;,!?]+[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$](?:[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$.:;,!?]*[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$])?)*/g;
 const bd = str => { if (S.lang !== 'ar') return esc(str); let out = '', i = 0; for (const m of str.matchAll(BDR)) { out += esc(str.slice(i, m.index)) + `<bdi dir="ltr">${esc(m[0])}</bdi>`; i = m.index + m[0].length; } return out + esc(str.slice(i)); };
-function pracBody(p, id){
+function pracBody(p, id, k, shown){
   const t = L();
   return `<span class="ptag">${esc(tx(DO[parse(id).t]))}</span><p class="prompt">${bd(tx(p.p))}</p>`
     + (p.pic ? `<div class="pic"><div style="width:100%"><small class="exp">${t.expect}</small>${p.pic}</div></div>` : '')
-    + `<div class="need"><b>${t.needT}</b><ul>${tx(p.need).map(x => `<li>${bd(x)}</li>`).join('')}</ul></div>`;
+    + hintsHtml(p, k, shown);
+}
+const hintsOf = e => (e.hints || (e.hints = [0, 0]));
+function hintsHtml(p, k, shown){
+  const t = L(), all = tx(p.need), n = shown == null ? all.length : Math.min(shown, all.length), teacher = shown == null;
+  const used = teacher ? hintsOf(S.ex[curEx])[k] || 0 : n;
+  return `<div class="need"><div class="nh"><b>${t.hintT}</b><span class="small">${teacher ? t.hintUsed(used, all.length) : `${n} / ${all.length}`}</span></div>`
+    + (n ? `<ol>${all.slice(0, n).map((x, j) => `<li class="${teacher && j < used ? 'u' : ''}">${bd(x)}</li>`).join('')}</ol>` : `<p class="small" style="margin:4px 0 0">${t.hintNone}</p>`)
+    + (!teacher && n < all.length ? `<button type="button" class="btn ghost hintbtn" data-h="${k}">💡 ${n ? t.hintNext : t.hintFirst} (${n + 1}/${all.length})</button>` : '')
+    + `</div>`;
 }
 const modelHtml = p => `<div class="qcode">${codeBox(p.code, p.lang || 'py')}</div>`;
 function pracResultHtml(id){
   const t = L(), e = S.ex[id], P = pracOf(id), {done, sum} = pracSum(e);
   return `<h3>${t.pracT} · ${done ? `${sum}/${P.length}` : t.notGraded}</h3><p class="small" style="margin-top:-6px">${t.pracNote}</p>`
-    + P.map((p, k) => `<div class="card pr"><div class="qh"><span>${t.pTask} ${k+1} · ${esc(tx(p.tp))}</span><span>${gIcon(pracArr(e)[k])}</span></div><div class="qb">${pracBody(p, id)}${gradeHtml(k, pracArr(e)[k])}<details class="ma"><summary>${t.model}</summary>${modelHtml(p)}</details></div></div>`).join('');
+    + P.map((p, k) => `<div class="card pr"><div class="qh"><span>${t.pTask} ${k+1} · ${esc(tx(p.tp))}</span><span>${gIcon(pracArr(e)[k])}</span></div><div class="qb">${pracBody(p, id, k)}${gradeHtml(k, pracArr(e)[k])}<details class="ma"><summary>${t.model}</summary>${modelHtml(p)}</details></div></div>`).join('');
 }
 
 /* ---------- Views ---------- */
@@ -904,7 +916,7 @@ function renderQ(){
   const answered = e.ans.filter(a => a !== null).length;
   const body = pt >= 0
     ? `<div class="card q pr"><div class="qh"><span>${t.pTask} ${pt+1} <span class="tp">${t.of} ${PR.length}</span></span><span class="tp">${esc(tx(PR[pt].tp))}</span></div>
-        <div class="qb">${pracBody(PR[pt], id)}${gradeHtml(pt, pr[pt])}</div></div>`
+        <div class="qb">${pracBody(PR[pt], id, pt, hintsOf(e)[pt] || 0)}${gradeHtml(pt, pr[pt])}</div></div>`
     : `<div class="card q"><div class="qh"><span>${t.q} ${i+1} <span class="tp">${t.of} 10</span></span><span class="tp">${esc(tx(q.tp))}</span></div>
         <div class="qb"><p class="prompt">${esc(tx(q.p))}</p>${topHtml(q)}
         <div class="ops ${oneCol(q)}" role="radiogroup">${q.opts.map((o, k) => optHtml(o, k, e.ans[i]===k ? 'sel' : '')).join('')}</div></div></div>`;
@@ -972,6 +984,7 @@ $('exam').addEventListener('click', e => {
   const o = e.target.closest('.op'); if (o) { pick(+o.dataset.i); return; }
   const n = e.target.closest('[data-k]'); if (n) { S.ex[curEx].cur = +n.dataset.k; S.ex[curEx].pt = -1; save(); renderQ(); return; }
   const pb = e.target.closest('[data-p]'); if (pb) { S.ex[curEx].pt = +pb.dataset.p; save(); renderQ(); return; }
+  const hb = e.target.closest('[data-h]'); if (hb) { const h = hintsOf(S.ex[curEx]); h[+hb.dataset.h] = (h[+hb.dataset.h] || 0) + 1; save(); renderQ(); return; }
   const g = e.target.closest('[data-g]'); if (g) { const [k, v] = g.dataset.g.split(':'); const pr = pracArr(S.ex[curEx]); pr[+k] = pr[+k] === +v ? null : +v; save(); renderQ(); return; }
   const ex = S.ex[curEx], pt = ptOf(ex), np = pracOf(curEx).length, top = () => { save(); renderQ(); window.scrollTo({top:0}); };
   if (e.target.id === 'prevBtn') {
