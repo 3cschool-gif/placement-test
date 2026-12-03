@@ -169,6 +169,31 @@ pre.cd{margin:0;background:var(--code);border:1.5px solid var(--line);border-rad
 .lst .li b{flex:1;background:#FF661A;color:#fff;border-radius:4px;padding:4px 8px;font-weight:700}
 .lst .lf{text-align:center;font-size:12px;padding-top:4px}
 .ic-v{display:inline-block;background:#fff;color:#555;border-radius:999px;padding:0 8px;margin:0 2px;font-weight:700}
+/* choice after 10 / 15 */
+.choice{margin-top:14px;background:#fff8e1;border:1.5px solid #ffe3a0;border-radius:16px;padding:12px 14px}
+.choice p{margin:0 0 10px;font-weight:800;color:#7a5600}
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ch{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border:2px solid var(--sun);background:var(--sun);color:#3B3B3B;border-radius:16px;padding:12px 16px;min-height:72px}
+.ch b{font-size:17px}.ch span{font-size:14px;font-weight:600}
+.ch.more{background:#fff;border-color:var(--blue);color:var(--blue-d)}
+.ch:hover{filter:brightness(.97)}
+@media(max-width:600px){.chs{grid-template-columns:minmax(0,1fr)}}
+/* practical tasks */
+.nav button.pb{width:auto;padding:0 12px;border-color:#ffd97a;background:#fff8e1;color:#7a5600}
+.nav button.pb.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.card.pr{border-color:#ffd97a}.card.pr .qh{background:#fff8e1;color:#7a5600}
+.ptag{display:inline-block;background:var(--tint);color:var(--blue-d);border-radius:999px;padding:2px 12px;font-weight:800;font-size:13px;margin-bottom:8px}
+small.exp{display:block;font:700 12px system-ui;color:#6b7380;margin-bottom:6px;text-align:center}
+.pic .term,.pic .browser{margin-inline:auto}
+.need{background:#f6f9fc;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;max-width:640px}
+.need ul{margin:4px 0 0;padding-inline-start:20px}.need li{margin:2px 0}
+.tbox{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px dashed #ffd97a;background:#fffdf5;border-radius:14px;padding:10px 14px}
+.tbox b{display:block}.tbox .small{display:block;max-width:46ch}
+.grade{display:flex;gap:6px;flex-wrap:wrap}
+.grade button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;min-height:42px;font-weight:800}
+.grade .g0.on{background:var(--ok);border-color:var(--ok);color:#fff}.grade .g1.on{background:#f0a400;border-color:#f0a400;color:#fff}.grade .g2.on{background:var(--bad);border-color:var(--bad);color:#fff}
+#pracBox .card{margin-bottom:12px}#pracBox h3{margin-bottom:10px}
+details.ma{margin-top:12px}details.ma summary{cursor:pointer;font-weight:800;color:var(--blue-d)}details.ma .script,details.ma .qcode{margin-top:8px}
 /* results */
 .score{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:22px;background:#fff;border:1.5px solid var(--line);border-radius:20px;margin-bottom:16px}
 .ring{width:150px;height:150px;flex:none}
@@ -224,7 +249,7 @@ details.rv summary{cursor:pointer;font-weight:800;padding:6px 0}
 {
 /* ---------- PictoBlox block images (real images from the PictoBlox docs site) ---------- */
 const IMG = 'https://ai.thestempedia.com/wp-content/uploads/2022/07/';
-const CAT = {motion:'#4C97FF',looks:'#9966FF',control:'#FFAB19',events:'#FFBF00',vars:'#FF8C1A',ops:'#59C059',lists:'#FF661A',myblocks:'#FF6680'};
+const CAT = {sensing:'#5CB1D6',motion:'#4C97FF',looks:'#9966FF',control:'#FFAB19',events:'#FFBF00',vars:'#FF8C1A',ops:'#59C059',lists:'#FF661A',myblocks:'#FF6680'};
 const B = {
   say:{u:'say-for-seconds.png',l:'say (Hello!) for (2) seconds',c:'looks'},
   move:{u:'move-block.png',l:'move (10) steps',c:'motion'},
@@ -534,6 +559,83 @@ const EXTRA = {
  ]
 };
 for (const key in EXTRA) { const [ex, set] = key.split('-'); EX[ex][set].push(...EXTRA[key]); }
+/* ---------- Practical tasks (2 per exam, solved live, graded by the teacher) ---------- */
+const DO = {
+ pictoblox:t2('حلها بالبلوكات في PictoBlox','Build it with blocks in PictoBlox'),
+ python:t2('اكتبها كود Python','Write it as Python code'),
+ web:t2('اكتبها كود HTML و CSS','Write it as HTML & CSS code')
+};
+const PRAC = {
+ 'pictoblox-j':[
+  {tp:t2('الكلام والحركة','Say & move'),
+   p:t2('لما نضغط على العلم الأخضر، الشخصية تقول «أهلًا! أنا …» (اكتب اسمك) لمدة ثانيتين، وبعدها تتحرك 100 خطوة.','When the green flag is clicked, the sprite says "Hi! I am …" (your name) for 2 seconds, then moves 100 steps.'),
+   need:t2(['يبدأ بـ when green flag clicked','الشخصية تقول الجملة لمدة 2 ثانية','بعد الكلام تتحرك 100 خطوة'],['Starts with when green flag clicked','The sprite says the sentence for 2 seconds','After talking, it moves 100 steps']),
+   sc:[{h:'when {flag} clicked',c:'events'},{t:'say (Hi! I am Ali) for (2) seconds',c:'looks'},{t:'move (100) steps',c:'motion'}]},
+  {tp:t2('المشي بالتكرار','Walking with repeat'),
+   p:t2('اجعل الشخصية تمشي: لما نضغط على العلم الأخضر، كرر 10 مرات: تتحرك 10 خطوات، وتغيّر المظهر (next costume)، وتنتظر 0.2 ثانية.','Make the sprite walk: when the green flag is clicked, repeat 10 times: move 10 steps, next costume, wait 0.2 seconds.'),
+   need:t2(['يستخدم بلوك repeat (10) واحد، مش 10 نسخ','جواه: move 10 و next costume و wait 0.2','الشخصية تبان كأنها بتمشي'],['Uses one repeat (10) block, not 10 copies','Inside: move 10, next costume, wait 0.2','The sprite looks like it is walking']),
+   sc:[{h:'when {flag} clicked',c:'events'},{t:'repeat (10)',c:'control',in:[{t:'move (10) steps',c:'motion'},{t:'next costume',c:'looks'},{t:'wait (0.2) seconds',c:'control'}]}]}
+ ],
+ 'pictoblox-s':[
+  {tp:t2('السؤال والشرط','Ask & decide'),
+   p:t2('اعمل برنامج يسأل: «How old are you?». لو الإجابة أكبر من 10 تقول الشخصية «You are in the big team!»، وإلا تقول «You are in the young team!».','Make a program that asks "How old are you?". If the answer is more than 10, the sprite says "You are in the big team!", otherwise it says "You are in the young team!".'),
+   need:t2(['يستخدم ask (…) and wait وبلوك answer','يستخدم if … then … else مع (answer > 10)','جرّبه بـ 8 وبـ 12: كل مرة الجملة الصحيحة'],['Uses ask (…) and wait and the answer block','Uses if … then … else with (answer > 10)','Try it with 8 and with 12: the right sentence each time']),
+   sc:[{h:'when {flag} clicked',c:'events'},{t:'ask (How old are you?) and wait',c:'sensing'},{t:'if <(answer) > (10)> then',c:'control',in:[{t:'say (You are in the big team!) for (2) seconds',c:'looks'}],el:[{t:'say (You are in the young team!) for (2) seconds',c:'looks'}]}]},
+  {tp:t2('العدّاد بالمتغير','Counter with a variable'),
+   p:t2('اعمل متغير اسمه count. لما نضغط على العلم الأخضر، الشخصية تعدّ من 1 إلى 10: تقول الرقم لمدة نصف ثانية، وبعدها count يزيد 1.','Make a variable called count. When the green flag is clicked, the sprite counts from 1 to 10: it says the number for half a second, then count goes up by 1.'),
+   need:t2(['يعمل المتغير count ويبدأه بـ 1','يستخدم repeat (10)','جواه: say (count) لمدة 0.5 ثانية ثم change count by 1'],['Makes the variable count and sets it to 1 at the start','Uses repeat (10)','Inside: say (count) for 0.5 seconds, then change count by 1']),
+   sc:[{h:'when {flag} clicked',c:'events'},{t:'set (count) to (1)',c:'vars'},{t:'repeat (10)',c:'control',in:[{t:'say (count) for (0.5) seconds',c:'looks'},{t:'change (count) by (1)',c:'vars'}]}]}
+ ],
+ 'python-j':[
+  {tp:t2('المتغيرات و print()','Variables & print()'),
+   p:t2('اعمل متغير name فيه اسمك، ومتغير age فيه عمرك، واطبعهم زي الصورة.','Make a variable name with your name and a variable age with your age, then print them like the picture.'),
+   pic:TERM('My name is Sara\nI am 8 years old'),
+   need:t2(['يعمل متغيرين: name (نص) و age (رقم)','يستخدم print() لطباعة السطرين','النص بين علامات تنصيص، والرقم بدون'],['Makes two variables: name (text) and age (number)','Uses print() for both lines','Text is inside quotes, the number is not']),
+   code:'name = "Sara"\nage = 8\n\nprint("My name is", name)\nprint("I am", age, "years old")'},
+  {tp:t2('حلقة for','for loop'),
+   p:t2('استخدم حلقة for علشان تطبع الجملة I love coding! خمس مرات.','Use a for loop to print I love coding! 5 times.'),
+   pic:TERM('I love coding!\nI love coding!\nI love coding!\nI love coding!\nI love coding!'),
+   need:t2(['يستخدم for … in range(5)','سطر print() بمسافة (indent) جوه الحلقة','ما ينسخش print() خمس مرات'],['Uses for … in range(5)','print() is indented inside the loop','Does not copy print() 5 times']),
+   code:'for i in range(5):\n    print("I love coding!")'}
+ ],
+ 'python-s':[
+  {tp:t2('زوجي أم فردي','Even or odd'),
+   p:t2('اكتب برنامج يطلب من المستخدم رقم، ويطبع Even لو الرقم زوجي أو Odd لو فردي.','Write a program that asks the user for a number, then prints Even if it is even or Odd if it is odd.'),
+   pic:TERM('Enter a number: <u>7</u>\nOdd'),
+   need:t2(['يقرأ الرقم بـ int(input(...))','يستخدم % 2 == 0 مع if / else','جرّبه بـ 4 (Even) وبـ 7 (Odd)'],['Reads the number with int(input(...))','Uses % 2 == 0 with if / else','Try it with 4 (Even) and 7 (Odd)']),
+   code:'number = int(input("Enter a number: "))\n\nif number % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")'},
+  {tp:t2('جدول الضرب','Times table'),
+   p:t2('اطبع جدول ضرب رقم 5 من 1 إلى 10 باستخدام حلقة for، بنفس الشكل اللي في الصورة.','Print the 5 times table from 1 to 10 using a for loop, in the format shown.'),
+   pic:TERM('5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n...\n5 x 10 = 50'),
+   need:t2(['يستخدم for … in range(1, 11)','يحسب 5 * i جوه الحلقة','إضافي: يسأل المستخدم عن الرقم بـ input()'],['Uses for … in range(1, 11)','Calculates 5 * i inside the loop','Bonus: asks the user for the number with input()']),
+   code:'for i in range(1, 11):\n    print(f"5 x {i} = {5 * i}")'}
+ ],
+ 'web-j':[
+  {tp:t2('أول صفحة لي','My first page'),
+   p:t2('اعمل صفحة HTML فيها: عنوان كبير My Pet، وفقرة عن حيوانك الأليف، وقائمة بـ 3 حاجات بيحبها.','Make an HTML page with: a big heading My Pet, a paragraph about your pet, and a list of 3 things it likes.'),
+   pic:BROW('index.html','<h1>My Pet</h1><p>I have a cat called Lulu.</p><ul><li>Milk</li><li>Toys</li><li>Sleeping</li></ul>'),
+   need:t2(['يستخدم <h1> للعنوان و <p> للفقرة','يستخدم <ul> وجواها 3 عناصر <li>','كل وسم مقفول صح'],['Uses <h1> for the heading and <p> for the paragraph','Uses <ul> with three <li> items','Every tag is closed']),
+   code:'<!DOCTYPE html>\n<html>\n<head>\n  <title>My Pet</title>\n</head>\n<body>\n  <h1>My Pet</h1>\n  <p>I have a cat called Lulu.</p>\n  <ul>\n    <li>Milk</li>\n    <li>Toys</li>\n    <li>Sleeping</li>\n  </ul>\n</body>\n</html>', lang:'html'},
+  {tp:t2('الألوان بـ CSS','Colours with CSS'),
+   p:t2('لوّن نفس الصفحة بـ CSS: العنوان أحمر، وخلفية الصفحة صفراء فاتحة، وحجم خط الفقرة 20px.','Style the same page with CSS: the heading is red, the page background is light yellow, and the paragraph font size is 20px.'),
+   pic:BROW('index.html','<div style="background:#ffffe0;margin:-10px -14px;padding:10px 14px"><h1 style="color:red">My Pet</h1><p style="font-size:20px">I have a cat called Lulu.</p></div>'),
+   need:t2(['يستخدم وسم <style> (أو ملف CSS)','h1 { color: red; } و body { background-color: … }','p { font-size: 20px; }'],['Uses a <style> tag (or a CSS file)','h1 { color: red; } and body { background-color: … }','p { font-size: 20px; }']),
+   code:'body {\n  background-color: lightyellow;\n}\nh1 {\n  color: red;\n}\np {\n  font-size: 20px;\n}', lang:'css'}
+ ],
+ 'web-s':[
+  {tp:t2('كارت تعريف','Profile card'),
+   p:t2('اعمل div عليه class اسمه card، جواه عنوان h2 باسمك، وفقرة عن هوايتك، ورابط Visit my page. ونسّقه بـ CSS: عرض 250px و padding 20px وإطار وحواف دائرية ولون خلفية.','Make a div with the class card. Inside: an h2 with your name, a paragraph about your hobby, and a link Visit my page. Style it with CSS: width 250px, padding 20px, a border, round corners and a background colour.'),
+   pic:BROW('index.html','<div style="width:220px;padding:14px;border:2px solid #27AAE1;border-radius:12px;background:#e6f5fc;font-family:system-ui"><div style="font-size:20px;font-weight:700">Omar</div><p style="margin:6px 0">I like drawing and football.</p><a style="color:#1a0dab;text-decoration:underline">Visit my page</a></div>'),
+   need:t2(['<div class="card"> وجواه h2 و p و a','الـ CSS يستخدم محدد الكلاس .card','width و padding و border و border-radius و background-color'],['<div class="card"> with h2, p and a inside','The CSS uses the class selector .card','width, padding, border, border-radius and background-color']),
+   code:'<div class="card">\n  <h2>Omar</h2>\n  <p>I like drawing and football.</p>\n  <a href="https://example.com">Visit my page</a>\n</div>\n\n<style>\n  .card {\n    width: 250px;\n    padding: 20px;\n    border: 2px solid #27AAE1;\n    border-radius: 12px;\n    background-color: #e6f5fc;\n  }\n</style>', lang:'html'},
+  {tp:t2('قائمة بـ Flexbox','Menu with Flexbox'),
+   p:t2('اعمل nav فيه 3 روابط (Home و About و Contact) جنب بعض في نص الصفحة باستخدام Flexbox، وكل رابط خلفيته زرقاء والنص أبيض.','Make a nav with 3 links (Home, About, Contact) side by side in the centre of the page using Flexbox. Each link has a blue background and white text.'),
+   pic:BROW('index.html','<nav class="menu"><a>Home</a><a>About</a><a>Contact</a></nav>'),
+   need:t2(['<nav> وجواه 3 روابط <a>','display: flex و justify-content: center','الروابط بخلفية زرقاء ونص أبيض و padding'],['<nav> with three <a> links','display: flex and justify-content: center','Links have a blue background, white text and padding']),
+   code:'<nav class="menu">\n  <a href="#">Home</a>\n  <a href="#">About</a>\n  <a href="#">Contact</a>\n</nav>\n\n<style>\n  .menu {\n    display: flex;\n    justify-content: center;\n    gap: 8px;\n  }\n  .menu a {\n    background-color: #27AAE1;\n    color: white;\n    padding: 8px 14px;\n    text-decoration: none;\n  }\n</style>', lang:'html'}
+ ]
+};
+const pracOf = id => PRAC[`${id}-${(S.ex[id] && S.ex[id].set) || setFor()}`] || [];
 const ORDER = ['pictoblox','python','web'];
 const ICON = {
   pictoblox:'<svg viewBox="0 0 32 32"><rect x="3" y="4" width="17" height="8" rx="2" fill="#FFBF00"/><rect x="7" y="13" width="22" height="7" rx="2" fill="#4C97FF"/><rect x="3" y="21" width="15" height="7" rx="2" fill="#9966FF"/></svg>',
@@ -543,9 +645,11 @@ const ICON = {
 
 /* ---------- Text ---------- */
 const T = {
- ar:{title:'امتحان <span>تحديد المستوى</span>', sub:'ثلاثة امتحانات قصيرة منفصلة، في كل امتحان 10 أسئلة على الأساسيات فقط. تقدر تمتحن واحد أو اثنين أو الثلاثة.',
+ ar:{title:'امتحان <span>تحديد المستوى</span>', sub:'ثلاثة امتحانات قصيرة منفصلة، في كل امتحان 10 أسئلة على الأساسيات فقط ومهمتين عملي يقيّمهم المهندس. تقدر تمتحن واحد أو اثنين أو الثلاثة.',
    student:'بيانات الطالب', name:'اسم الطالب', namePh:'اكتب الاسم بالكامل', age:'الفئة العمرية', ages:[['6-9','من 6 إلى 9 سنوات','Juniors'],['9-12','من 9 إلى 12 سنة','Seniors']],
-   needInfo:'اختار الفئة العمرية الأول.', newStudent:'مسح كل الإجابات والبدء من جديد', exams:'الامتحانات', q10:'10 أسئلة، وتقدر تزودها لحد 20', notStarted:'لم يبدأ', inProg:(a,n)=>`جارٍ الحل · أجاب ${a} من ${n}`, doneSt:(s,n)=>`انتهى · ${s} من ${n}`, more:'+ 5 أسئلة كمان', moreHint:(n)=>`حليت ${n} سؤال. تقدر تسلّم دلوقتي، أو تاخد 5 أسئلة كمان.`,
+   needInfo:'اختار الفئة العمرية الأول.', newStudent:'مسح كل الإجابات والبدء من جديد', exams:'الامتحانات', q10:'10 أسئلة (تقدر تزودها لحد 20) + مهمتين عملي', notStarted:'لم يبدأ', inProg:(a,n)=>`جارٍ الحل · أجاب ${a} من ${n}`, doneSt:(s,n)=>`انتهى · ${s} من ${n}`, more:'+ 5 أسئلة كمان', moreHint:(n)=>`خلّصت ${n} سؤال. اختار هتعمل إيه:`, chPrac:'تكمّل على المهمتين العملي، وبعدهم تسلّم الامتحان', chFin:'تسلّم الامتحان دلوقتي', chMore:(a,b)=>`تحل الأسئلة من ${a} لـ ${b}، وبعدهم تختار تاني`,
+   pTask:'مهمة عملية', toPrac:'المهام العملية ←', expect:'الناتج المطلوب', needT:'المطلوب في الحل:', tFor:'للمهندس: التقييم', tHint:'الطالب يحل على جهازه وأنت بتشوف شاشته، وبعدين تختار التقييم.', gl:['✓ صح','½ جزئي','✗ لم يحل'],
+   pracT:'المهام العملية', notGraded:'لم يتم التقييم بعد', pracNote:'يقيّمها المهندس، ومش داخلة في نسبة الاختيارات. تقدر تعدّل التقييم هنا.', model:'نموذج إجابة (للمهندس)', pLeft:n=>`ولسه ${n} مهمة عملية من غير تقييم (تقدر تقيّمها من صفحة النتيجة).`,
    start:'ابدأ الامتحان', cont:'كمّل الامتحان', view:'عرض النتيجة', retake:'إعادة', report:'تقرير تحديد المستوى', reportSub:'يتحدّث تلقائيًا بعد كل امتحان.',
    th:['الامتحان','الدرجة','المستوى','التوصية'], rec:'الاقتراح المبدئي للبداية', copy:'نسخ التقرير', copied:'تم نسخ التقرير', noneYet:'لم يتم حل أي امتحان بعد.',
    recStart:(c)=>`يبدأ: ${c}`, recPend:(n)=>`أساسياته جيدة حتى الآن. خلّيه يمتحن «${n}» عشان نحدد المستوى بدقة.`, recAdv:'متمكن من أساسيات الثلاثة مستويات، ويمكن أن يبدأ في المستويات المتقدمة (Advanced).',
@@ -557,9 +661,11 @@ const T = {
    lv:[['مبتدئ','يبدأ المستوى من البداية.'],['أساسيات جزئية','يبدأ المستوى من البداية مع تسريع في الأجزاء التي يعرفها.'],['أساسيات جيدة','مراجعة سريعة ثم يكمل المستوى.'],['متمكن من الأساسيات','جاهز للمستوى التالي.']],
    tips:'نصيحة: اقرأ السؤال كويس، واختار إجابة واحدة. تقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم.',
    advBtn:'المسارات المتقدمة ←', advT:'امتحانات المسارات المتقدمة', advP:'امتحان لكل مستوى في مسارات الويب والموبايل والألعاب والذكاء الاصطناعي.', advGo:'ادخل على المسارات المتقدمة'},
- en:{title:'Placement <span>Test</span>', sub:'Three short, separate exams, 10 questions each, on the basics only. Take one, two or all three.',
+ en:{title:'Placement <span>Test</span>', sub:'Three short, separate exams, each with 10 questions on the basics and 2 practical tasks graded by the teacher. Take one, two or all three.',
    student:'Student details', name:'Student name', namePh:'Full name', age:'Age group', ages:[['6-9','6 to 9 years','Juniors'],['9-12','9 to 12 years','Seniors']],
-   needInfo:'Choose an age group first.', newStudent:'Clear all answers and start over', exams:'Exams', q10:'10 questions, up to 20 if you want more', notStarted:'Not started', inProg:(a,n)=>`In progress · ${a} of ${n} answered`, doneSt:(s,n)=>`Finished · ${s} of ${n}`, more:'+ 5 more questions', moreHint:(n)=>`That was question ${n}. Submit now, or take 5 more questions.`,
+   needInfo:'Choose an age group first.', newStudent:'Clear all answers and start over', exams:'Exams', q10:'10 questions (up to 20) + 2 practical tasks', notStarted:'Not started', inProg:(a,n)=>`In progress · ${a} of ${n} answered`, doneSt:(s,n)=>`Finished · ${s} of ${n}`, more:'+ 5 more questions', moreHint:(n)=>`You finished ${n} questions. Choose what to do next:`, chPrac:'Go on to the 2 practical tasks, then submit the exam', chFin:'Submit the exam now', chMore:(a,b)=>`Answer questions ${a} to ${b}, then choose again`,
+   pTask:'Practical task', toPrac:'Practical tasks →', expect:'Expected result', needT:'What the solution needs:', tFor:'For the teacher: grade', tHint:'The student solves it on their own device while you watch their screen, then you choose a grade.', gl:['✓ Correct','½ Partly','✗ Not solved'],
+   pracT:'Practical tasks', notGraded:'Not graded yet', pracNote:'Graded by the teacher, and not counted in the multiple-choice score. You can change the grade here.', model:'Model answer (for the teacher)', pLeft:n=>`${n} practical task(s) not graded yet (you can grade them on the result page).`,
    start:'Start exam', cont:'Continue', view:'View result', retake:'Retake', report:'Placement report', reportSub:'Updates after every exam.',
    th:['Exam','Score','Level','Recommendation'], rec:'Suggested starting point', copy:'Copy report', copied:'Report copied', noneYet:'No exam finished yet.',
    recStart:(c)=>`Start: ${c}`, recPend:(n)=>`Basics look good so far. Take the "${n}" exam to place the student accurately.`, recAdv:'Strong in the basics of all three levels, and can start the Advanced levels.',
@@ -662,6 +768,31 @@ function optBody(o, id){
 const oneCol = q => q.opts.some(o => o.c && o.c.split('\n').some(l => l.length > 28)) ? 'one' : '';
 const optHtml = (o, k, cls, id) => `<div class="op ${cls}" role="radio" tabindex="0" aria-checked="${cls.includes('sel')}" data-i="${k}"><span class="n">${k+1}</span><div class="b">${optBody(o, id)}</div></div>`;
 
+/* ---------- Practical tasks ---------- */
+const ptOf = e => e.pt == null ? -1 : e.pt;
+const pracArr = e => (e.prac || (e.prac = [null, null]));
+const GV = [1, 0.5, 0];
+const gIcon = g => g === 1 ? '✓' : g === 0.5 ? '½' : g === 0 ? '✗' : '–';
+function pracSum(e){ const a = pracArr(e).slice(0, 2); return {done:a.filter(g => g !== null).length, sum:a.reduce((x, g) => x + (g || 0), 0)}; }
+function gradeHtml(k, g){
+  const t = L();
+  return `<div class="tbox"><div><b>${t.tFor}</b><span class="small">${t.tHint}</span></div><div class="grade">${GV.map((v, j) => `<button type="button" class="g${j} ${g === v ? 'on' : ''}" data-g="${k}:${v}" aria-pressed="${g === v}">${t.gl[j]}</button>`).join('')}</div></div>`;
+}
+const BDR = /[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$](?:[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$.:;,!?]*[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$])?(?:[\s.:;,!?]+[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$](?:[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$.:;,!?]*[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$])?)*/g;
+const bd = str => { if (S.lang !== 'ar') return esc(str); let out = '', i = 0; for (const m of str.matchAll(BDR)) { out += esc(str.slice(i, m.index)) + `<bdi dir="ltr">${esc(m[0])}</bdi>`; i = m.index + m[0].length; } return out + esc(str.slice(i)); };
+function pracBody(p, id){
+  const t = L();
+  return `<span class="ptag">${esc(tx(DO[id]))}</span><p class="prompt">${bd(tx(p.p))}</p>`
+    + (p.pic ? `<div class="pic"><div style="width:100%"><small class="exp">${t.expect}</small>${p.pic}</div></div>` : '')
+    + `<div class="need"><b>${t.needT}</b><ul>${tx(p.need).map(x => `<li>${bd(x)}</li>`).join('')}</ul></div>`;
+}
+const modelHtml = p => p.sc ? scriptHtml(p.sc) : `<div class="qcode">${codeBox(p.code, p.lang || 'py')}</div>`;
+function pracResultHtml(id){
+  const t = L(), e = S.ex[id], P = pracOf(id), {done, sum} = pracSum(e);
+  return `<h3>${t.pracT} · ${done ? `${sum}/${P.length}` : t.notGraded}</h3><p class="small" style="margin-top:-6px">${t.pracNote}</p>`
+    + P.map((p, k) => `<div class="card pr"><div class="qh"><span>${t.pTask} ${k+1} · ${esc(tx(p.tp))}</span><span>${gIcon(pracArr(e)[k])}</span></div><div class="qb">${pracBody(p, id)}${gradeHtml(k, pracArr(e)[k])}<details class="ma"><summary>${t.model}</summary>${modelHtml(p)}</details></div></div>`).join('');
+}
+
 /* ---------- Views ---------- */
 function show(view){
   ['home','exam','result'].forEach(v => $(v).hidden = v !== view);
@@ -718,25 +849,33 @@ function renderExam(id){
 }
 function tick(e){ const m = Math.floor(e.elapsed/60), s = e.elapsed%60; $('clock').textContent = `⏱ ${m}:${String(s).padStart(2,'0')}`; }
 function renderQ(){
-  const id = curEx, X = EX[id], e = S.ex[id], t = L(), i = e.cur, q = qsOf(id)[i], n = nOf(e), last = i === n - 1, canMore = n < Math.min(MAXQ, qsOf(id).length);
+  const id = curEx, X = EX[id], e = S.ex[id], t = L(), i = e.cur, q = qsOf(id)[i], n = nOf(e), canMore = n < Math.min(MAXQ, qsOf(id).length);
+  const P = pracOf(id), pr = pracArr(e), pt = Math.min(ptOf(e), P.length - 1), last = pt < 0 && i === n - 1;
   while (e.ans.length < MAXQ) e.ans.push(null);
   const answered = e.ans.slice(0, n).filter(a => a !== null).length;
+  const body = pt >= 0
+    ? `<div class="card q pr"><div class="qh"><span>${t.pTask} ${pt+1} <span class="tp">${t.of} ${P.length}</span></span><span class="tp">${esc(tx(P[pt].tp))}</span></div>
+        <div class="qb">${pracBody(P[pt], id)}${gradeHtml(pt, pr[pt])}</div></div>`
+    : `<div class="card q"><div class="qh"><span>${t.q} ${i+1} <span class="tp">${t.of} ${n}</span></span><span class="tp">${esc(tx(q.tp))}</span></div>
+        <div class="qb"><p class="prompt">${esc(tx(q.p))}</p>${topHtml(q)}
+        <div class="ops ${oneCol(q)}" role="radiogroup">${q.opts.map((o, k) => optHtml(o, k, e.ans[i]===k ? 'sel' : '', id)).join('')}</div></div></div>`;
+  const fin = pt >= 0 ? pt === P.length - 1 : (last && !P.length);
   $('exam').innerHTML = `
    <div class="ehead"><div class="ic" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:${X.tint}">${ICON[id].replace('<svg','<svg width="26" height="26"')}</div><h2>${esc(tx(X.name))} · ${X.tool}</h2><div class="sp"></div><a class="btn ghost" href="#">${t.home}</a></div>
    <div class="prog"><i style="width:${Math.round(answered*100/n)}%"></i></div>
-   <nav class="nav">${qsOf(id).slice(0, n).map((_, k) => `<button data-k="${k}" class="${e.ans[k]!==null?'done':''} ${k===i?'cur':''}" aria-label="${t.q} ${k+1}">${k+1}</button>`).join('')}</nav>
-   <div class="card q"><div class="qh"><span>${t.q} ${i+1} <span class="tp">${t.of} ${n}</span></span><span class="tp">${esc(tx(q.tp))}</span></div>
-    <div class="qb"><p class="prompt">${esc(tx(q.p))}</p>${topHtml(q)}
-     <div class="ops ${oneCol(q)}" role="radiogroup">${q.opts.map((o, k) => optHtml(o, k, e.ans[i]===k ? 'sel' : '', id)).join('')}</div></div></div>
-   ${last && canMore ? `<p class="morehint">${t.moreHint(n)}</p>` : ''}
-   <div class="foot"><button class="btn ghost" id="prevBtn" ${i===0?'disabled':''}>${t.prev}</button><span class="footr">${last && canMore ? `<button class="btn ghost morebtn" id="moreBtn">${t.more}</button>` : ''}<button class="btn ${last?'sun':''}" id="nextBtn">${last?t.finish:t.next}</button></span></div>`;
+   <nav class="nav">${qsOf(id).slice(0, n).map((_, k) => `<button data-k="${k}" class="${e.ans[k]!==null?'done':''} ${k===i && pt<0?'cur':''}" aria-label="${t.q} ${k+1}">${k+1}</button>`).join('')}${P.map((_, k) => `<button data-p="${k}" class="pb ${pr[k]!==null?'done':''} ${pt===k?'cur':''}" aria-label="${t.pTask} ${k+1}">P${k+1}</button>`).join('')}</nav>
+   ${body}
+   ${last && canMore ? `<div class="choice"><p>${t.moreHint(n)}</p><div class="chs">
+      <button class="ch" id="nextBtn"><b>${P.length ? t.toPrac : t.finish}</b><span>${P.length ? t.chPrac : t.chFin}</span></button>
+      <button class="ch more" id="moreBtn"><b>${t.more}</b><span>${t.chMore(n + 1, Math.min(n + 5, MAXQ, qsOf(id).length))}</span></button></div></div>` : ''}
+   <div class="foot"><button class="btn ghost" id="prevBtn" ${pt<0 && i===0?'disabled':''}>${t.prev}</button>${last && canMore ? '' : `<button class="btn ${fin || last?'sun':''}" id="nextBtn">${fin ? t.finish : last ? t.toPrac : t.next}</button>`}</div>`;
   checkImgs($('exam'));
 }
 function pick(k){ const e = S.ex[curEx]; e.ans[e.cur] = k; save(); renderQ(); }
 let modalAct = null;
 function ask(title, body, yes, act){ $('mT').textContent = title; $('mP').textContent = body; $('mYes').textContent = yes; $('mNo').textContent = L().no; modalAct = act; $('modal').hidden = false; $('mYes').focus(); }
 function submit(){
-  const e = S.ex[curEx];
+  const e = S.ex[curEx]; pracArr(e); e.pt = -1;
   e.total = nOf(e);
   e.score = qsOf(curEx).slice(0, e.total).reduce((a, q, i) => a + (e.ans[i] === q.ans ? 1 : 0), 0);
   e.done = true; save(); clearInterval(timer); timer = null;
@@ -758,8 +897,10 @@ function renderResult(id){
     <div><p class="small">${esc(tx(X.name))} · ${X.tool}</p><h2>${t.resT}</h2>
      <p><span class="badge" style="background:${col}">${esc(t.lv[lv][0])}</span> ${esc(t.lv[lv][1])}</p>
      <p class="small">${t.time}: ${m}:${String(s).padStart(2,'0')} · ${t.track}: ${esc(track())}</p>
+     ${pracOf(id).length ? `<p class="small"><b>${t.pracT}:</b> <span id="pracSc">${pracSum(e).done ? `${pracSum(e).sum}/${pracOf(id).length}` : t.notGraded}</span></p>` : ''}
      <div class="foot" style="justify-content:flex-start">${nextId ? `<button class="btn" data-start="${nextId}">${esc(t.nextEx(tx(EX[nextId].name) + ' · ' + EX[nextId].tool))}</button>` : ''}<a class="btn ghost" href="#">${t.backHome}</a></div></div></div>
    <h3>${t.strong}</h3><div class="topics">${topics}</div>
+   <div id="pracBox">${pracOf(id).length ? pracResultHtml(id) : ''}</div>
    <details class="rv"><summary>${t.review}</summary>${review}</details>`;
   checkImgs($('result'));
 }
@@ -790,19 +931,35 @@ $('home').addEventListener('click', e => {
 });
 $('exam').addEventListener('click', e => {
   const o = e.target.closest('.op'); if (o) { pick(+o.dataset.i); return; }
-  const n = e.target.closest('[data-k]'); if (n) { S.ex[curEx].cur = +n.dataset.k; save(); renderQ(); return; }
-  const ex = S.ex[curEx];
-  if (e.target.id === 'prevBtn' && ex.cur > 0) { ex.cur--; save(); renderQ(); }
+  const n = e.target.closest('[data-k]'); if (n) { S.ex[curEx].cur = +n.dataset.k; S.ex[curEx].pt = -1; save(); renderQ(); return; }
+  const pb = e.target.closest('[data-p]'); if (pb) { S.ex[curEx].pt = +pb.dataset.p; save(); renderQ(); return; }
+  const g = e.target.closest('[data-g]'); if (g) { const [k, v] = g.dataset.g.split(':'); const pr = pracArr(S.ex[curEx]); pr[+k] = pr[+k] === +v ? null : +v; save(); renderQ(); return; }
+  const ex = S.ex[curEx], pt = ptOf(ex), np = pracOf(curEx).length, top = () => { save(); renderQ(); window.scrollTo({top:0}); };
+  if (e.target.id === 'prevBtn') {
+    if (pt > 0) { ex.pt = pt - 1; top(); }
+    else if (pt === 0) { ex.pt = -1; ex.cur = nOf(ex) - 1; top(); }
+    else if (ex.cur > 0) { ex.cur--; save(); renderQ(); }
+  }
   if (e.target.id === 'nextBtn') {
-    if (ex.cur < nOf(ex) - 1) { ex.cur++; save(); renderQ(); window.scrollTo({top:0}); }
-    else ask(L().sure, L().left(ex.ans.slice(0, nOf(ex)).filter(a => a === null).length), L().yes, submit);
+    if (pt < 0 && ex.cur < nOf(ex) - 1) { ex.cur++; top(); }
+    else if (pt < np - 1) { ex.pt = pt + 1; top(); }
+    else { const L0 = L(), un = pracArr(ex).slice(0, np).filter(x => x === null).length; ask(L0.sure, L0.left(ex.ans.slice(0, nOf(ex)).filter(a => a === null).length) + (un ? ' ' + L0.pLeft(un) : ''), L0.yes, submit); }
   }
   if (e.target.id === 'moreBtn') {
-    const n = nOf(ex); ex.n = Math.min(MAXQ, n + 5, qsOf(curEx).length); ex.cur = n; save(); renderQ(); window.scrollTo({top:0});
+    const n = nOf(ex); ex.n = Math.min(MAXQ, n + 5, qsOf(curEx).length); ex.cur = n; ex.pt = -1; top();
   }
 });
 $('exam').addEventListener('keydown', e => { const o = e.target.closest('.op'); if (o && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(+o.dataset.i); } });
-$('result').addEventListener('click', e => { const st = e.target.closest('[data-start]'); if (st) startExam(st.dataset.start); });
+$('result').addEventListener('click', e => {
+  const st = e.target.closest('[data-start]'); if (st) { startExam(st.dataset.start); return; }
+  const g = e.target.closest('[data-g]');
+  if (g) {
+    const ex = S.ex[curEx], [k, v] = g.dataset.g.split(':'), pr = pracArr(ex); pr[+k] = pr[+k] === +v ? null : +v; save();
+    const box = $('pracBox'), open = [...box.querySelectorAll('details.ma')].map(d => d.open);
+    box.innerHTML = pracResultHtml(curEx); box.querySelectorAll('details.ma').forEach((d, j) => d.open = open[j]);
+    const ps = pracSum(ex); $('pracSc').textContent = ps.done ? `${ps.sum}/${pracOf(curEx).length}` : L().notGraded;
+  }
+});
 $('mYes').addEventListener('click', () => { $('modal').hidden = true; const f = modalAct; modalAct = null; if (f) f(); });
 $('mNo').addEventListener('click', () => { $('modal').hidden = true; modalAct = null; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) $('mNo').click(); });
