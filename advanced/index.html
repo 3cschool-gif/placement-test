@@ -142,6 +142,26 @@ pre.cd{margin:0;background:var(--code);border:1.5px solid var(--line);border-rad
 .lst .li b{flex:1;background:#FF661A;color:#fff;border-radius:4px;padding:4px 8px;font-weight:700}
 .lst .lf{text-align:center;font-size:12px;padding-top:4px}
 .ic-v{display:inline-block;background:#fff;color:#555;border-radius:999px;padding:0 8px;margin:0 2px;font-weight:700}
+/* practical tasks */
+.nav button.pb{width:auto;padding:0 12px;border-color:#ffd97a;background:#fff8e1;color:#7a5600}
+.nav button.pb.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.card.pr{border-color:#ffd97a}.card.pr .qh{background:#fff8e1;color:#7a5600}
+.ptag{display:inline-block;background:var(--tint);color:var(--blue-d);border-radius:999px;padding:2px 12px;font-weight:800;font-size:13px;margin-bottom:8px}
+small.exp{display:block;font:700 12px system-ui;color:#6b7380;margin-bottom:6px;text-align:center}
+.pic .term,.pic .browser{margin-inline:auto}
+.need{background:#f6f9fc;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;max-width:640px}
+.need ul{margin:4px 0 0;padding-inline-start:20px}.need li{margin:2px 0}
+.tbox{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px dashed #ffd97a;background:#fffdf5;border-radius:14px;padding:10px 14px}
+.tbox b{display:block}.tbox .small{display:block;max-width:46ch}
+.grade{display:flex;gap:6px;flex-wrap:wrap}
+.grade button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;min-height:42px;font-weight:800}
+.grade .g0.on{background:var(--ok);border-color:var(--ok);color:#fff}.grade .g1.on{background:#f0a400;border-color:#f0a400;color:#fff}.grade .g2.on{background:var(--bad);border-color:var(--bad);color:#fff}
+#pracBox .card{margin-bottom:12px}#pracBox h3{margin-bottom:10px}
+details.ma{margin-top:12px}details.ma summary{cursor:pointer;font-weight:800;color:var(--blue-d)}details.ma .script,details.ma .qcode{margin-top:8px}
+.term{width:100%;max-width:420px;background:#1e1e1e;border-radius:10px;overflow:hidden;margin-inline:auto}
+.term .th{background:#333;color:#bbb;font:12px system-ui;padding:5px 10px}
+.term pre{margin:0;padding:12px 14px;color:#e8e8e8;font:15px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap}
+.pic .pp,.pic .dt{margin-inline:auto}
 /* results */
 .score{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:22px;background:#fff;border:1.5px solid var(--line);border-radius:20px;margin-bottom:16px}
 .ring{width:150px;height:150px;flex:none}
@@ -586,6 +606,142 @@ const PICQ = {
 };
 for (const id in PICQ) { const [t, n] = id.split('-'); for (const i in PICQ[id]) TR[t].levels[+n-1].qs[+i] = PICQ[id][i]; }
 
+/* ---------- Practical tasks (2 per level, solved live, graded by the teacher) ---------- */
+const TERM = body => `<div class="term"><div class="th">Output</div><pre>${body}</pre></div>`;
+const DO = {
+ web:t2('اكتبها كود (JavaScript / Flask)','Write it as code (JavaScript / Flask)'),
+ mobile:t2('اكتبها كود Dart / Flutter (DartPad أو Android Studio)','Write it as Dart / Flutter code (DartPad or Android Studio)'),
+ games:t2('نفّذها في Unity بـ C#','Build it in Unity with C#'),
+ ai:t2('اكتبها كود Python (Colab أو Jupyter)','Write it as Python code (Colab or Jupyter)')
+};
+const N3 = (a, e) => t2(a, e);
+const PRAC = {
+ 'web-1':[
+  {tp:'Functions & arrays', p:t2('اكتب دالة getEven(numbers) ترجع الأرقام الزوجية فقط من المصفوفة، وجرّبها على [1, 2, 3, 4, 5, 6].','Write a function getEven(numbers) that returns only the even numbers of an array. Test it with [1, 2, 3, 4, 5, 6].'),
+   pic:TERM('[ 2, 4, 6 ]'),
+   need:N3(['دالة تستقبل مصفوفة وترجع مصفوفة جديدة','تستخدم filter() أو for مع % 2 === 0','تطبع النتيجة بـ console.log'],['A function that takes an array and returns a new array','Uses filter() or a for loop with % 2 === 0','Prints the result with console.log']),
+   code:`const getEven = (numbers) => numbers.filter(n => n % 2 === 0);\n\nconsole.log(getEven([1, 2, 3, 4, 5, 6]));`, lang:'js'},
+  {tp:'DOM & events', p:t2('اعمل صفحة فيها زر Click me ورقم يبدأ من 0، وكل ضغطة على الزر تزوّد الرقم 1.','Make a page with a Click me button and a number that starts at 0. Every click adds 1 to the number.'),
+   pic:PIC.browser('index.html','<div style="font:700 34px system-ui">3</div><button style="font:14px system-ui;padding:6px 14px">Click me</button>'),
+   need:N3(['يجيب العناصر بـ getElementById أو querySelector','يستخدم addEventListener("click", …)','يزوّد متغير ويحدّث textContent'],['Gets the elements with getElementById or querySelector','Uses addEventListener("click", …)','Increases a variable and updates textContent']),
+   code:`<p id="count">0</p>\n<button id="btn">Click me</button>\n\n<script>\n  let count = 0;\n  const text = document.getElementById("count");\n  document.getElementById("btn").addEventListener("click", () => {\n    count++;\n    text.textContent = count;\n  });\n<\/script>`, lang:'js'}
+ ],
+ 'web-2':[
+  {tp:'Routes', p:t2('اعمل تطبيق Flask فيه route للصفحة الرئيسية / يرجّع Hello from Flask!، و route تاني /hello/<name> يرجّع Hello, <name>!','Make a Flask app with a home route / that returns Hello from Flask!, and a route /hello/<name> that returns Hello, <name>!'),
+   pic:PIC.browser('127.0.0.1:5000/hello/Sara','<p>Hello, Sara!</p>'),
+   need:N3(['ينشئ app = Flask(__name__) ويشغّله','route ثابت / و route ديناميكي فيه <name>','الدالة تستقبل name وترجّعه في النص'],['Creates app = Flask(__name__) and runs it','A fixed route / and a dynamic route with <name>','The function takes name and returns it in the text']),
+   code:`from flask import Flask\n\napp = Flask(__name__)\n\n@app.route("/")\ndef home():\n    return "Hello from Flask!"\n\n@app.route("/hello/<name>")\ndef hello(name):\n    return f"Hello, {name}!"\n\nif __name__ == "__main__":\n    app.run(debug=True)`, lang:'py'},
+  {tp:'Forms (GET & POST)', p:t2('اعمل صفحة فيها فورم بحقل name وزر Send. لما الطالب يبعت الفورم (POST) تظهر رسالة Welcome, <name>!','Make a page with a form: a name field and a Send button. When the form is sent (POST), show Welcome, <name>!'),
+   need:N3(['route يقبل methods=["GET", "POST"]','يقرأ القيمة بـ request.form["name"]','الفورم في template (render_template) أو HTML بسيط'],['A route with methods=["GET", "POST"]','Reads the value with request.form["name"]','The form is in a template (render_template) or simple HTML']),
+   code:`from flask import Flask, request, render_template\n\napp = Flask(__name__)\n\n@app.route("/", methods=["GET", "POST"])\ndef index():\n    if request.method == "POST":\n        name = request.form["name"]\n        return f"Welcome, {name}!"\n    return render_template("index.html")\n\n# templates/index.html\n# <form method="POST">\n#   <input name="name">\n#   <button>Send</button>\n# </form>`, lang:'py'}
+ ],
+ 'mobile-1':[
+  {tp:'Dart functions', p:t2('اكتب دالة average تستقبل List<int> من الدرجات وترجّع المتوسط (double)، وجرّبها على [80, 90, 70].','Write a function average that takes a List<int> of marks and returns the average (double). Test it with [80, 90, 70].'),
+   pic:TERM('Average: 80.0'),
+   need:N3(['دالة نوعها double وتستقبل List<int>','تجمع الدرجات بـ for أو reduce وتقسم على length','تطبع الناتج من main()'],['A double function that takes a List<int>','Adds the marks with for or reduce and divides by length','Prints the result from main()']),
+   code:`double average(List<int> marks) {\n  int sum = 0;\n  for (int m in marks) {\n    sum += m;\n  }\n  return sum / marks.length;\n}\n\nvoid main() {\n  print("Average: " + average([80, 90, 70]).toString());\n}`, lang:'dart'},
+  {tp:'StatefulWidget', p:t2('اعمل تطبيق Counter: فيه AppBar مكتوب فيه Counter، ورقم في نص الشاشة، وزر FloatingActionButton يزوّد الرقم 1.','Build a Counter app: an AppBar with the title Counter, a number in the middle of the screen, and a FloatingActionButton that adds 1.'),
+   pic:PIC.phone('Counter','<div style="height:90px;display:grid;place-items:center;font:800 34px system-ui">3</div><div style="display:flex;justify-content:flex-end"><span style="width:38px;height:38px;border-radius:12px;background:#27AAE1;color:#fff;display:grid;place-items:center;font:700 22px system-ui">+</span></div>'),
+   need:N3(['StatefulWidget فيه متغير count','Scaffold و AppBar و Center و Text','الزر ينادي setState(() => count++)'],['A StatefulWidget with a count variable','Scaffold, AppBar, Center and Text','The button calls setState(() => count++)']),
+   code:`class CounterPage extends StatefulWidget {\n  const CounterPage({super.key});\n  @override\n  State<CounterPage> createState() => _CounterPageState();\n}\n\nclass _CounterPageState extends State<CounterPage> {\n  int count = 0;\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      appBar: AppBar(title: const Text("Counter")),\n      body: Center(child: Text("$count", style: const TextStyle(fontSize: 40))),\n      floatingActionButton: FloatingActionButton(\n        onPressed: () => setState(() => count++),\n        child: const Icon(Icons.add),\n      ),\n    );\n  }\n}`, lang:'dart'}
+ ],
+ 'mobile-2':[
+  {tp:'ListView', p:t2('اعرض قائمة فيها 5 أسماء باستخدام ListView.builder، وكل اسم في ListTile جنبه أيقونة person.','Show a list of 5 names with ListView.builder. Each name is in a ListTile with a person icon.'),
+   pic:PIC.phone('Students','<div style="font:13px system-ui">👤 Ali<hr>👤 Sara<hr>👤 Omar<hr>👤 Mona<hr>👤 Yousef</div>'),
+   need:N3(['List<String> فيها 5 أسماء','ListView.builder مع itemCount و itemBuilder','ListTile فيه leading: Icon(Icons.person) و title'],['A List<String> with 5 names','ListView.builder with itemCount and itemBuilder','A ListTile with leading: Icon(Icons.person) and a title']),
+   code:`final names = ["Ali", "Sara", "Omar", "Mona", "Yousef"];\n\nListView.builder(\n  itemCount: names.length,\n  itemBuilder: (context, i) => ListTile(\n    leading: const Icon(Icons.person),\n    title: Text(names[i]),\n  ),\n)`, lang:'dart'},
+  {tp:'Form validation', p:t2('اعمل Form فيه TextFormField للإيميل وزر Submit. لو الحقل فاضي تظهر رسالة Please enter your email، ولو سليم يظهر SnackBar مكتوب فيه Done.','Make a Form with an email TextFormField and a Submit button. If the field is empty, show Please enter your email; if it is valid, show a SnackBar that says Done.'),
+   need:N3(['GlobalKey<FormState> مربوط بالـ Form','validator يرجّع رسالة لو القيمة فاضية و null لو سليمة','الزر ينادي validate() ثم يظهر SnackBar'],['A GlobalKey<FormState> on the Form','A validator that returns a message when empty and null when valid','The button calls validate() and then shows a SnackBar']),
+   code:`final formKey = GlobalKey<FormState>();\n\nForm(\n  key: formKey,\n  child: Column(children: [\n    TextFormField(\n      decoration: const InputDecoration(labelText: "Email"),\n      validator: (v) => (v == null || v.isEmpty) ? "Please enter your email" : null,\n    ),\n    ElevatedButton(\n      onPressed: () {\n        if (formKey.currentState!.validate()) {\n          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Done")));\n        }\n      },\n      child: const Text("Submit"),\n    ),\n  ]),\n)`, lang:'dart'}
+ ],
+ 'mobile-3':[
+  {tp:'HTTP & JSON', p:t2('اكتب دالة async تجيب البيانات من https://jsonplaceholder.typicode.com/todos/1 وتطبع قيمة title. لو الـ status code مش 200 تطبع Error.','Write an async function that gets https://jsonplaceholder.typicode.com/todos/1 and prints its title. If the status code is not 200, print Error.'),
+   pic:TERM('delectus aut autem'),
+   need:N3(['يستخدم http.get مع await','يتأكد إن statusCode == 200','يحوّل الـ body بـ jsonDecode ويطبع ["title"]'],['Uses http.get with await','Checks statusCode == 200','Decodes the body with jsonDecode and prints ["title"]']),
+   code:`import 'dart:convert';\nimport 'package:http/http.dart' as http;\n\nFuture<void> getTodo() async {\n  final res = await http.get(Uri.parse("https://jsonplaceholder.typicode.com/todos/1"));\n  if (res.statusCode == 200) {\n    final data = jsonDecode(res.body);\n    print(data["title"]);\n  } else {\n    print("Error");\n  }\n}`, lang:'dart'},
+  {tp:'Cubit', p:t2('اعمل CounterCubit فيه increment و decrement، واعرض الرقم في الشاشة بـ BlocBuilder مع زرّين + و −.','Make a CounterCubit with increment and decrement, and show the number on screen with BlocBuilder and two buttons + and −.'),
+   need:N3(['class CounterCubit extends Cubit<int> يبدأ بـ 0','emit(state + 1) و emit(state - 1)','BlocProvider فوق الشاشة و BlocBuilder يعرض الرقم'],['class CounterCubit extends Cubit<int> starting at 0','emit(state + 1) and emit(state - 1)','BlocProvider above the screen and BlocBuilder showing the number']),
+   code:`class CounterCubit extends Cubit<int> {\n  CounterCubit() : super(0);\n  void increment() => emit(state + 1);\n  void decrement() => emit(state - 1);\n}\n\n// in the screen (inside BlocProvider(create: (_) => CounterCubit()))\nBlocBuilder<CounterCubit, int>(\n  builder: (context, count) => Text("$count"),\n),\nIconButton(icon: const Icon(Icons.add), onPressed: () => context.read<CounterCubit>().increment()),\nIconButton(icon: const Icon(Icons.remove), onPressed: () => context.read<CounterCubit>().decrement()),`, lang:'dart'}
+ ],
+ 'mobile-4':[
+  {tp:'Firebase Auth', p:t2('اعمل شاشة تسجيل دخول بالإيميل وكلمة السر باستخدام FirebaseAuth. لو حصل خطأ تظهر رسالته في SnackBar.','Make a sign-in screen with email and password using FirebaseAuth. If it fails, show the error message in a SnackBar.'),
+   need:N3(['حقلين email و password (obscureText: true)','signInWithEmailAndPassword مع await','try / catch على FirebaseAuthException ويعرض e.message'],['Two fields: email and password (obscureText: true)','signInWithEmailAndPassword with await','try / catch on FirebaseAuthException showing e.message']),
+   code:`Future<void> signIn() async {\n  try {\n    await FirebaseAuth.instance.signInWithEmailAndPassword(\n      email: emailController.text.trim(),\n      password: passwordController.text,\n    );\n  } on FirebaseAuthException catch (e) {\n    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message ?? "Error")));\n  }\n}`, lang:'dart'},
+  {tp:'Firestore', p:t2('ضيف note لـ collection اسمها notes فيها text و createdAt، واعرض الـ notes لايف بـ StreamBuilder مرتبة من الأحدث.','Add a note to a notes collection with text and createdAt, and show the notes live with a StreamBuilder, newest first.'),
+   need:N3(['collection("notes").add({...}) مع FieldValue.serverTimestamp()','snapshots() مع orderBy("createdAt", descending: true)','StreamBuilder يبني ListView من docs'],['collection("notes").add({...}) with FieldValue.serverTimestamp()','snapshots() with orderBy("createdAt", descending: true)','A StreamBuilder that builds a ListView from the docs']),
+   code:`final notes = FirebaseFirestore.instance.collection("notes");\n\nFuture<void> addNote(String text) =>\n    notes.add({"text": text, "createdAt": FieldValue.serverTimestamp()});\n\nStreamBuilder<QuerySnapshot>(\n  stream: notes.orderBy("createdAt", descending: true).snapshots(),\n  builder: (context, snap) {\n    if (!snap.hasData) return const CircularProgressIndicator();\n    final docs = snap.data!.docs;\n    return ListView(children: docs.map((d) => ListTile(title: Text(d["text"]))).toList());\n  },\n)`, lang:'dart'}
+ ],
+ 'games-1':[
+  {tp:'Movement', p:t2('اعمل Cube يتحرك يمين وشمال بالأسهم (وكمان لقدام وورا) بسرعة speed نقدر نغيّرها من الـ Inspector.','Make a cube that moves left/right (and forward/back) with the arrow keys, at a speed we can change in the Inspector.'),
+   need:N3(['متغير public float speed يظهر في الـ Inspector','Input.GetAxis("Horizontal") و ("Vertical") في Update()','transform.Translate مضروب في Time.deltaTime'],['A public float speed that shows in the Inspector','Input.GetAxis("Horizontal") and ("Vertical") in Update()','transform.Translate multiplied by Time.deltaTime']),
+   code:`using UnityEngine;\n\npublic class PlayerMove : MonoBehaviour\n{\n    public float speed = 5f;\n\n    void Update()\n    {\n        float x = Input.GetAxis("Horizontal");\n        float z = Input.GetAxis("Vertical");\n        transform.Translate(new Vector3(x, 0, z) * speed * Time.deltaTime);\n    }\n}`, lang:'cs'},
+  {tp:'Triggers & score', p:t2('حط عملات (Coins) عليها Tag اسمه Coin. لما اللاعب يلمس عملة تختفي، والـ score يزيد 1 ويتطبع في الـ Console.','Place coins tagged Coin. When the player touches a coin it disappears, and the score goes up by 1 and is printed in the Console.'),
+   need:N3(['الـ Collider بتاع العملة Is Trigger','OnTriggerEnter مع CompareTag("Coin")','Destroy للعملة و score++ و Debug.Log'],['The coin collider is set to Is Trigger','OnTriggerEnter with CompareTag("Coin")','Destroy the coin, score++ and Debug.Log']),
+   code:`int score = 0;\n\nvoid OnTriggerEnter(Collider other)\n{\n    if (other.CompareTag("Coin"))\n    {\n        Destroy(other.gameObject);\n        score++;\n        Debug.Log("Score: " + score);\n    }\n}`, lang:'cs'}
+ ],
+ 'games-2':[
+  {tp:'Forces', p:t2('لما الكورة تخبط في المضرب (Tag اسمه Racket) ترجع لقدام ولفوق بقوة باستخدام AddForce.','When the ball hits the racket (tagged Racket), push it forward and up with AddForce.'),
+   need:N3(['الكورة عليها Rigidbody ويجيبه بـ GetComponent','OnCollisionEnter مع CompareTag("Racket")','AddForce بـ ForceMode.Impulse في الاتجاه الصح'],['The ball has a Rigidbody, fetched with GetComponent','OnCollisionEnter with CompareTag("Racket")','AddForce with ForceMode.Impulse in the right direction']),
+   code:`public float hitForce = 8f;\nRigidbody rb;\n\nvoid Start()\n{\n    rb = GetComponent<Rigidbody>();\n}\n\nvoid OnCollisionEnter(Collision col)\n{\n    if (col.gameObject.CompareTag("Racket"))\n    {\n        rb.velocity = Vector3.zero;\n        rb.AddForce(new Vector3(0, 0.5f, 1) * hitForce, ForceMode.Impulse);\n    }\n}`, lang:'cs'},
+  {tp:'Score UI', p:t2('اعمل نص UI مكتوب فيه Score: 0. لما الكورة تعدّي ورا الخصم (Trigger عليه Tag اسمه Goal) الـ score يزيد 1 ويتحدّث في الشاشة.','Make a UI text that shows Score: 0. When the ball passes behind the opponent (a trigger tagged Goal), the score goes up by 1 on screen.'),
+   need:N3(['TextMeshProUGUI مربوط من الـ Inspector','OnTriggerEnter مع CompareTag("Goal")','يحدّث scoreText.text بعد كل نقطة'],['A TextMeshProUGUI linked in the Inspector','OnTriggerEnter with CompareTag("Goal")','Updates scoreText.text after every point']),
+   code:`using TMPro;\n\npublic TextMeshProUGUI scoreText;\nint score = 0;\n\nvoid OnTriggerEnter(Collider other)\n{\n    if (other.CompareTag("Goal"))\n    {\n        score++;\n        scoreText.text = "Score: " + score;\n    }\n}`, lang:'cs'}
+ ],
+ 'games-3':[
+  {tp:'2D movement & jump', p:t2('اعمل لاعب 2D يمشي يمين وشمال، ويقفز بـ Space لما يكون على الأرض بس، ويلف وشّه ناحية اتجاه الحركة.','Make a 2D player that walks left and right, jumps with Space only when on the ground, and faces the way it moves.'),
+   need:N3(['Rigidbody2D: يغيّر velocity في Update','يقفز بس لو isGrounded (OnCollisionEnter2D أو Raycast)','Flip: spriteRenderer.flipX أو localScale'],['Rigidbody2D: changes velocity in Update','Jumps only when isGrounded (OnCollisionEnter2D or a raycast)','Flip with spriteRenderer.flipX or localScale']),
+   code:`[SerializeField] float speed = 5f, jumpForce = 7f;\nRigidbody2D rb; SpriteRenderer sr; bool isGrounded;\n\nvoid Start() { rb = GetComponent<Rigidbody2D>(); sr = GetComponent<SpriteRenderer>(); }\n\nvoid Update()\n{\n    float x = Input.GetAxis("Horizontal");\n    rb.velocity = new Vector2(x * speed, rb.velocity.y);\n    if (x != 0) sr.flipX = x < 0;\n    if (Input.GetKeyDown(KeyCode.Space) && isGrounded)\n        rb.velocity = new Vector2(rb.velocity.x, jumpForce);\n}\n\nvoid OnCollisionEnter2D(Collision2D c) { if (c.gameObject.CompareTag("Ground")) isGrounded = true; }\nvoid OnCollisionExit2D(Collision2D c) { if (c.gameObject.CompareTag("Ground")) isGrounded = false; }`, lang:'cs'},
+  {tp:'Pause menu', p:t2('لما نضغط Escape تظهر قائمة Pause واللعبة توقف، ولما نضغط تاني تختفي واللعبة تكمّل.','Pressing Escape shows a Pause panel and stops the game; pressing it again hides the panel and the game continues.'),
+   need:N3(['GameObject pausePanel مربوط من الـ Inspector','Input.GetKeyDown(KeyCode.Escape) يبدّل bool','Time.timeScale = 0 للإيقاف و 1 للتكملة مع SetActive'],['A pausePanel GameObject linked in the Inspector','Input.GetKeyDown(KeyCode.Escape) toggles a bool','Time.timeScale = 0 to pause and 1 to resume, with SetActive']),
+   code:`public GameObject pausePanel;\nbool paused = false;\n\nvoid Update()\n{\n    if (Input.GetKeyDown(KeyCode.Escape))\n    {\n        paused = !paused;\n        pausePanel.SetActive(paused);\n        Time.timeScale = paused ? 0 : 1;\n    }\n}`, lang:'cs'}
+ ],
+ 'games-4':[
+  {tp:'Raycast shooting', p:t2('لما نضغط كليك شمال، اطلق Raycast من الكاميرا لقدام لمسافة 100. لو خبط في عدو عليه Tag اسمه Zombie، نادي TakeDamage(25).','On left click, cast a ray from the camera forward for 100 units. If it hits an enemy tagged Zombie, call TakeDamage(25).'),
+   need:N3(['Input.GetMouseButtonDown(0)','Physics.Raycast مع RaycastHit ومسافة 100','CompareTag("Zombie") ثم GetComponent<ZombieHealth>().TakeDamage(25)'],['Input.GetMouseButtonDown(0)','Physics.Raycast with a RaycastHit and range 100','CompareTag("Zombie"), then GetComponent<ZombieHealth>().TakeDamage(25)']),
+   code:`public Camera cam;\n\nvoid Update()\n{\n    if (Input.GetMouseButtonDown(0))\n    {\n        RaycastHit hit;\n        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out hit, 100f))\n        {\n            if (hit.collider.CompareTag("Zombie"))\n                hit.collider.GetComponent<ZombieHealth>().TakeDamage(25);\n        }\n    }\n}`, lang:'cs'},
+  {tp:'Spawning', p:t2('كل 3 ثواني اعمل Zombie جديد من Prefab في مكان عشوائي من مصفوفة spawnPoints.','Every 3 seconds, spawn a new zombie from a prefab at a random point from a spawnPoints array.'),
+   need:N3(['public GameObject zombiePrefab و Transform[] spawnPoints','InvokeRepeating أو Coroutine كل 3 ثواني','Instantiate في spawnPoints[Random.Range(0, length)]'],['public GameObject zombiePrefab and Transform[] spawnPoints','InvokeRepeating or a coroutine every 3 seconds','Instantiate at spawnPoints[Random.Range(0, length)]']),
+   code:`public GameObject zombiePrefab;\npublic Transform[] spawnPoints;\n\nvoid Start()\n{\n    InvokeRepeating(nameof(Spawn), 1f, 3f);\n}\n\nvoid Spawn()\n{\n    Transform p = spawnPoints[Random.Range(0, spawnPoints.Length)];\n    Instantiate(zombiePrefab, p.position, p.rotation);\n}`, lang:'cs'}
+ ],
+ 'ai-1':[
+  {tp:'Dictionaries & strings', p:t2('اكتب دالة word_count(text) ترجّع dictionary فيها عدد مرات كل كلمة (بحروف صغيرة). جرّبها على "The cat and the dog".','Write a function word_count(text) that returns a dictionary with how many times each word appears (in lowercase). Test it with "The cat and the dog".'),
+   pic:TERM("{'the': 2, 'cat': 1, 'and': 1, 'dog': 1}"),
+   need:N3(['يستخدم lower() و split()','يعدّ بـ dictionary (أو Counter)','ترجّع النتيجة من الدالة وتطبعها'],['Uses lower() and split()','Counts with a dictionary (or Counter)','Returns the result from the function and prints it']),
+   code:`def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n\nprint(word_count("The cat and the dog"))`},
+  {tp:'NumPy', p:t2('اعمل NumPy array فيه الأرقام من 1 لـ 12، وحوّله لشكل 3×4، واطبع الصف التاني ومتوسط كل عمود.','Make a NumPy array of the numbers 1 to 12, reshape it to 3×4, then print the second row and the mean of each column.'),
+   pic:TERM('[5 6 7 8]\n[5. 6. 7. 8.]'),
+   need:N3(['np.arange(1, 13)','reshape(3, 4)','arr[1] و arr.mean(axis=0)'],['np.arange(1, 13)','reshape(3, 4)','arr[1] and arr.mean(axis=0)']),
+   code:`import numpy as np\n\narr = np.arange(1, 13).reshape(3, 4)\nprint(arr[1])\nprint(arr.mean(axis=0))`}
+ ],
+ 'ai-2':[
+  {tp:'Pandas: cleaning & groupby', p:t2('اعمل DataFrame بالبيانات دي، املا القيمة الناقصة في age بالمتوسط، وبعدين اطبع متوسط العمر لكل مدينة.','Create a DataFrame with this data, fill the missing age with the mean, then print the average age per city.'),
+   pic:PIC.table(['name','age','city'],[['Ali','20','Cairo'],['Sara','NaN','Giza'],['Omar','30','Cairo'],['Mona','22','Giza']]),
+   need:N3(['pd.DataFrame من dictionary','df["age"].fillna(df["age"].mean())','df.groupby("city")["age"].mean()'],['pd.DataFrame from a dictionary','df["age"].fillna(df["age"].mean())','df.groupby("city")["age"].mean()']),
+   code:`import pandas as pd\nimport numpy as np\n\ndf = pd.DataFrame({\n    "name": ["Ali", "Sara", "Omar", "Mona"],\n    "age": [20, np.nan, 30, 22],\n    "city": ["Cairo", "Giza", "Cairo", "Giza"],\n})\ndf["age"] = df["age"].fillna(df["age"].mean())\nprint(df.groupby("city")["age"].mean())`},
+  {tp:'Charts', p:t2('ارسم Bar chart لعدد الطلاب في كل مدينة من نفس الـ DataFrame، بعنوان وأسماء للمحاور.','Draw a bar chart of the number of students in each city from the same DataFrame, with a title and axis labels.'),
+   need:N3(['value_counts() أو sns.countplot','plt.title و plt.xlabel و plt.ylabel','plt.show()'],['value_counts() or sns.countplot','plt.title, plt.xlabel and plt.ylabel','plt.show()']),
+   code:`import matplotlib.pyplot as plt\nimport seaborn as sns\n\nsns.countplot(data=df, x="city")\nplt.title("Students per city")\nplt.xlabel("City")\nplt.ylabel("Students")\nplt.show()`}
+ ],
+ 'ai-3':[
+  {tp:'Classification (KNN)', p:t2('استخدم بيانات iris من sklearn: قسّمها train/test (20% test و random_state=42)، ودرّب KNeighborsClassifier بـ k = 3، واطبع الـ accuracy.','Use the iris dataset from sklearn: split it into train/test (20% test, random_state=42), train a KNeighborsClassifier with k = 3, and print the accuracy.'),
+   pic:TERM('Accuracy: 1.0'),
+   need:N3(['load_iris و train_test_split','KNeighborsClassifier(n_neighbors=3).fit','accuracy_score على بيانات الـ test'],['load_iris and train_test_split','KNeighborsClassifier(n_neighbors=3).fit','accuracy_score on the test data']),
+   code:`from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import accuracy_score\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nmodel = KNeighborsClassifier(n_neighbors=3)\nmodel.fit(X_train, y_train)\nprint("Accuracy:", accuracy_score(y_test, model.predict(X_test)))`},
+  {tp:'Linear regression', p:t2('عندك ساعات المذاكرة [1, 2, 3, 4, 5] والدرجات [50, 55, 65, 70, 80]. درّب LinearRegression واطبع الدرجة المتوقعة لـ 6 ساعات.','Study hours are [1, 2, 3, 4, 5] and scores are [50, 55, 65, 70, 80]. Train a LinearRegression and print the predicted score for 6 hours.'),
+   pic:TERM('Predicted score: 86.5'),
+   need:N3(['X لازم يكون 2D (reshape(-1, 1) أو [[1], [2], …])','LinearRegression().fit(X, y)','predict([[6]]) وطباعة الناتج'],['X must be 2D (reshape(-1, 1) or [[1], [2], …])','LinearRegression().fit(X, y)','predict([[6]]) and print the result']),
+   code:`import numpy as np\nfrom sklearn.linear_model import LinearRegression\n\nX = np.array([1, 2, 3, 4, 5]).reshape(-1, 1)\ny = [50, 55, 65, 70, 80]\n\nmodel = LinearRegression().fit(X, y)\nprint("Predicted score:", model.predict([[6]])[0])`}
+ ],
+ 'ai-4':[
+  {tp:'Model comparison', p:t2('على بيانات breast_cancer من sklearn، قارن DecisionTreeClassifier و RandomForestClassifier باستخدام cross_val_score (cv=5)، واطبع متوسط الدقة لكل واحد.','On sklearn breast_cancer data, compare DecisionTreeClassifier and RandomForestClassifier with cross_val_score (cv=5), and print the mean accuracy of each.'),
+   need:N3(['load_breast_cancer','cross_val_score(model, X, y, cv=5)','يطبع scores.mean() للموديلين ويقول مين أحسن'],['load_breast_cancer','cross_val_score(model, X, y, cv=5)','Prints scores.mean() for both and says which is better']),
+   code:`from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\n\nX, y = load_breast_cancer(return_X_y=True)\nfor name, model in [("Decision tree", DecisionTreeClassifier(random_state=42)),\n                    ("Random forest", RandomForestClassifier(random_state=42))]:\n    scores = cross_val_score(model, X, y, cv=5)\n    print(f"{name}: {scores.mean():.2f}")`},
+  {tp:'K-Means', p:t2('اعمل بيانات بـ make_blobs (300 نقطة و 3 مراكز)، وقسّمها بـ KMeans لـ 3 مجموعات، وارسم النقط بلون كل مجموعة والـ centroids بعلامة X.','Make data with make_blobs (300 points, 3 centers), cluster it with KMeans into 3 groups, and plot the points coloured by cluster with the centroids as X marks.'),
+   need:N3(['make_blobs(n_samples=300, centers=3)','KMeans(n_clusters=3).fit_predict','plt.scatter بـ c=labels و cluster_centers_ بـ marker="x"'],['make_blobs(n_samples=300, centers=3)','KMeans(n_clusters=3).fit_predict','plt.scatter with c=labels and cluster_centers_ with marker="x"']),
+   code:`import matplotlib.pyplot as plt\nfrom sklearn.datasets import make_blobs\nfrom sklearn.cluster import KMeans\n\nX, _ = make_blobs(n_samples=300, centers=3, random_state=42)\nkm = KMeans(n_clusters=3, n_init=10, random_state=42)\nlabels = km.fit_predict(X)\n\nplt.scatter(X[:, 0], X[:, 1], c=labels)\nc = km.cluster_centers_\nplt.scatter(c[:, 0], c[:, 1], marker="x", s=200, c="red")\nplt.show()`}
+ ]
+};
+const pracOf = id => PRAC[id] || [];
 const ORDER = ['web','mobile','games','ai'];
 const PHOTO = {
   web:'https://images.unsplash.com/photo-1761123044903-1671e0edc3f6?auto=format&fit=crop&w=1100&h=360&q=70',
@@ -601,19 +757,23 @@ const ICON = {
 };
 const T = {
  ar:{title:'امتحان تحديد المستوى <span>للمسارات المتقدمة</span>', sub:'4 مسارات، وكل مستوى له امتحان قصير من 10 أسئلة على الأساسيات فقط. اختار المسار والمستوى اللي عايز تمتحنه، وتقدر تمتحن أكتر من مستوى.',
-   facts:['10 أسئلة لكل مستوى'], basic:'← امتحان تحديد المستوى الأساسي', levels:n=>`${n} مستويات`, newAll:'مسح كل الإجابات والبدء من جديد',
+   facts:['10 أسئلة لكل مستوى','+ مهمتين عملي يقيّمهم المهندس'], basic:'← امتحان تحديد المستوى الأساسي', levels:n=>`${n} مستويات`, newAll:'مسح كل الإجابات والبدء من جديد',
    notStarted:'لم يبدأ', inProg:(a)=>`جارٍ الحل · ${a} من 10`, doneSt:(s)=>`انتهى · ${s} من 10`, start:'ابدأ', cont:'كمّل', view:'النتيجة', retake:'إعادة',
    q:'سؤال', of:'من', prev:'السابق', next:'التالي', finish:'تسليم الامتحان', home:'الرئيسية', sure:'تسليم الامتحان؟', left:n=>n?`لسه فيه ${n} سؤال من غير إجابة.`:'جاوبت على كل الأسئلة.', yes:'سلّم', no:'رجوع',
    resetSure:'البدء من جديد؟', resetP:'هيتم مسح إجابات ونتائج كل المستويات من الجهاز ده.', resetYes:'امسح وابدأ', retakeSure:'إعادة هذا المستوى؟', retakeP:'هيتم مسح إجابات هذا المستوى فقط.',
    resT:'نتيجتك', time:'الوقت', strong:'ما يعرفه الطالب وما يحتاج تعلّمه', review:'مراجعة الإجابات (للمدرّس)', none:'بدون إجابة', nextLv:n=>`المستوى التالي: ${n}`, backHome:'الرجوع للرئيسية',
+   pTask:'مهمة عملية', toPrac:'المهام العملية ←', expect:'الناتج المطلوب', needT:'المطلوب في الحل:', tFor:'للمهندس: التقييم', tHint:'الطالب يحل على جهازه وأنت بتشوف شاشته، وبعدين تختار التقييم.', gl:['✓ صح','½ جزئي','✗ لم يحل'],
+   pracT:'المهام العملية', notGraded:'لم يتم التقييم بعد', pracNote:'يقيّمها المهندس، ومش داخلة في نسبة الاختيارات. تقدر تعدّل التقييم هنا.', model:'نموذج إجابة (للمهندس)', pLeft:n=>`ولسه ${n} مهمة عملية من غير تقييم (تقدر تقيّمها من صفحة النتيجة).`,
    lv:[['مبتدئ في هذا المستوى','يبدأ هذا المستوى من البداية.'],['أساسيات جزئية','يبدأ هذا المستوى مع تسريع في الأجزاء التي يعرفها.'],['أساسيات جيدة','مراجعة سريعة ثم يكمل هذا المستوى.'],['متمكن من أساسيات هذا المستوى','جاهز للمستوى التالي.']],
    tips:'نصيحة: اقرأ السؤال كويس واختار إجابة واحدة. تقدر ترجع لأي سؤال وتغيّر إجابتك قبل التسليم.'},
  en:{title:'Placement Test · <span>Advanced Tracks</span>', sub:'4 tracks. Every level has a short 10-question test on the basics only. Choose the track and level to test, and take as many levels as you like.',
-   facts:['10 questions per level'], basic:'← Basic placement test', levels:n=>`${n} levels`, newAll:'Clear all answers and start over',
+   facts:['10 questions per level','+ 2 practical tasks graded by the teacher'], basic:'← Basic placement test', levels:n=>`${n} levels`, newAll:'Clear all answers and start over',
    notStarted:'Not started', inProg:(a)=>`In progress · ${a} of 10`, doneSt:(s)=>`Finished · ${s} of 10`, start:'Start', cont:'Continue', view:'Result', retake:'Retake',
    q:'Question', of:'of', prev:'Previous', next:'Next', finish:'Submit exam', home:'Home', sure:'Submit the exam?', left:n=>n?`${n} question(s) still unanswered.`:'You answered every question.', yes:'Submit', no:'Back',
    resetSure:'Start over?', resetP:'This clears the answers and results of every level on this device.', resetYes:'Clear and start', retakeSure:'Retake this level?', retakeP:'Only this level\'s answers will be cleared.',
    resT:'Your result', time:'Time', strong:'What the student knows and what to learn', review:'Answer review (for the teacher)', none:'No answer', nextLv:n=>`Next level: ${n}`, backHome:'Back to home',
+   pTask:'Practical task', toPrac:'Practical tasks →', expect:'Expected result', needT:'What the solution needs:', tFor:'For the teacher: grade', tHint:'The student solves it on their own device while you watch their screen, then you choose a grade.', gl:['✓ Correct','½ Partly','✗ Not solved'],
+   pracT:'Practical tasks', notGraded:'Not graded yet', pracNote:'Graded by the teacher, and not counted in the multiple-choice score. You can change the grade here.', model:'Model answer (for the teacher)', pLeft:n=>`${n} practical task(s) not graded yet (you can grade them on the result page).`,
    lv:[['New to this level','Starts this level from the beginning.'],['Some basics','Starts this level, moving faster through what they know.'],['Good basics','Quick review, then continues this level.'],['Strong basics for this level','Ready for the next level.']],
    tips:'Tip: read each question carefully and choose one answer. You can go back and change any answer before you submit.'}
 };
@@ -675,6 +835,31 @@ const oneCol = q => q.opts.some(o => (o.c && o.c.split('\n').some(l => l.length 
 const optHtml = (o, k, cls) => `<div class="op ${cls}" role="radio" tabindex="0" aria-checked="${cls.includes('sel')}" data-i="${k}"><span class="n">${k+1}</span><div class="b">${optBody(o)}</div></div>`;
 const exTitle = P => `${tx(P.tr.name)} · ${tx(P.lvl.title)}`;
 
+/* ---------- Practical tasks ---------- */
+const ptOf = e => e.pt == null ? -1 : e.pt;
+const pracArr = e => (e.prac || (e.prac = [null, null]));
+const GV = [1, 0.5, 0];
+const gIcon = g => g === 1 ? '✓' : g === 0.5 ? '½' : g === 0 ? '✗' : '–';
+function pracSum(e){ const a = pracArr(e).slice(0, 2); return {done:a.filter(g => g !== null).length, sum:a.reduce((x, g) => x + (g || 0), 0)}; }
+function gradeHtml(k, g){
+  const t = L();
+  return `<div class="tbox"><div><b>${t.tFor}</b><span class="small">${t.tHint}</span></div><div class="grade">${GV.map((v, j) => `<button type="button" class="g${j} ${g === v ? 'on' : ''}" data-g="${k}:${v}" aria-pressed="${g === v}">${t.gl[j]}</button>`).join('')}</div></div>`;
+}
+const BDR = /[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$](?:[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$.:;,!?]*[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$])?(?:[\s.:;,!?]+[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$](?:[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$.:;,!?]*[A-Za-z0-9<>(){}\[\]"'#_*%\/=+\-…~^&|$])?)*/g;
+const bd = str => { if (S.lang !== 'ar') return esc(str); let out = '', i = 0; for (const m of str.matchAll(BDR)) { out += esc(str.slice(i, m.index)) + `<bdi dir="ltr">${esc(m[0])}</bdi>`; i = m.index + m[0].length; } return out + esc(str.slice(i)); };
+function pracBody(p, id){
+  const t = L();
+  return `<span class="ptag">${esc(tx(DO[parse(id).t]))}</span><p class="prompt">${bd(tx(p.p))}</p>`
+    + (p.pic ? `<div class="pic"><div style="width:100%"><small class="exp">${t.expect}</small>${p.pic}</div></div>` : '')
+    + `<div class="need"><b>${t.needT}</b><ul>${tx(p.need).map(x => `<li>${bd(x)}</li>`).join('')}</ul></div>`;
+}
+const modelHtml = p => `<div class="qcode">${codeBox(p.code, p.lang || 'py')}</div>`;
+function pracResultHtml(id){
+  const t = L(), e = S.ex[id], P = pracOf(id), {done, sum} = pracSum(e);
+  return `<h3>${t.pracT} · ${done ? `${sum}/${P.length}` : t.notGraded}</h3><p class="small" style="margin-top:-6px">${t.pracNote}</p>`
+    + P.map((p, k) => `<div class="card pr"><div class="qh"><span>${t.pTask} ${k+1} · ${esc(tx(p.tp))}</span><span>${gIcon(pracArr(e)[k])}</span></div><div class="qb">${pracBody(p, id)}${gradeHtml(k, pracArr(e)[k])}<details class="ma"><summary>${t.model}</summary>${modelHtml(p)}</details></div></div>`).join('');
+}
+
 /* ---------- Views ---------- */
 function show(view){
   ['home','exam','result'].forEach(v => $(v).hidden = v !== view);
@@ -715,21 +900,27 @@ function renderExam(id){
 function tick(e){ const m = Math.floor(e.elapsed/60), s = e.elapsed%60; $('clock').textContent = `⏱ ${m}:${String(s).padStart(2,'0')}`; }
 function renderQ(){
   const id = curEx, P = parse(id), e = S.ex[id], t = L(), i = e.cur, qs = P.lvl.qs, q = qs[i];
+  const PR = pracOf(id), pr = pracArr(e), pt = Math.min(ptOf(e), PR.length - 1), last = pt < 0 && i === 9;
   const answered = e.ans.filter(a => a !== null).length;
+  const body = pt >= 0
+    ? `<div class="card q pr"><div class="qh"><span>${t.pTask} ${pt+1} <span class="tp">${t.of} ${PR.length}</span></span><span class="tp">${esc(tx(PR[pt].tp))}</span></div>
+        <div class="qb">${pracBody(PR[pt], id)}${gradeHtml(pt, pr[pt])}</div></div>`
+    : `<div class="card q"><div class="qh"><span>${t.q} ${i+1} <span class="tp">${t.of} 10</span></span><span class="tp">${esc(tx(q.tp))}</span></div>
+        <div class="qb"><p class="prompt">${esc(tx(q.p))}</p>${topHtml(q)}
+        <div class="ops ${oneCol(q)}" role="radiogroup">${q.opts.map((o, k) => optHtml(o, k, e.ans[i]===k ? 'sel' : '')).join('')}</div></div></div>`;
+  const fin = pt >= 0 ? pt === PR.length - 1 : (last && !PR.length);
   $('exam').innerHTML = `
    <div class="ehead"><div class="ic" style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:${P.tr.tint}">${ICON[P.t].replace('<svg','<svg width="26" height="26"')}</div><h2>${esc(exTitle(P))}</h2><div class="sp"></div><a class="btn ghost" href="#">${t.home}</a></div>
    <div class="prog"><i style="width:${answered*10}%"></i></div>
-   <nav class="nav">${qs.map((_, k) => `<button data-k="${k}" class="${e.ans[k]!==null?'done':''} ${k===i?'cur':''}" aria-label="${t.q} ${k+1}">${k+1}</button>`).join('')}</nav>
-   <div class="card q"><div class="qh"><span>${t.q} ${i+1} <span class="tp">${t.of} 10</span></span><span class="tp">${esc(tx(q.tp))}</span></div>
-    <div class="qb"><p class="prompt">${esc(tx(q.p))}</p>${topHtml(q)}
-     <div class="ops ${oneCol(q)}" role="radiogroup">${q.opts.map((o, k) => optHtml(o, k, e.ans[i]===k ? 'sel' : '')).join('')}</div></div></div>
-   <div class="foot"><button class="btn ghost" id="prevBtn" ${i===0?'disabled':''}>${t.prev}</button><button class="btn ${i===9?'sun':''}" id="nextBtn">${i===9?t.finish:t.next}</button></div>`;
+   <nav class="nav">${qs.map((_, k) => `<button data-k="${k}" class="${e.ans[k]!==null?'done':''} ${k===i && pt<0?'cur':''}" aria-label="${t.q} ${k+1}">${k+1}</button>`).join('')}${PR.map((_, k) => `<button data-p="${k}" class="pb ${pr[k]!==null?'done':''} ${pt===k?'cur':''}" aria-label="${t.pTask} ${k+1}">P${k+1}</button>`).join('')}</nav>
+   ${body}
+   <div class="foot"><button class="btn ghost" id="prevBtn" ${pt<0 && i===0?'disabled':''}>${t.prev}</button><button class="btn ${fin || last?'sun':''}" id="nextBtn">${fin ? t.finish : last ? t.toPrac : t.next}</button></div>`;
 }
 function pick(k){ const e = S.ex[curEx]; e.ans[e.cur] = k; save(); renderQ(); }
 let modalAct = null;
 function ask(title, body, yes, act){ $('mT').textContent = title; $('mP').textContent = body; $('mYes').textContent = yes; $('mNo').textContent = L().no; modalAct = act; $('modal').hidden = false; $('mYes').focus(); }
 function submit(){
-  const e = S.ex[curEx], qs = parse(curEx).lvl.qs;
+  const e = S.ex[curEx], qs = parse(curEx).lvl.qs; pracArr(e); e.pt = -1;
   e.score = qs.reduce((a, q, i) => a + (e.ans[i] === q.ans ? 1 : 0), 0);
   e.done = true; save(); clearInterval(timer); timer = null;
   route();
@@ -750,8 +941,10 @@ function renderResult(id){
     <div><p class="small">${esc(exTitle(P))}</p><h2>${t.resT}</h2>
      <p><span class="badge" style="background:${col}">${esc(t.lv[lv][0])}</span> ${esc(t.lv[lv][1])}</p>
      <p class="small">${t.time}: ${m}:${String(s).padStart(2,'0')}</p>
+     ${pracOf(id).length ? `<p class="small"><b>${t.pracT}:</b> <span id="pracSc">${pracSum(e).done ? `${pracSum(e).sum}/${pracOf(id).length}` : t.notGraded}</span></p>` : ''}
      <div class="foot" style="justify-content:flex-start">${nextId ? `<a class="btn" href="#${nextId}">${esc(t.nextLv(tx(P.tr.levels[P.n].title)))}</a>` : ''}<a class="btn ghost" href="#">${t.backHome}</a></div></div></div>
    <h3>${t.strong}</h3><div class="topics">${topics}</div>
+   <div id="pracBox">${pracOf(id).length ? pracResultHtml(id) : ''}</div>
    <details class="rv"><summary>${t.review}</summary>${review}</details>`;
 }
 function route(){
@@ -777,12 +970,28 @@ $('home').addEventListener('click', e => {
 });
 $('exam').addEventListener('click', e => {
   const o = e.target.closest('.op'); if (o) { pick(+o.dataset.i); return; }
-  const n = e.target.closest('[data-k]'); if (n) { S.ex[curEx].cur = +n.dataset.k; save(); renderQ(); return; }
-  const ex = S.ex[curEx];
-  if (e.target.id === 'prevBtn' && ex.cur > 0) { ex.cur--; save(); renderQ(); }
+  const n = e.target.closest('[data-k]'); if (n) { S.ex[curEx].cur = +n.dataset.k; S.ex[curEx].pt = -1; save(); renderQ(); return; }
+  const pb = e.target.closest('[data-p]'); if (pb) { S.ex[curEx].pt = +pb.dataset.p; save(); renderQ(); return; }
+  const g = e.target.closest('[data-g]'); if (g) { const [k, v] = g.dataset.g.split(':'); const pr = pracArr(S.ex[curEx]); pr[+k] = pr[+k] === +v ? null : +v; save(); renderQ(); return; }
+  const ex = S.ex[curEx], pt = ptOf(ex), np = pracOf(curEx).length, top = () => { save(); renderQ(); window.scrollTo({top:0}); };
+  if (e.target.id === 'prevBtn') {
+    if (pt > 0) { ex.pt = pt - 1; top(); }
+    else if (pt === 0) { ex.pt = -1; ex.cur = 9; top(); }
+    else if (ex.cur > 0) { ex.cur--; save(); renderQ(); }
+  }
   if (e.target.id === 'nextBtn') {
-    if (ex.cur < 9) { ex.cur++; save(); renderQ(); window.scrollTo({top:0}); }
-    else ask(L().sure, L().left(ex.ans.filter(a => a === null).length), L().yes, submit);
+    if (pt < 0 && ex.cur < 9) { ex.cur++; top(); }
+    else if (pt < np - 1) { ex.pt = pt + 1; top(); }
+    else { const L0 = L(), un = pracArr(ex).slice(0, np).filter(x => x === null).length; ask(L0.sure, L0.left(ex.ans.filter(a => a === null).length) + (un ? ' ' + L0.pLeft(un) : ''), L0.yes, submit); }
+  }
+});
+$('result').addEventListener('click', e => {
+  const g = e.target.closest('[data-g]');
+  if (g) {
+    const ex = S.ex[curEx], [k, v] = g.dataset.g.split(':'), pr = pracArr(ex); pr[+k] = pr[+k] === +v ? null : +v; save();
+    const box = $('pracBox'), open = [...box.querySelectorAll('details.ma')].map(d => d.open);
+    box.innerHTML = pracResultHtml(curEx); box.querySelectorAll('details.ma').forEach((d, j) => d.open = open[j]);
+    const ps = pracSum(ex); $('pracSc').textContent = ps.done ? `${ps.sum}/${pracOf(curEx).length}` : L().notGraded;
   }
 });
 $('exam').addEventListener('keydown', e => { const o = e.target.closest('.op'); if (o && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(+o.dataset.i); } });
