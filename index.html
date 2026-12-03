@@ -562,6 +562,10 @@ const EXTRA = {
  ]
 };
 for (const key in EXTRA) { const [ex, set] = key.split('-'); EX[ex][set].push(...EXTRA[key]); }
+/* ---------- Balanced answer positions: every exam has the right answer spread evenly over options 1-4, in a mixed order with no runs or repeating pattern ---------- */
+const swapTo = (q, t) => { if (t >= q.opts.length || q.ans === t) return; const o = q.opts.slice(); [o[q.ans], o[t]] = [o[t], o[q.ans]]; q.opts = o; q.ans = t; };
+const POS = {"pictoblox-j": "13300212232023103101", "pictoblox-s": "13320301203221131002", "python-j": "33221130201100223031", "python-s": "01102122331033120302", "web-j": "33032022112033100211", "web-s": "12031021330212002133"};
+for (const key in POS) { const [ex, set] = key.split('-'); EX[ex][set].forEach((q, i) => swapTo(q, +POS[key][i])); }
 /* ---------- Practical tasks (2 per exam, solved live, graded by the teacher) ---------- */
 const DO = {
  pictoblox:t2('حلها بالبلوكات في PictoBlox','Build it with blocks in PictoBlox'),
@@ -685,7 +689,7 @@ const LVC = ['#e2493f','#f0a400','#27AAE1','#1fa463'];
 
 /* ---------- State ---------- */
 const $ = id => document.getElementById(id);
-const KEY = '3c-placement-v1';
+const KEY = '3c-placement-v2';
 let S = {lang:'en', student:{name:'',age:''}, ex:{}};
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ex) S = s; } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
