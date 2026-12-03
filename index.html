@@ -125,24 +125,12 @@ pre.cd{margin:0;background:var(--code);border:1.5px solid var(--line);border-rad
 .op.wrong{border-color:var(--bad);background:#fdeeee}.op.wrong .n{background:var(--bad);border-color:var(--bad);color:#fff}
 .op.static{cursor:default}
 .foot{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
-/* blocks */
+/* block images */
 .bk{display:inline-block;direction:ltr;line-height:0}
 .bk{max-width:100%}.bk img{max-height:86px;max-width:100%;height:auto;display:block}
 .bk .fbk{display:none}
 .bk.fb img{display:none}
 .bk.fb .fbk{display:inline-block}
-.blk{display:inline-block;max-width:100%;background:var(--c);color:#fff;font:700 14px/1.2 system-ui,sans-serif;padding:10px 14px;border-radius:6px;border:1px solid #0000001f;white-space:normal;box-shadow:inset 0 -3px 0 #00000026;text-align:left}
-.blk.hat{border-radius:22px 22px 6px 6px;padding-top:16px}
-.blk.rep{border-radius:22px}
-.blk.bool{clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);border-radius:0;padding-inline:20px}
-.blk.cb{padding:0;background:none;border:0;box-shadow:none;color:#fff}
-.cb>b,.cb>u{display:block;background:var(--c);padding:10px 14px;border-radius:6px 6px 0 0;font-weight:700;text-decoration:none}
-.cb>u{border-radius:0 0 6px 6px;height:16px;padding:0}
-.cb>em{display:block;border-inline-start:16px solid var(--c);direction:ltr;border-left:16px solid var(--c);border-right:0;min-height:22px;padding:2px 0 2px 2px;font-style:normal}
-.cb>em.e{min-height:24px}
-.script{max-width:100%;direction:ltr;text-align:left;display:inline-flex;flex-direction:column;gap:2px;background:#f9f9f9;border:1.5px dashed #cdd8e4;border-radius:14px;padding:14px 18px;margin-bottom:14px}
-.script .blk{display:block;width:max-content;max-width:100%}
-.script .cb>em .blk{display:block}
 .pic{display:flex;justify-content:center;align-items:center;background:#f1f6fa;border-radius:16px;padding:16px;margin-bottom:14px;direction:ltr;text-align:left;max-width:640px}
 .pic .browser{margin:0;width:100%;max-width:320px}
 .pic2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
@@ -178,6 +166,45 @@ pre.cd{margin:0;background:var(--code);border:1.5px solid var(--line);border-rad
 .ch.more{background:#fff;border-color:var(--blue);color:var(--blue-d)}
 .ch:hover{filter:brightness(.97)}
 @media(max-width:600px){.chs{grid-template-columns:minmax(0,1fr)}}
+/* blocks (PictoBlox / Scratch 3 look) */
+.script{direction:ltr;text-align:left;display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%;background:#f9f9f9 radial-gradient(#dde3e8 1px,transparent 1.4px) 0 0/16px 16px;border:1.5px solid #dfe5ea;border-radius:14px;padding:16px 22px 22px;margin-bottom:14px}
+.script.sm{background:none;border:0;padding:12px 4px 8px;margin:0}
+.sb{--d:color-mix(in srgb,var(--c) 76%,#000);position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:5px;background:var(--c);color:#fff;font:700 13px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:7px 10px;min-height:40px;min-width:60px;border:1px solid var(--d);border-radius:4px;margin-bottom:-1px;max-width:100%}
+.sb::after{content:'';position:absolute;left:12px;bottom:-7px;width:22px;height:7px;background:var(--c);border:1px solid var(--d);border-top:0;border-radius:0 0 5px 5px;z-index:2}
+.sb.cap::after{display:none}
+.sb.hat{margin-top:16px;padding-top:12px;min-width:110px}
+.sb.hat::before{content:'';position:absolute;left:-1px;top:-15px;width:86px;height:24px;background:var(--c);border:1px solid var(--d);border-bottom:0;border-radius:43px 43px 0 0/22px 22px 0 0}
+.sb.hat>*{position:relative}
+.sb.gap{margin-top:34px}
+.sb .bt{white-space:pre-wrap}
+.bi{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#575e75;border:1px solid #0000001a;border-radius:999px;padding:2px 9px;min-width:28px;min-height:24px;font-weight:600}
+.br{--d:color-mix(in srgb,var(--c) 76%,#000);display:inline-flex;align-items:center;gap:4px;background:var(--c);color:#fff;border:1px solid var(--d);border-radius:999px;padding:2px 9px;min-height:26px}
+.bd{display:inline-flex;align-items:center;background:color-mix(in srgb,var(--c) 82%,#000);color:#fff;border-radius:6px;padding:2px 8px;min-height:24px}
+.br .bd,.bb .bd{background:color-mix(in srgb,var(--c) 82%,#000)}
+.bb{display:inline-flex;align-items:center;gap:5px;background:var(--bc);color:#fff;padding:3px 16px;min-height:28px;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.bb.e{background:color-mix(in srgb,var(--c) 70%,#000);width:46px;padding:0}
+.big{font:700 14px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:36px}
+.sc{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:-1px;max-width:100%}
+.sc>.sb{min-width:120px;margin-bottom:0}
+.sc>.sb.top{border-bottom-left-radius:0;border-bottom-color:transparent;margin-bottom:-1px}
+.sc>.sb.top::after{left:28px}
+.sc>.sb.mid{border-radius:0 4px 4px 0;min-height:28px;margin:-1px 0}
+.sc>.sb.mid::after{left:28px}
+.sc>.sb.bot{border-radius:0 4px 4px 4px;min-height:22px;padding:0;margin-top:-1px}
+.sc>.arm{display:flex;flex-direction:column;align-items:flex-start;border-left:16px solid var(--c);box-shadow:-1px 0 0 color-mix(in srgb,var(--c) 76%,#000);min-height:26px;padding:0 0 1px}
+.arm .ph{display:block;height:24px}
+.script .bk{line-height:0}
+/* stage + costumes */
+.stage{display:inline-block;border:1.5px solid #c9d3dc;border-radius:10px;overflow:hidden;background:#fff;direction:ltr;max-width:100%}
+.stage .sbar{display:flex;align-items:center;gap:8px;background:#e9eef2;padding:4px 10px;font:700 12px system-ui;color:#575e75}
+.stage .sbar .stop{width:13px;height:13px;background:#ec5959;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.stage .sbar b{margin-inline-start:auto;font-weight:700}
+.stage svg{display:block;max-width:100%;height:auto}
+.costumes{display:flex;gap:8px;flex-wrap:wrap;direction:ltr}
+.cos{position:relative;background:#fff;border:2px solid #dfe5ea;border-radius:10px;padding:4px 6px 4px;text-align:center;font:600 11px system-ui;color:#575e75}
+.cos.on{border-color:#855cd6;box-shadow:0 0 0 3px #855cd633}
+.cos small{position:absolute;top:2px;left:6px;font-weight:800}
+.cos span{display:block}
 /* practical tasks */
 .nav button.pb{width:auto;padding:0 12px;border-color:#ffd97a;background:#fff8e1;color:#7a5600}
 .nav button.pb.done{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -204,7 +231,8 @@ details.ma{margin-top:12px}details.ma summary{cursor:pointer;font-weight:800;col
 .score p{margin:6px 0}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:12px 0 16px}
 .topics div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;display:flex;gap:8px;align-items:center}
-.topics .y{color:var(--ok)}.topics .x{color:var(--bad)}
+.topics .y{color:var(--ok)}.topics .x{color:var(--bad)}.topics .h{color:#f0a400}.topics small{margin-inline-start:auto;color:var(--mut);font-weight:700}
+.mis{margin:0 0 8px;background:#fff8e1;border:1.5px solid #ffe3a0;border-radius:10px;padding:6px 12px;color:#7a5600}
 details.rv{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 16px}
 details.rv summary{cursor:pointer;font-weight:800;padding:6px 0}
 .rq{border-top:1px solid var(--line);padding:14px 0}
@@ -292,38 +320,7 @@ const EX = {
   name:t2('البرمجة بالبلوكات','Block-Based Coding'), tool:'PictoBlox', color:'#FFAB19', tint:'#fff4e0',
   course:t2('المستوى 1: البرمجة بالبلوكات (PictoBlox و App Inventor)','Level 1: Block-Based Coding (PictoBlox & App Inventor)'),
   covers:t2(['الأحداث والحلقات','الشروط والمتغيرات','العمليات والقوائم'],['Events and loops','Conditions and variables','Operators and lists']),
-  j:[
-   {tp:t2('المظهر (Looks)','Looks'), p:t2('أي بلوك يجعل الشخصية تتكلم وتظهر فوقها فقاعة كلام؟','Which block makes the sprite talk with a speech bubble?'), opts:['move','say','hide','costume'].map(b=>({b})), ans:1},
-   {tp:t2('الحلقات (Loops)','Loops'), p:t2('أي بلوك يكرر الأوامر التي بداخله عددًا محددًا من المرات؟','Which block repeats the blocks inside it a set number of times?'), opts:['forever','wait','repeat','ifthen'].map(b=>({b})), ans:2},
-   {tp:t2('الحلقات (Loops)','Loops'), p:t2('أي بلوك يكرر الأوامر التي بداخله للأبد بدون توقف؟','Which block repeats the blocks inside it forever, without stopping?'), opts:['forever','repeat','stop','waituntil'].map(b=>({b})), ans:0},
-   {tp:t2('الأحداث (Events)','Events'), p:t2('أي بلوك يبدأ تشغيل الكود عندما نضغط على الشخصية (Sprite)؟','Which block starts the code when we click on the sprite?'), opts:['show','ifthen','nextcostume','spriteclick'].map(b=>({b})), ans:3},
-   {tp:t2('الشروط (Conditions)','Conditions'), p:t2('نريد أن يختار البرنامج بين أمرين: إذا كانت الإجابة صحيحة يقول «أحسنت»، وإلا يقول «حاول مرة أخرى». أي بلوك نستخدم؟','The program must choose between two things: if the answer is right it says "Well done", otherwise it says "Try again". Which block do we use?'), opts:['ifelse','ifthen','repeat','waituntil'].map(b=>({b})), ans:0},
-   {tp:t2('المتغيرات (Variables)','Variables'), p:t2('في لعبة، كلما جمع اللاعب نجمة تزيد النقاط بمقدار 1. أي بلوك نستخدم؟','In a game, every time the player collects a star the score goes up by 1. Which block do we use?'), opts:['setvar','showvar','changevar','wait'].map(b=>({b})), ans:2},
-   {tp:t2('المتغيرات (Variables)','Variables'), p:t2('عند بداية اللعبة نريد أن تبدأ النقاط من صفر. أي بلوك نستخدم؟','When the game starts, the score must start at zero. Which block do we use?'), opts:['changevar','showvar','move','setvar'].map(b=>({b})), ans:3},
-   {tp:t2('العمليات (Operators)','Operators'), p:t2('أي بلوك يتحقق إذا كان رقم «أكبر من» رقم آخر؟','Which block checks if one number is "greater than" another?'), opts:['gt','lt','eq','and'].map(b=>({b})), ans:0},
-   {tp:t2('التفكير الخوارزمي','Algorithmic thinking'), p:t2('ما قيمة المتغير score بعد الضغط على العلم الأخضر؟','What is the value of score after clicking the green flag?'),
-    script:[{h:'when {flag} clicked',c:'events'},{t:'set (score) to (0)',c:'vars'},{t:'repeat (3)',c:'control',in:[{t:'change (score) by (2)',c:'vars'}]},{t:'say (score) for (2) seconds',c:'looks'}],
-    opts:[{o:'5'},{o:'6'},{o:'3'},{o:'2'}], ans:1},
-   {tp:t2('القوائم (Lists)','Lists'), p:t2('أي بلوك يضيف عنصرًا جديدًا إلى القائمة (List)؟','Which block adds a new item to a list?'), opts:['itemof','deleteof','addto','lengthof'].map(b=>({b})), ans:2}
-  ], s:[
-   {tp:t2('الأحداث (Events)','Events'), p:t2('أي بلوك يبدأ تشغيل الكود عندما نضغط على الشخصية (Sprite)؟','Which block starts the code when we click on the sprite?'), opts:['show','ifthen','nextcostume','spriteclick'].map(b=>({b})), ans:3},
-   {tp:t2('الشروط (Conditions)','Conditions'), p:t2('نريد أن يختار البرنامج بين أمرين: إذا كانت الإجابة صحيحة يقول «أحسنت»، وإلا يقول «حاول مرة أخرى». أي بلوك نستخدم؟','The program must choose between two things: if the answer is right it says "Well done", otherwise it says "Try again". Which block do we use?'), opts:['ifelse','ifthen','repeat','waituntil'].map(b=>({b})), ans:0},
-   {tp:t2('المتغيرات (Variables)','Variables'), p:t2('في لعبة، كلما جمع اللاعب نجمة تزيد النقاط بمقدار 1. أي بلوك نستخدم؟','In a game, every time the player collects a star the score goes up by 1. Which block do we use?'), opts:['setvar','showvar','changevar','wait'].map(b=>({b})), ans:2},
-   {tp:t2('العمليات (Operators)','Operators'), p:t2('أي بلوك يتحقق إذا كان رقم «أكبر من» رقم آخر؟','Which block checks if one number is "greater than" another?'), opts:['gt','lt','eq','and'].map(b=>({b})), ans:0},
-   {tp:t2('العمليات المنطقية (and)','Logic (and)'), p:t2('اللاعب يفوز فقط إذا كانت النقاط أكبر من 10 والوقت أقل من 30 في نفس الوقت. أي بلوك نستخدم لنجمع الشرطين؟','The player wins only if the score is more than 10 and the time is less than 30, both at once. Which block joins the two conditions?'), opts:['and','or','not','eq'].map(b=>({b})), ans:0},
-   {tp:t2('الحلقات والمتغيرات','Loops & variables'), p:t2('ما قيمة المتغير score بعد الضغط على العلم الأخضر؟','What is the value of score after clicking the green flag?'),
-    script:[{h:'when {flag} clicked',c:'events'},{t:'set (score) to (10)',c:'vars'},{t:'repeat (4)',c:'control',in:[{t:'change (score) by (3)',c:'vars'}]},{t:'say (score) for (2) seconds',c:'looks'}],
-    opts:[{o:'13'},{o:'17'},{o:'12'},{o:'22'}], ans:3},
-   {tp:t2('الحلقات المتداخلة','Nested loops'), p:t2('كم خطوة ستتحركها الشخصية في المجموع؟','How many steps will the sprite move in total?'),
-    script:[{h:'when {flag} clicked',c:'events'},{t:'repeat (2)',c:'control',in:[{t:'repeat (3)',c:'control',in:[{t:'move (10) steps',c:'motion'}]}]}],
-    opts:[{o:'30'},{o:'50'},{o:'60'},{o:'23'}], ans:2},
-   {tp:t2('الشروط (if / else)','if / else'), p:t2('ماذا ستقول الشخصية بعد الضغط على العلم الأخضر؟','What will the sprite say after clicking the green flag?'),
-    script:[{h:'when {flag} clicked',c:'events'},{t:'set (age) to (8)',c:'vars'},{t:'if <(age) > (10)> then',c:'control',in:[{t:'say (Big!)',c:'looks'}],el:[{t:'say (Small!)',c:'looks'}]}],
-    opts:[{o:'Big!'},{o:'Small!'},{o:'Big!\nSmall!'},{o:'8'}], ans:1},
-   {tp:t2('القوائم (Lists)','Lists'), p:t2('أي بلوك يضيف عنصرًا جديدًا إلى القائمة (List)؟','Which block adds a new item to a list?'), opts:['itemof','deleteof','addto','lengthof'].map(b=>({b})), ans:2},
-   {tp:t2('القوائم (Lists)','Lists'), p:t2('هذه هي القائمة fruits. ماذا يعطي البلوك item (2) of (fruits)؟','This is the list fruits. What does the block item (2) of (fruits) give?'),
-    list:{name:'fruits', items:['apple','banana','orange']}, opts:[{o:'apple'},{o:'banana'},{o:'orange'},{o:'2'}], ans:1}
-  ]},
+  j:[], s:[]},
  python:{
   name:t2('البرمجة النصية','Text-Based Coding'), tool:'Python', color:'#3776AB', tint:'#e8f0f8',
   course:t2('المستوى 2: البرمجة النصية باستخدام Python','Level 2: Text-Based Coding using Python'),
@@ -455,43 +452,6 @@ for (const key in PICB) { const [ex, set] = key.split('-'); for (const i in PICB
 /* ---------- Extra questions 11-20 (unlocked 5 at a time) ---------- */
 const APH = (title, body) => `<div class="pp"><div class="pp-bar">${title}</div><div class="pp-body">${body}</div></div>`;
 const EXTRA = {
- 'pictoblox-j':[
-  {tp:t2('واجهة PictoBlox','PictoBlox basics'), p:t2('في PictoBlox، الشخصية التي نبرمجها (مثل الدب أو Tobi) اسمها؟','In PictoBlox, the character we program (like the bear or Tobi) is called?'), opts:[{o:'Backdrop'},{o:'Sprite'},{o:'Stage'},{o:'Block'}], ans:1},
-  {tp:t2('واجهة PictoBlox','PictoBlox basics'), p:t2('الصورة التي تظهر خلف الشخصيات على المسرح اسمها؟','The picture behind the characters on the stage is called?'), opts:[{o:'Sprite'},{o:'Costume'},{o:'Backdrop'},{o:'Script'}], ans:2},
-  {tp:t2('التوقف (wait)','Waiting'), p:t2('أي بلوك يجعل الشخصية تنتظر ثانية واحدة قبل الأمر التالي؟','Which block makes the sprite wait 1 second before the next block?'), opts:['stop','wait','repeat','hide'].map(b=>({b})), ans:1},
-  {tp:t2('اكتشاف الأخطاء (Debugging)','Debugging'), p:t2('نريد أن تمشي الشخصية للأبد، لكنها تتحرك مرة واحدة فقط. أي بلوك ناقص حول move؟','The sprite should keep walking forever, but it moves only once. Which block is missing around move?'),
-     script:[{h:'when {flag} clicked',c:'events'},{t:'move (10) steps',c:'motion'},{t:'if on edge, bounce',c:'motion'}], opts:['forever','wait','hide','show'].map(b=>({b})), ans:0},
-  {tp:t2('التفكير الخوارزمي','Algorithmic thinking'), p:t2('نريد أن تقول الشخصية Hello ثم تختفي. أي سكريبت بالترتيب الصحيح؟','We want the sprite to say Hello and then disappear. Which script has the right order?'),
-     opts:[{sc:[{h:'when {flag} clicked',c:'events'},{t:'hide',c:'looks'},{t:'say (Hello) for (2) seconds',c:'looks'}]},{sc:[{h:'when {flag} clicked',c:'events'},{t:'say (Hello) for (2) seconds',c:'looks'},{t:'hide',c:'looks'}]},{sc:[{h:'when {flag} clicked',c:'events'},{t:'hide',c:'looks'}]},{sc:[{t:'say (Hello) for (2) seconds',c:'looks'},{t:'hide',c:'looks'}]}], ans:1},
-  {tp:t2('المتغيرات (Variables)','Variables'), p:t2('ما قيمة score بعد الضغط على العلم الأخضر؟','What is score after clicking the green flag?'),
-     script:[{h:'when {flag} clicked',c:'events'},{t:'set (score) to (5)',c:'vars'},{t:'change (score) by (1)',c:'vars'},{t:'change (score) by (1)',c:'vars'}], opts:[{o:'5'},{o:'6'},{o:'7'},{o:'1'}], ans:2},
-  {tp:t2('القوائم (Lists)','Lists'), p:t2('هذه هي القائمة fruits. ماذا يعطي البلوك item (3) of (fruits)؟','This is the list fruits. What does item (3) of (fruits) give?'),
-     list:{name:'fruits', items:['apple','banana','orange']}, opts:[{o:'apple'},{o:'banana'},{o:'orange'},{o:'3'}], ans:2},
-  {tp:t2('الدوال (My Blocks)','Functions (My Blocks)'), p:t2('صنعنا بلوك اسمه jump. كم مرة ستقفز الشخصية عند الضغط على المسافة (space)؟','We made our own block called jump. How many times does the sprite jump when space is pressed?'),
-     script:[{h:'define jump',c:'myblocks'},{t:'change y by (50)',c:'motion'},{t:'wait (0.5) seconds',c:'control'},{t:'change y by (-50)',c:'motion'},{h:'when [space] key pressed',c:'events'},{t:'jump',c:'myblocks'},{t:'jump',c:'myblocks'}], opts:[{o:'1'},{o:'2'},{o:'3'},{o:'50'}], ans:1},
-  {tp:'App Inventor', p:t2('في App Inventor، أي Component نضغط عليه لكي يحدث شيء (مثل تغيير لون الشاشة)؟','In App Inventor, which component do we tap to make something happen (like changing the screen colour)?'),
-     pic:APH('Coloring App', '<div class="pp-row" style="height:70px;background:#ffd3d3"></div><div class="pp-btn">Change color</div>'), opts:[{o:'Label'},{o:'Image'},{o:'Button'},{o:'Canvas'}], ans:2},
-  {tp:'App Inventor', p:t2('في App Inventor، أي Component يعرض نصًا ثابتًا (مثل عنوان) لا يكتب فيه المستخدم؟','In App Inventor, which component shows text the user cannot type in (like a title)?'), opts:[{o:'TextBox'},{o:'Label'},{o:'Button'},{o:'Slider'}], ans:1}
- ],
- 'pictoblox-s':[
-  {tp:t2('الشروط داخل الحلقات','Conditions inside loops'), p:t2('ما قيمة count بعد انتهاء السكريبت؟','What is count when the script finishes?'),
-     script:[{h:'when {flag} clicked',c:'events'},{t:'set (count) to (0)',c:'vars'},{t:'repeat (5)',c:'control',in:[{t:'if <(count) < (3)> then',c:'control',in:[{t:'change (count) by (1)',c:'vars'}]}]}], opts:[{o:'5'},{o:'3'},{o:'2'},{o:'0'}], ans:1},
-  {tp:t2('العمليات الحسابية','Math operators'), p:t2('نريد أن نعرف هل الرقم زوجي (باقي القسمة على 2 يساوي 0). أي بلوك يعطي باقي القسمة؟','We want to know if a number is even (the remainder of dividing by 2 is 0). Which block gives the remainder?'),
-     opts:[{sc:[{t:'( ) / ( )',c:'ops',rep:1}]},{sc:[{t:'( ) mod ( )',c:'ops',rep:1}]},{sc:[{t:'round ( )',c:'ops',rep:1}]},{sc:[{t:'( ) - ( )',c:'ops',rep:1}]}], ans:1},
-  {tp:t2('العمليات المنطقية (or)','Logic (or)'), p:t2('اللعبة تنتهي لو الأرواح = 0 أو الوقت = 0 (أي واحد منهم يكفي). أي بلوك نستخدم لنجمع الشرطين؟','The game ends if lives = 0 or time = 0 (either one is enough). Which block joins the two conditions?'), opts:['and','or','not','eq'].map(b=>({b})), ans:1},
-  {tp:t2('الدوال (Parameters)','Functions (parameters)'), p:t2('ما قيمة height عند تنفيذ jump (30)؟','What is the value of height when jump (30) runs?'),
-     script:[{h:'define jump (height)',c:'myblocks'},{t:'change y by (height)',c:'motion'},{h:'when {flag} clicked',c:'events'},{t:'jump (30)',c:'myblocks'}], opts:[{o:'0'},{o:'height'},{o:'30'},{o:'60'}], ans:2},
-  {tp:t2('فائدة الدوال','Why functions'), p:t2('لماذا نصنع بلوك خاص بنا (Function) اسمه jump بدل نسخ نفس البلوكات في أماكن كثيرة؟','Why do we make our own block (function) called jump instead of copying the same blocks in many places?'),
-     opts:[{t:t2('لنكتب الكود مرة واحدة ونستخدمه كثيرًا وبسهولة نعدّله','To write the code once, reuse it many times and change it easily')},{t:t2('لأن اللعبة لا تعمل بدونه','Because the game cannot run without it')},{t:t2('لتغيير لون الشخصية','To change the sprite colour')},{t:t2('لإضافة صوت','To add sound')}], ans:0},
-  {tp:t2('القوائم (Lists)','Lists'), p:t2('القائمة fruits كانت كما في الصورة، ثم شغّلنا البلوك الظاهر. ماذا يكون item (2) of (fruits) الآن؟','The list fruits looked like this, then the block below ran. What is item (2) of (fruits) now?'),
-     list:{name:'fruits', items:['apple','banana','orange']}, script:[{t:'replace item (2) of (fruits) with (kiwi)',c:'lists'}], opts:[{o:'banana'},{o:'apple'},{o:'orange'},{o:'kiwi'}], ans:3},
-  {tp:t2('اكتشاف الأخطاء (Debugging)','Debugging'), p:t2('الشخصية يجب أن تقول You win! عندما تكون score أكبر من 10، لكنها لا تقولها أبدًا مع score = 15. ما الخطأ؟','The sprite should say You win! when score is more than 10, but with score = 15 it never does. What is wrong?'),
-     script:[{t:'if <(score) < (10)> then',c:'control',in:[{t:'say (You win!)',c:'looks'}]}], opts:[{t:t2('يجب استخدام > بدل <','It should use > instead of <')},{t:t2('يجب حذف بلوك say','The say block must be removed')},{t:t2('يجب جعل 10 تساوي 100','10 must become 100')},{t:t2('لا يوجد خطأ','Nothing is wrong')}], ans:0},
-  {tp:'App Inventor', p:t2('في تطبيق الآلة الحاسبة في App Inventor، أي Component يسمح للمستخدم بكتابة رقم؟','In the App Inventor calculator app, which component lets the user type a number?'),
-     pic:APH('Calculator', '<div class="pp-field">Enter a number</div><div class="pp-field">Enter a number</div><div class="pp-btn">+</div><div style="font:700 14px system-ui;margin-top:8px">Result: 0</div>'), opts:[{o:'Label'},{o:'Button'},{o:'TextBox'},{o:'Image'}], ans:2},
-  {tp:'App Inventor', p:t2('في تطبيق المترجم، أي Component يجعل التطبيق ينطق النص بصوت عالٍ؟','In the Translator app, which component makes the app read text out loud?'), opts:[{o:'SpeechRecognizer'},{o:'TextToSpeech'},{o:'BarcodeScanner'},{o:'WebViewer'}], ans:1},
-  {tp:'App Inventor', p:t2('في تطبيق QR Scanner، أي Component يقرأ كود الـ QR بالكاميرا؟','In the QR Scanner app, which component reads the QR code with the camera?'), opts:[{o:'WebViewer'},{o:'Canvas'},{o:'TextToSpeech'},{o:'BarcodeScanner'}], ans:3}
- ],
  'python-j':[
   {tp:t2('حالة الأحرف (Case)','Case sensitivity'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'Name = "Ali"\nprint(name)', opts:[{o:'Ali'},{o:'name'},{o:'Error'},{o:'Name'}], ans:2},
   {tp:t2('تغيير قيمة المتغير','Overwriting a variable'), p:t2('ما ناتج تشغيل هذا الكود؟','What is the output of this code?'), code:'color = "red"\ncolor = "blue"\nprint(color)', opts:[{o:'red'},{o:'blue'},{o:'red\nblue'},{o:'color'}], ans:1},
@@ -562,6 +522,134 @@ const EXTRA = {
  ]
 };
 for (const key in EXTRA) { const [ex, set] = key.split('-'); EX[ex][set].push(...EXTRA[key]); }
+/* ---------- Block-Based Coding questions (rewritten): 1-10 basics, 11-15 medium, 16-20 harder; most questions read a real script ---------- */
+const FL = {h:'when {flag} clicked', c:'events'};
+const TP = {
+ looks:t2('المظهر (Looks)','Looks'), events:t2('الأحداث (Events)','Events'), motion:t2('الحركة (Motion)','Motion'), loops:t2('الحلقات (Loops)','Loops'),
+ order:t2('ترتيب الأوامر','Sequencing'), vars:t2('المتغيرات (Variables)','Variables'), cond:t2('الشروط (Conditions)','Conditions'), basics:t2('واجهة PictoBlox','PictoBlox basics'),
+ debug:t2('اكتشاف الأخطاء','Debugging'), time:t2('التوقيت (wait)','Timing'), lists:t2('القوائم (Lists)','Lists'), func:t2('الدوال (My Blocks)','Functions (My Blocks)'),
+ logic:t2('العمليات (Operators)','Operators & logic'), sensing:t2('الاستشعار (ask / answer)','Sensing (ask / answer)'), app:'App Inventor'
+};
+const M = (ar, en) => ({m:t2(ar, en)});
+EX.pictoblox.j = [
+ {d:1, tp:TP.looks, p:t2('أي بلوك يجعل الشخصية تتكلم هكذا؟','Which block makes the sprite talk like this?'), pic:() => STAGE({say:'Hello!'}),
+  opts:[{b:'move'},{b:'say'},{b:'hide'},{b:'costume', ...M('خلط بين تغيير الشكل والكلام','Mixed up changing the costume with talking')}], ans:1},
+ {d:1, tp:TP.events, p:t2('متى يبدأ هذا الكود؟','When does this code start?'), script:[{h:'when this sprite clicked',c:'events'},{t:'say (Hi!) for (2) seconds',c:'looks'}],
+  opts:[{t:t2('عند الضغط على العلم الأخضر','When the green flag is clicked'), ...M('يظن أن كل كود يبدأ بالعلم الأخضر','Thinks every script starts with the green flag')},{t:t2('عند الضغط على الشخصية','When we click the sprite')},{t:t2('عند الضغط على زر المسافة','When the space key is pressed')},{t:t2('لن يبدأ أبدًا','It never starts')}], ans:1},
+ {d:1, tp:TP.motion, p:t2('كم خطوة ستتحرك الشخصية؟','How many steps will the sprite move?'), script:[FL,{t:'move (10) steps',c:'motion'},{t:'move (10) steps',c:'motion'}],
+  opts:[{o:'10', ...M('قرأ بلوك واحد فقط','Read only one block')},{o:'20'},{o:'2', ...M('عدّ البلوكات بدل الخطوات','Counted the blocks, not the steps')},{o:'0'}], ans:1},
+ {d:1, tp:TP.loops, p:t2('أي بلوك يكرر الأوامر التي بداخله عددًا محددًا من المرات؟','Which block repeats the blocks inside it a set number of times?'),
+  opts:[{b:'forever', ...M('forever يكرر للأبد، مش عدد محدد','forever never stops, it is not a set number')},{b:'wait'},{b:'repeat'},{b:'ifthen'}], ans:2},
+ {d:1, tp:TP.loops, p:t2('كم مرة ستقول الشخصية Hello!؟','How many times will the sprite say Hello!?'), script:[FL,{t:'repeat (3)',c:'control',in:[{t:'say (Hello!) for (1) seconds',c:'looks'}]}],
+  opts:[{o:'1', ...M('لا يعرف أن repeat يعيد ما بداخله','Does not know repeat runs the blocks inside again')},{o:'3'},{o:'4'},{o:'0'}], ans:1},
+ {d:1, tp:TP.order, p:t2('نريد أن تقول الشخصية Hello ثم تختفي. أي سكريبت صحيح؟','The sprite should say Hello and then disappear. Which script is right?'),
+  opts:[{sc:[FL,{t:'hide',c:'looks'},{t:'say (Hello) for (2) seconds',c:'looks'}], ...M('الترتيب مقلوب: الشخصية تختفي قبل ما تتكلم','Wrong order: it hides before it talks')},{sc:[FL,{t:'say (Hello) for (2) seconds',c:'looks'},{t:'hide',c:'looks'}]},{sc:[FL,{t:'hide',c:'looks'}]},{sc:[{t:'say (Hello) for (2) seconds',c:'looks'},{t:'hide',c:'looks'}], ...M('السكريبت بدون بلوك بداية (حدث) فلن يعمل','No event hat block, so it never starts')}], ans:1},
+ {d:1, tp:TP.vars, p:t2('في بداية اللعبة نريد النقاط = 0. أي بلوك نستخدم؟','At the start of the game, the score must be 0. Which block?'),
+  opts:[{b:'changevar', ...M('خلط بين set (يضع قيمة) و change (يزوّد)','Mixed up set (puts a value) and change (adds)')},{b:'showvar'},{b:'move'},{b:'setvar'}], ans:3},
+ {d:1, tp:TP.vars, p:t2('ما قيمة score في النهاية؟','What is score at the end?'), script:[FL,{t:'set (score) to (5)',c:'vars'},{t:'change (score) by (1)',c:'vars'},{t:'change (score) by (1)',c:'vars'}],
+  opts:[{o:'5'},{o:'6', ...M('حسب بلوك change واحد فقط','Counted only one change block')},{o:'7'},{o:'1'}], ans:2},
+ {d:1, tp:TP.cond, p:t2('ماذا ستقول الشخصية؟','What will the sprite say?'), script:[FL,{t:'set (age) to (7)',c:'vars'},{t:'if <(age) > (5)> then',c:'control',in:[{t:'say (Big!) for (2) seconds',c:'looks'}]}],
+  opts:[{o:'Big!'},{t:t2('لن تقول شيئًا','Nothing'), ...M('قرأ الشرط بالعكس (7 أكبر من 5)','Read the condition the wrong way (7 is more than 5)')},{o:'7'},{o:'5'}], ans:0},
+ {d:1, tp:TP.basics, p:t2('الشخصية التي نبرمجها في PictoBlox اسمها؟','In PictoBlox, the character we program is called?'), opts:[{o:'Backdrop'},{o:'Sprite'},{o:'Stage'},{o:'Block'}], ans:1},
+ {d:2, tp:TP.debug, p:t2('الشخصية يجب أن تمشي للأبد، لكنها تتحرك مرة واحدة فقط. أي بلوك ناقص؟','The sprite should walk forever, but it moves only once. Which block is missing?'),
+  script:[FL,{t:'move (10) steps',c:'motion'},{t:'if on edge, bounce',c:'motion'}], opts:[{b:'forever'},{b:'wait'},{b:'repeat', ...M('repeat يتوقف بعد عدد محدد، مش للأبد','repeat stops after a set number of times')},{b:'hide'}], ans:0},
+ {d:2, tp:TP.loops, p:t2('ما قيمة score في النهاية؟','What is score at the end?'), script:[FL,{t:'set (score) to (0)',c:'vars'},{t:'repeat (3)',c:'control',in:[{t:'change (score) by (2)',c:'vars'}]}],
+  opts:[{o:'5'},{o:'6'},{o:'3', ...M('عدّ مرات التكرار بدل القيمة','Counted the repeats, not the value')},{o:'2', ...M('حسب مرة واحدة فقط','Counted the loop only once')}], ans:1},
+ {d:2, tp:TP.cond, p:t2('لو الإجابة صحيحة تقول «أحسنت»، وإلا تقول «حاول مرة أخرى». أي بلوك نستخدم؟','If the answer is right say "Well done", otherwise say "Try again". Which block?'),
+  opts:[{b:'ifelse'},{b:'ifthen', ...M('if then ليس فيه جزء else للحالة الثانية','if-then has no else part for the second case')},{b:'repeat'},{b:'waituntil'}], ans:0},
+ {d:2, tp:TP.basics, p:t2('الصورة التي تظهر خلف الشخصيات على المسرح اسمها؟','The picture behind the sprites on the stage is called?'), opts:[{o:'Sprite'},{o:'Costume', ...M('Costume هو شكل الشخصية نفسها','A costume is the look of the sprite itself')},{o:'Backdrop'},{o:'Script'}], ans:2},
+ {d:2, tp:TP.time, p:t2('بعد كم ثانية ستختفي الشخصية؟','After how many seconds will the sprite hide?'), script:[FL,{t:'say (Hi!) for (2) seconds',c:'looks'},{t:'wait (1) seconds',c:'control'},{t:'hide',c:'looks'}],
+  opts:[{o:'1'},{o:'2', ...M('نسي بلوك wait','Forgot the wait block')},{o:'3'},{o:'0'}], ans:2},
+ {d:3, tp:TP.lists, p:t2('هذه القائمة fruits. ماذا يعطي item (3) of fruits؟','This is the list fruits. What does item (3) of fruits give?'),
+  list:{name:'fruits', items:['apple','banana','orange']}, opts:[{o:'apple'},{o:'banana', ...M('بدأ العد من 0 بدل 1','Started counting from 0 instead of 1')},{o:'orange'},{o:'3'}], ans:2},
+ {d:3, tp:TP.func, p:t2('صنعنا بلوك اسمه jump. كم مرة ستقفز الشخصية عند الضغط على المسافة؟','We made a block called jump. How many times does the sprite jump when space is pressed?'),
+  script:[{h:'define jump',c:'myblocks'},{t:'change y by (50)',c:'motion'},{t:'wait (0.5) seconds',c:'control'},{t:'change y by (-50)',c:'motion'},{h:'when [space] key pressed',c:'events'},{t:'jump',c:'myblocks'},{t:'jump',c:'myblocks'}],
+  opts:[{o:'1', ...M('عدّ تعريف البلوك (define) فقط','Counted only the define part')},{o:'2'},{o:'3'},{o:'50'}], ans:1},
+ {d:3, tp:TP.cond, p:t2('ماذا ستقول الشخصية؟','What will the sprite say?'), script:[FL,{t:'set (score) to (12)',c:'vars'},{t:'if <(score) > (10)> then',c:'control',in:[{t:'say (You win!) for (2) seconds',c:'looks'}],el:[{t:'say (Try again!) for (2) seconds',c:'looks'}]}],
+  opts:[{o:'You win!'},{o:'Try again!', ...M('خلط بين أكبر من وأصغر من','Mixed up greater than and less than')},{o:'You win!\nTry again!', ...M('يظن أن if و else يعملان معًا','Thinks both if and else parts run')},{o:'12'}], ans:0},
+ {d:3, tp:TP.app, p:t2('في App Inventor، أي Component نضغط عليه لكي يحدث شيء؟','In App Inventor, which component do we tap to make something happen?'),
+  pic:APH('Coloring App', '<div class="pp-row" style="height:70px;background:#ffd3d3"></div><div class="pp-btn">Change color</div>'), opts:[{o:'Label'},{o:'Image'},{o:'Button'},{o:'Canvas'}], ans:2},
+ {d:3, tp:TP.app, p:t2('في App Inventor، أي Component يعرض نصًا ثابتًا مثل العنوان؟','In App Inventor, which component shows fixed text, like a title?'), opts:[{o:'TextBox', ...M('TextBox للكتابة فيه، مش للعرض فقط','A TextBox is for typing in, not just showing text')},{o:'Label'},{o:'Button'},{o:'Slider'}], ans:1}
+];
+EX.pictoblox.s = [
+ {d:1, tp:TP.events, p:t2('ضغطنا على الشخصية فقط (وليس العلم الأخضر). ماذا ستقول؟','We click only the sprite (not the green flag). What does it say?'),
+  script:[FL,{t:'say (Hi!) for (2) seconds',c:'looks'},{h:'when this sprite clicked',c:'events'},{t:'say (Bye!) for (2) seconds',c:'looks'}],
+  opts:[{o:'Hi!'},{o:'Bye!'},{o:'Hi!\nBye!', ...M('يظن أن كل السكريبتات تعمل مع بعض','Thinks every script runs together')},{t:t2('لن تقول شيئًا','Nothing')}], ans:1},
+ {d:1, tp:TP.loops, p:t2('ما قيمة score في النهاية؟','What is score at the end?'), script:[FL,{t:'set (score) to (10)',c:'vars'},{t:'repeat (4)',c:'control',in:[{t:'change (score) by (3)',c:'vars'}]}],
+  opts:[{o:'13', ...M('حسب التكرار مرة واحدة','Counted the loop only once')},{o:'17'},{o:'12', ...M('حسب 4 × 3 ونسي البداية 10','Did 4 × 3 and forgot the start value 10')},{o:'22'}], ans:3},
+ {d:1, tp:TP.vars, p:t2('ما قيمة coins في النهاية؟','What is coins at the end?'), script:[FL,{t:'set (coins) to (3)',c:'vars'},{t:'change (coins) by (2)',c:'vars'},{t:'set (coins) to (0)',c:'vars'},{t:'change (coins) by (5)',c:'vars'}],
+  opts:[{o:'10', ...M('جمع كل الأرقام: set يضع قيمة جديدة ولا يجمع','Added every number: set replaces the value, it does not add')},{o:'5'},{o:'0'},{o:'7'}], ans:1},
+ {d:1, tp:TP.cond, p:t2('ماذا ستقول الشخصية؟','What will the sprite say?'), script:[FL,{t:'set (age) to (8)',c:'vars'},{t:'if <(age) > (10)> then',c:'control',in:[{t:'say (Big!)',c:'looks'}],el:[{t:'say (Small!)',c:'looks'}]}],
+  opts:[{o:'Big!', ...M('خلط بين أكبر من وأصغر من','Mixed up greater than and less than')},{o:'Small!'},{o:'Big!\nSmall!', ...M('يظن أن if و else يعملان معًا','Thinks both if and else parts run')},{o:'8'}], ans:1},
+ {d:1, tp:TP.logic, p:t2('اللاعب يفوز فقط لو النقاط أكبر من 10 والوقت أقل من 30 معًا. أي بلوك يجمع الشرطين؟','The player wins only if score > 10 and time < 30, both at once. Which block joins the two conditions?'),
+  opts:[{b:'and'},{b:'or', ...M('or يكفي فيه شرط واحد فقط','or needs only one of the conditions')},{b:'not'},{b:'eq'}], ans:0},
+ {d:1, tp:TP.lists, p:t2('هذه القائمة fruits. ماذا يعطي item (2) of fruits؟','This is the list fruits. What does item (2) of fruits give?'),
+  list:{name:'fruits', items:['apple','banana','orange']}, opts:[{o:'apple'},{o:'banana'},{o:'orange', ...M('بدأ العد من 0 مثل Python، لكن القوائم هنا تبدأ من 1','Counted from 0 like Python; lists here start at 1')},{o:'2'}], ans:1},
+ {d:1, tp:t2('الأشكال (Costumes)','Costumes'), p:t2('الشخصية لها 4 أشكال. ما الشكل الذي ستلبسه في النهاية؟','The sprite has 4 costumes. Which costume is it wearing at the end?'), pic:() => COSTUMES(4, 0),
+  script:[FL,{t:'switch costume to [costume1]',c:'looks'},{t:'repeat (3)',c:'control',in:[{t:'next costume',c:'looks'}]}],
+  opts:[{o:'costume3', ...M('عدّ 3 بدل ما يبدأ من الشكل 1 ويزوّد 3','Counted 3 instead of starting at 1 and moving 3 times')},{o:'costume4'},{o:'costume1'},{o:'costume2'}], ans:1},
+ {d:1, tp:TP.logic, p:t2('أي بلوك يتحقق هل النقاط أكبر من 50؟','Which block checks if the score is more than 50?'), opts:[{b:'gt'},{b:'lt', ...M('خلط بين أكبر من (>) وأصغر من (<)','Mixed up > (greater) and < (less)')},{b:'eq'},{b:'and'}], ans:0},
+ {d:1, tp:TP.sensing, p:t2('اللاعب كتب 8 كإجابة. ماذا ستقول الشخصية؟','The player typed 8. What will the sprite say?'), pic:() => STAGE({say:'What is 3 + 4?', ask:'8'}),
+  script:[FL,{t:'ask (What is 3 + 4?) and wait',c:'sensing'},{t:'if <(answer) = (7)> then',c:'control',in:[{t:'say (Correct!)',c:'looks'}],el:[{t:'say (Wrong!)',c:'looks'}]}],
+  opts:[{o:'Correct!', ...M('لم يقارن answer بالرقم 7','Did not compare answer with 7')},{o:'Wrong!'},{o:'8'},{o:'7'}], ans:1},
+ {d:1, tp:TP.debug, p:t2('مع score = 15 لا تقول الشخصية You win! أبدًا. ما الخطأ؟','With score = 15 the sprite never says You win!. What is wrong?'), script:[{t:'if <(score) < (10)> then',c:'control',in:[{t:'say (You win!)',c:'looks'}]}],
+  opts:[{t:t2('يجب استخدام > بدل <','It should use > instead of <')},{t:t2('يجب حذف بلوك say','The say block must be removed')},{t:t2('يجب تغيير 10 إلى 100','10 must become 100')},{t:t2('لا يوجد خطأ','Nothing is wrong')}], ans:0},
+ {d:2, tp:TP.loops, p:t2('كم خطوة ستتحرك الشخصية في المجموع؟','How many steps will the sprite move in total?'), script:[FL,{t:'repeat (2)',c:'control',in:[{t:'repeat (3)',c:'control',in:[{t:'move (10) steps',c:'motion'}]}]}],
+  opts:[{o:'30', ...M('حسب الحلقة الداخلية فقط','Counted only the inner loop')},{o:'50', ...M('جمع 2 + 3 بدل ما يضرب','Added 2 + 3 instead of multiplying')},{o:'60'},{o:'23'}], ans:2},
+ {d:2, tp:TP.cond, p:t2('ما قيمة count بعد انتهاء السكريبت؟','What is count when the script finishes?'), script:[FL,{t:'set (count) to (0)',c:'vars'},{t:'repeat (5)',c:'control',in:[{t:'if <(count) < (3)> then',c:'control',in:[{t:'change (count) by (1)',c:'vars'}]}]}],
+  opts:[{o:'5', ...M('تجاهل الشرط داخل الحلقة','Ignored the condition inside the loop')},{o:'3'},{o:'2'},{o:'0'}], ans:1},
+ {d:2, tp:TP.logic, p:t2('اللعبة تنتهي لو الأرواح = 0 أو الوقت = 0 (يكفي واحد منهم). أي بلوك يجمع الشرطين؟','The game ends if lives = 0 or time = 0 (either one is enough). Which block joins the two conditions?'),
+  opts:[{b:'and', ...M('and يحتاج الشرطين معًا','and needs both conditions')},{b:'or'},{b:'not'},{b:'eq'}], ans:1},
+ {d:2, tp:TP.logic, p:t2('نريد أن نعرف هل الرقم زوجي (باقي القسمة على 2 = 0). أي بلوك يعطي باقي القسمة؟','To check if a number is even (remainder of dividing by 2 is 0), which block gives the remainder?'),
+  opts:[{sc:[{t:'( ) / ( )',c:'ops',rep:1}], ...M('القسمة تعطي الناتج وليس الباقي','Division gives the result, not the remainder')},{sc:[{t:'( ) mod ( )',c:'ops',rep:1}]},{sc:[{t:'round ( )',c:'ops',rep:1}]},{sc:[{t:'( ) - ( )',c:'ops',rep:1}]}], ans:1},
+ {d:2, tp:TP.func, p:t2('ما قيمة height عند تنفيذ jump (30)؟','What is the value of height when jump (30) runs?'), script:[{h:'define jump (height)',c:'myblocks'},{t:'change y by (height)',c:'motion'},{h:'when {flag} clicked',c:'events'},{t:'jump (30)',c:'myblocks'}],
+  opts:[{o:'0'},{o:'height', ...M('لا يعرف أن المدخل (parameter) يأخذ القيمة 30','Does not know the parameter takes the value 30')},{o:'30'},{o:'60'}], ans:2},
+ {d:3, tp:TP.loops, p:t2('ما آخر رقم ستقوله الشخصية؟','What is the last number the sprite says?'), script:[FL,{t:'set (i) to (1)',c:'vars'},{t:'repeat until <(i) > (4)>',c:'control',in:[{t:'say (i) for (1) seconds',c:'looks'},{t:'change (i) by (1)',c:'vars'}]}],
+  opts:[{o:'5', ...M('الحلقة تتوقف قبل ما تقول 5 لأن الشرط أصبح صحيحًا','The loop stops before saying 5, because the condition became true')},{o:'4'},{o:'1'},{o:'3'}], ans:1},
+ {d:3, tp:TP.lists, p:t2('القائمة fruits كانت هكذا، ثم شغّلنا السكريبت. ماذا ستقول الشخصية؟','The list fruits looked like this, then the script ran. What will the sprite say?'),
+  list:{name:'fruits', items:['apple','banana','orange']}, script:[FL,{t:'add (kiwi) to [fruits]',c:'lists'},{t:'delete (1) of [fruits]',c:'lists'},{t:'say (length of [fruits]) for (2) seconds',c:'looks'}],
+  opts:[{o:'4', ...M('نسي بلوك delete','Forgot the delete block')},{o:'3'},{o:'2'},{o:'kiwi'}], ans:1},
+ {d:3, tp:TP.lists, p:t2('القائمة fruits كانت هكذا، ثم نفّذنا البلوك. ماذا يكون item (2) of fruits الآن؟','The list fruits looked like this, then this block ran. What is item (2) of fruits now?'),
+  list:{name:'fruits', items:['apple','banana','orange']}, script:[{t:'replace item (2) of [fruits] with (kiwi)',c:'lists'}],
+  opts:[{o:'banana', ...M('لا يعرف أن replace يغيّر العنصر','Does not know replace changes the item')},{o:'apple'},{o:'orange'},{o:'kiwi'}], ans:3},
+ {d:3, tp:TP.app, p:t2('في تطبيق الآلة الحاسبة، أي Component يسمح للمستخدم بكتابة رقم؟','In the calculator app, which component lets the user type a number?'),
+  pic:APH('Calculator', '<div class="pp-field">Enter a number</div><div class="pp-field">Enter a number</div><div class="pp-btn">+</div><div style="font:700 14px system-ui;margin-top:8px">Result: 0</div>'),
+  opts:[{o:'Label', ...M('Label يعرض فقط ولا نكتب فيه','A Label only shows text, you cannot type in it')},{o:'Button'},{o:'TextBox'},{o:'Image'}], ans:2},
+ {d:3, tp:TP.app, p:t2('في تطبيق المترجم، أي Component يجعل التطبيق ينطق النص بصوت عالٍ؟','In the Translator app, which component reads the text out loud?'),
+  opts:[{o:'SpeechRecognizer', ...M('SpeechRecognizer يسمع الكلام ولا ينطقه','SpeechRecognizer listens, it does not speak')},{o:'TextToSpeech'},{o:'BarcodeScanner'},{o:'WebViewer'}], ans:1}
+];
+/* ---------- Python & Web: clearer distractors, common-mistake notes, and difficulty order (1-10 basics, 11-15 medium, 16-20 harder) ---------- */
+const FIX = (key, qi, oi, text, m) => { const [ex, set] = key.split('-'), o = EX[ex][set][qi - 1].opts[oi]; if (text != null) { if ('c' in o) o.c = text; else o.o = text; } if (m) o.m = m; };
+FIX('python-j', 3, 2, 'HiAli');
+FIX('python-j', 4, 2, null, t2('جمع 5 و 1 كأنهم نصوص','Joined 5 and 1 as if they were text'));
+FIX('python-j', 9, 0, null, t2('العد في القوائم يبدأ من 0','List positions start at 0'));
+FIX('python-j', 11, 0, null, t2('Python يفرّق بين Name و name','Python treats Name and name as different'));
+FIX('python-j', 15, 0, null, t2('القسمة / في Python تعطي كسور','/ in Python gives decimals'));
+FIX('python-j', 16, 2, null, t2('range(5) يعطي 0 إلى 4: خمس مرات','range(5) gives 0 to 4: five times'));
+FIX('python-s', 5, 0, null, t2('input() يرجّع نص؛ لازم int() قبل الجمع','input() returns text; it needs int() before adding'));
+FIX('python-s', 7, 2, null, t2('رقم النهاية في range لا يدخل','The stop number of range is not included'));
+FIX('python-s', 9, 0, null, t2('العد في القوائم يبدأ من 0','List positions start at 0'));
+FIX('python-s', 14, 1, null, t2('رقم النهاية في التقطيع لا يدخل','The end of a slice is not included'));
+FIX('python-s', 18, 0, null, t2('لا يمكن جمع نص مع رقم؛ نستخدم str()','You cannot join text and a number; use str()'));
+FIX('web-j', 7, 0, null, t2('<ol> قائمة مرقّمة وليست نقاط','<ol> is a numbered list, not bullets'));
+FIX('web-j', 8, 0, null, t2('background يلوّن الخلفية وليس النص','background colours the box behind the text, not the text'));
+FIX('web-j', 8, 2, 'h1 {\n  text-color: red;\n}');
+FIX('web-j', 9, 3, 'body {\n  border: lightyellow;\n}');
+FIX('web-j', 17, 3, 'h1 {\n  align: middle;\n}');
+FIX('web-j', 20, 3, '.container {\n  flex-direction: column;\n}');
+FIX('web-s', 4, 0, null, t2('الصور تستخدم src وليس href','Images use src, not href'));
+FIX('web-s', 8, 0, null, t2('النقطة . للـ class والعلامة # للـ id','A dot . is for class; # is for id'));
+EX.web.s[0] = {tp:t2('عنوان الصفحة','Page title'), p:t2('الكلمات My Portfolio ظاهرة على تبويب المتصفح (فوق). أي وسم يكتبها هناك؟','The words My Portfolio show on the browser tab (at the top). Which tag puts them there?'),
+  pic:'<div class="browser" style="max-width:320px"><div class="bb" style="background:#dfe6ee;padding-bottom:0"><span style="flex:none;background:#fff;border-radius:8px 8px 0 0;padding:5px 14px;font-weight:700;color:#3B3B3B;margin:0">📄 My Portfolio &nbsp;✕</span></div><div class="bb"><span style="margin:0">my-portfolio.html</span></div><div class="pv"><h1>Welcome!</h1><p>I love coding.</p></div></div>',
+  opts:[{o:'<h1>', m:t2('h1 يكتب العنوان داخل الصفحة نفسها','h1 writes a heading inside the page itself')},{o:'<title>'},{o:'<head>'},{o:'<tab>'}], ans:1};
+const REORDER = {
+ 'python-j':[1,2,3,4,12,13,6,9,10,8, 5,7,11,14,16, 15,17,18,19,20],
+ 'python-s':[1,2,3,7,9,4,5,6,8,10, 11,12,13,15,17, 14,16,18,19,20],
+ 'web-j':[1,2,3,4,5,6,7,8,9,10, 11,12,13,14,16, 15,17,18,19,20],
+ 'web-s':[1,2,3,4,5,6,7,8,9,10, 11,12,13,14,16, 15,17,18,19,20]
+};
+for (const key in REORDER) { const [ex, set] = key.split('-'), a = EX[ex][set]; EX[ex][set] = REORDER[key].map(i => a[i - 1]); }
+for (const ex in EX) for (const set of ['j', 's']) EX[ex][set].forEach((q, i) => { if (!q.d) q.d = i < 10 ? 1 : i < 15 ? 2 : 3; });
 /* ---------- Balanced answer positions: every exam has the right answer spread evenly over options 1-4, in a mixed order with no runs or repeating pattern ---------- */
 const swapTo = (q, t) => { if (t >= q.opts.length || q.ans === t) return; const o = q.opts.slice(); [o[q.ans], o[t]] = [o[t], o[q.ans]]; q.opts = o; q.ans = t; };
 const POS = {"pictoblox-j": "13300212232023103101", "pictoblox-s": "13320301203221131002", "python-j": "33221130201100223031", "python-s": "01102122331033120302", "web-j": "33032022112033100211", "web-s": "12031021330212002133"};
@@ -655,7 +743,7 @@ const T = {
  ar:{title:'امتحان <span>تحديد المستوى</span>', sub:'ثلاثة امتحانات قصيرة منفصلة، في كل امتحان 10 أسئلة على الأساسيات فقط ومهمتين عملي يقيّمهم المهندس. تقدر تمتحن واحد أو اثنين أو الثلاثة.',
    student:'بيانات الطالب', name:'اسم الطالب', namePh:'اكتب الاسم بالكامل', age:'الفئة العمرية', ages:[['6-9','من 6 إلى 9 سنوات','Juniors'],['9-12','من 9 إلى 12 سنة','Seniors']],
    needInfo:'اختار الفئة العمرية الأول.', newStudent:'مسح كل الإجابات والبدء من جديد', exams:'الامتحانات', q10:'10 أسئلة (تقدر تزودها لحد 20) + مهمتين عملي', notStarted:'لم يبدأ', inProg:(a,n)=>`جارٍ الحل · أجاب ${a} من ${n}`, doneSt:(s,n)=>`انتهى · ${s} من ${n}`, more:'+ 5 أسئلة كمان', moreHint:(n)=>`خلّصت ${n} سؤال. اختار هتعمل إيه:`, chPrac:'تكمّل على المهمتين العملي، وبعدهم تسلّم الامتحان', chFin:'تسلّم الامتحان دلوقتي', chMore:(a,b)=>`تحل الأسئلة من ${a} لـ ${b}، وبعدهم تختار تاني`,
-   pTask:'مهمة عملية', toPrac:'المهام العملية ←', expect:'الناتج المطلوب', needT:'المطلوب في الحل:', hintT:'💡 تلميحات', hintFirst:'اعرض تلميح', hintNext:'تلميح كمان', hintNone:'لسه مفيش تلميحات. حاول لوحدك الأول، ولو احتجت مساعدة اضغط الزرار.', hintUsed:(u,n)=>u ? `الطالب فتح ${u} من ${n} تلميحات` : 'الطالب حلها من غير تلميحات', tFor:'للمهندس: التقييم', tHint:'الطالب يحل على جهازه وأنت بتشوف شاشته، وبعدين تختار التقييم.', gl:['✓ صح','½ جزئي','✗ لم يحل'],
+   pTask:'مهمة عملية', dl:['أساسي','متوسط','متقدم'], byLevel:'حسب الصعوبة', misT:'غلطة شائعة', toPrac:'المهام العملية ←', expect:'الناتج المطلوب', needT:'المطلوب في الحل:', hintT:'💡 تلميحات', hintFirst:'اعرض تلميح', hintNext:'تلميح كمان', hintNone:'لسه مفيش تلميحات. حاول لوحدك الأول، ولو احتجت مساعدة اضغط الزرار.', hintUsed:(u,n)=>u ? `الطالب فتح ${u} من ${n} تلميحات` : 'الطالب حلها من غير تلميحات', tFor:'للمهندس: التقييم', tHint:'الطالب يحل على جهازه وأنت بتشوف شاشته، وبعدين تختار التقييم.', gl:['✓ صح','½ جزئي','✗ لم يحل'],
    pracT:'المهام العملية', notGraded:'لم يتم التقييم بعد', pracNote:'يقيّمها المهندس، ومش داخلة في نسبة الاختيارات. تقدر تعدّل التقييم هنا.', model:'نموذج إجابة (للمهندس)', pLeft:n=>`ولسه ${n} مهمة عملية من غير تقييم (تقدر تقيّمها من صفحة النتيجة).`,
    start:'ابدأ الامتحان', cont:'كمّل الامتحان', view:'عرض النتيجة', retake:'إعادة', report:'تقرير تحديد المستوى', reportSub:'يتحدّث تلقائيًا بعد كل امتحان.',
    th:['الامتحان','الدرجة','المستوى','التوصية'], rec:'الاقتراح المبدئي للبداية', copy:'نسخ التقرير', copied:'تم نسخ التقرير', noneYet:'لم يتم حل أي امتحان بعد.',
@@ -671,7 +759,7 @@ const T = {
  en:{title:'Placement <span>Test</span>', sub:'Three short, separate exams, each with 10 questions on the basics and 2 practical tasks graded by the teacher. Take one, two or all three.',
    student:'Student details', name:'Student name', namePh:'Full name', age:'Age group', ages:[['6-9','6 to 9 years','Juniors'],['9-12','9 to 12 years','Seniors']],
    needInfo:'Choose an age group first.', newStudent:'Clear all answers and start over', exams:'Exams', q10:'10 questions (up to 20) + 2 practical tasks', notStarted:'Not started', inProg:(a,n)=>`In progress · ${a} of ${n} answered`, doneSt:(s,n)=>`Finished · ${s} of ${n}`, more:'+ 5 more questions', moreHint:(n)=>`You finished ${n} questions. Choose what to do next:`, chPrac:'Go on to the 2 practical tasks, then submit the exam', chFin:'Submit the exam now', chMore:(a,b)=>`Answer questions ${a} to ${b}, then choose again`,
-   pTask:'Practical task', toPrac:'Practical tasks →', expect:'Expected result', needT:'What the solution needs:', hintT:'💡 Hints', hintFirst:'Show a hint', hintNext:'Another hint', hintNone:'No hints yet. Try on your own first, and press the button if you need help.', hintUsed:(u,n)=>u ? `The student opened ${u} of ${n} hints` : 'Solved without hints', tFor:'For the teacher: grade', tHint:'The student solves it on their own device while you watch their screen, then you choose a grade.', gl:['✓ Correct','½ Partly','✗ Not solved'],
+   pTask:'Practical task', dl:['Basic','Medium','Harder'], byLevel:'By difficulty', misT:'Common mistake', toPrac:'Practical tasks →', expect:'Expected result', needT:'What the solution needs:', hintT:'💡 Hints', hintFirst:'Show a hint', hintNext:'Another hint', hintNone:'No hints yet. Try on your own first, and press the button if you need help.', hintUsed:(u,n)=>u ? `The student opened ${u} of ${n} hints` : 'Solved without hints', tFor:'For the teacher: grade', tHint:'The student solves it on their own device while you watch their screen, then you choose a grade.', gl:['✓ Correct','½ Partly','✗ Not solved'],
    pracT:'Practical tasks', notGraded:'Not graded yet', pracNote:'Graded by the teacher, and not counted in the multiple-choice score. You can change the grade here.', model:'Model answer (for the teacher)', pLeft:n=>`${n} practical task(s) not graded yet (you can grade them on the result page).`,
    start:'Start exam', cont:'Continue', view:'View result', retake:'Retake', report:'Placement report', reportSub:'Updates after every exam.',
    th:['Exam','Score','Level','Recommendation'], rec:'Suggested starting point', copy:'Copy report', copied:'Report copied', noneYet:'No exam finished yet.',
@@ -737,19 +825,74 @@ const hl = (src, lang) => lang === 'html' ? hlHtml(src) : lang === 'css' ? hlCss
 const codeBox = (src, lang) => `<pre class="cd" dir="ltr">${hl(src, lang)}</pre>`;
 
 /* ---------- Blocks ---------- */
+/* ---------- Blocks: drawn like PictoBlox / Scratch 3 (hat, notches, C-blocks, white inputs, reporters, dropdowns, hexagon conditions) ---------- */
+const VARC = {answer:'sensing', height:'myblocks'};
+const VARS = new Set(['score','count','age','coins','i','x','y','lives','time','total','answer','height','my variable','number','stars','n']);
+const FLAG = '<svg width="20" height="20" viewBox="0 0 18 18" style="vertical-align:-4px"><path d="M4 2v15" stroke="#3a7d1e" stroke-width="2" stroke-linecap="round"/><path d="M5 3c3-2 5 2 9 0v7c-4 2-6-2-9 0z" fill="#4cbf56" stroke="#3a7d1e"/></svg>';
+function closeAt(s, i, open, close){ let d = 0; for (let j = i; j < s.length; j++) { if (s[j] === open) d++; else if (s[j] === close && --d === 0) return j; } return s.length - 1; }
+function boolEnd(s, i){ let d = 0; for (let j = i; j < s.length; j++) {
+  if (s[j] === '<' && s[j+1] && s[j+1] !== ' ') d++;
+  else if (s[j] === '>' && j > 0 && s[j-1] !== ' ') { if (--d === 0) return j; } } return s.length - 1; }
+const repCat = t => /^(item|length)\b| of \[/.test(t) ? 'lists' : /^join\b| mod |[-+*/] /.test(t) ? 'ops' : 'vars';
+function inl(s){
+  let out = '', i = 0, txt = '';
+  const flush = () => { if (txt.trim()) out += `<span class="bt">${esc(txt.trim())}</span>`; txt = ''; };
+  while (i < s.length) {
+    const ch = s[i];
+    if (s.startsWith('{flag}', i)) { flush(); out += FLAG; i += 6; continue; }
+    if (ch === '(') {
+      const j = closeAt(s, i, '(', ')'), in_ = s.slice(i + 1, j); flush();
+      if (/[([<]/.test(in_)) out += `<span class="br" style="--c:${CAT[repCat(in_)]}">${inl(in_)}</span>`;
+      else if (VARS.has(in_.trim())) out += `<span class="br" style="--c:${CAT[VARC[in_.trim()] || 'vars']}"><span class="bt">${esc(in_.trim())}</span></span>`;
+      else out += `<span class="bi">${esc(in_.trim()) || '&nbsp;'}</span>`;
+      i = j + 1; continue;
+    }
+    if (ch === '[') { const j = closeAt(s, i, '[', ']'); flush(); out += `<span class="bd">${esc(s.slice(i + 1, j))} ▾</span>`; i = j + 1; continue; }
+    if (ch === '<' && s[i+1] === ' ' && s[i+2] === '>') { flush(); out += '<span class="bb e"></span>'; i += 3; continue; }
+    if (ch === '<' && s[i+1] && s[i+1] !== ' ' && s[i+1] !== '=') {
+      const j = boolEnd(s, i), in_ = s.slice(i + 1, j); flush();
+      out += `<span class="bb" style="--bc:${CAT[/key .*pressed|touching/.test(in_) ? 'sensing' : 'ops']}">${inl(in_)}</span>`; i = j + 1; continue;
+    }
+    txt += ch; i++;
+  }
+  flush(); return out;
+}
+const vOf = t => t.replace(/^(set|change) \(([^()]+)\)/, '$1 [$2]').replace(/^(show variable|hide variable) \(([^()]+)\)/, '$1 [$2]');
+function blockHtml(it, first){
+  const c = CAT[it.c] || '#888';
+  if (it.rep) return `<span class="br big" style="--c:${c}">${inl(it.t)}</span>`;
+  if (it.bool) return `<span class="bb big" style="--bc:${c}">${inl(it.t)}</span>`;
+  if (it.in || it.cb) {
+    const arm = xs => `<div class="arm">${(xs || []).map(x => blockHtml(x)).join('') || '<span class="ph"></span>'}</div>`;
+    return `<div class="sc" style="--c:${c}"><div class="sb top">${inl(vOf(it.t))}</div>${arm(it.in)}${it.el || it.cb === 2 ? `<div class="sb mid"><span class="bt">else</span></div>${arm(it.el)}` : ''}<div class="sb bot ${it.cap ? 'cap' : ''}"></div></div>`;
+  }
+  return `<div class="sb ${it.h ? 'hat' : ''} ${it.cap ? 'cap' : ''} ${it.h && !first ? 'gap' : ''}" style="--c:${c}">${inl(vOf(it.h || it.t))}</div>`;
+}
+function scriptHtml(items){ return `<div class="script">${items.map((it, k) => blockHtml(it, k === 0)).join('')}</div>`; }
 function fbHtml(k){
-  const b = B[k], c = CAT[b.c];
-  if (b.cb) return `<span class="blk cb" style="--c:${c}"><b>${esc(b.l.split(' … ')[0])}</b><em class="e"></em>${b.cb===2?`<b style="border-radius:0">else</b><em class="e"></em>`:''}<u></u></span>`;
-  return `<span class="blk ${b.hat?'hat':''} ${b.bool?'bool':''} ${b.rep?'rep':''}" style="--c:${c}">${esc(b.l)}</span>`;
+  const b = B[k], t = b.l.split(' … ')[0];
+  return `<div class="script sm">${blockHtml({t, h:b.hat ? t : undefined, c:b.c, rep:b.rep, bool:b.bool, cb:b.cb, cap:k === 'forever' || k === 'stop'}, true)}</div>`;
 }
-const FLAG = '<svg width="18" height="18" viewBox="0 0 18 18" style="vertical-align:-3px"><path d="M4 2v15" stroke="#3a7d1e" stroke-width="2" stroke-linecap="round"/><path d="M5 3c3-2 5 2 9 0v7c-4 2-6-2-9 0z" fill="#4cbf56" stroke="#3a7d1e"/></svg>';
+/* ---------- Stage pictures (original sprite, drawn in SVG) ---------- */
+function ROBOT(x, y, s, v){
+  v = v || 0; const arm = [[-26, -6, -38, 8], [-26, -6, -40, -22], [-26, -6, -34, 14], [-26, -6, -44, -10]][v % 4], b = ['#27AAE1','#27AAE1','#1fa463','#F7B500'][v % 4];
+  return `<g transform="translate(${x} ${y}) scale(${s || 1})"><line x1="0" y1="-46" x2="0" y2="-58" stroke="#3B3B3B" stroke-width="3"/><circle cx="0" cy="-61" r="5" fill="#FFC93C" stroke="#3B3B3B" stroke-width="2"/>`
+   + `<rect x="-22" y="-46" width="44" height="32" rx="10" fill="#fff" stroke="#3B3B3B" stroke-width="3"/><circle cx="-9" cy="-30" r="4.5" fill="#3B3B3B"/><circle cx="9" cy="-30" r="4.5" fill="#3B3B3B"/><path d="M-7 -21 Q0 -16 7 -21" stroke="#3B3B3B" stroke-width="2.5" fill="none"/>`
+   + `<rect x="-18" y="-12" width="36" height="30" rx="8" fill="${b}" stroke="#3B3B3B" stroke-width="3"/>`
+   + `<line x1="-18" y1="-4" x2="${arm[2] + 8}" y2="${arm[3]}" stroke="#3B3B3B" stroke-width="5" stroke-linecap="round"/><line x1="18" y1="-4" x2="${-arm[2] - 8}" y2="${v === 1 ? -22 : 8}" stroke="#3B3B3B" stroke-width="5" stroke-linecap="round"/>`
+   + `<line x1="-8" y1="18" x2="-8" y2="30" stroke="#3B3B3B" stroke-width="5" stroke-linecap="round"/><line x1="8" y1="18" x2="${v === 2 ? 14 : 8}" y2="30" stroke="#3B3B3B" stroke-width="5" stroke-linecap="round"/></g>`;
+}
+function STAGE(o){
+  o = o || {}; const w = 300, h = 200, rx = o.x == null ? 150 : o.x;
+  let g = `<rect width="${w}" height="${h}" fill="#dff3fd"/><circle cx="252" cy="38" r="20" fill="#FFE27A"/><rect y="150" width="${w}" height="50" fill="#bfe8a6"/>` + ROBOT(rx, 140, 1, o.v);
+  if (o.say) { const tw = Math.max(54, o.say.length * 8.2 + 22); g += `<g transform="translate(${rx + 18} 40)"><rect width="${tw}" height="34" rx="16" fill="#fff" stroke="#c3ccd6" stroke-width="2"/><path d="M14 33 L8 46 L26 33" fill="#fff" stroke="#c3ccd6" stroke-width="2"/><rect x="12" y="30" width="16" height="5" fill="#fff"/><text x="${tw/2}" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#575e75">${esc(o.say)}</text></g>`; }
+  if (o.ask) g += `<rect x="8" y="158" width="${w - 16}" height="34" rx="17" fill="#fff" stroke="#5CB1D6" stroke-width="2"/><text x="24" y="180" font-size="14" font-weight="700" fill="#575e75">${esc(o.ask)}</text><circle cx="${w - 26}" cy="175" r="11" fill="#5CB1D6"/><path d="M${w - 31} 175 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>`;
+  return `<div class="stage"><div class="sbar"><span>${FLAG}</span><span class="stop"></span><b>Stage</b></div><svg viewBox="0 0 ${w} ${h}" width="${w}" font-family="Helvetica Neue,Arial,sans-serif">${g}</svg></div>`;
+}
+function COSTUMES(n, cur){
+  return `<div class="costumes">${Array.from({length:n}, (_, k) => `<div class="cos ${k === cur ? 'on' : ''}"><svg viewBox="-50 -70 100 108" width="64">${ROBOT(0, 0, 0.9, k)}</svg><small>${k + 1}</small><span>costume${k + 1}</span></div>`).join('')}</div>`;
+}
 const blockImg = k => `<span class="bk"><img src="${IMG + B[k].u}" alt="${esc(B[k].l)}" referrerpolicy="no-referrer"><span class="fbk">${fbHtml(k)}</span></span>`;
-function scriptHtml(items){
-  const one = it => it.in
-    ? `<span class="blk cb" style="--c:${CAT[it.c]}"><b>${esc(it.t)}</b><em>${it.in.map(one).join('')}</em>${it.el ? `<b style="border-radius:0">else</b><em>${it.el.map(one).join('')}</em>` : ''}<u></u></span>`
-    : `<span class="blk ${it.h?'hat':''}" style="--c:${CAT[it.c]}">${esc(it.h || it.t).replace('{flag}', FLAG)}</span>`;
-  return `<div class="script">${items.map(one).join('')}</div>`;
-}
 function checkImgs(root){
   root.querySelectorAll('.bk img').forEach(img => { if (img.complete && img.naturalWidth === 0) img.parentNode.classList.add('fb'); });
 }
@@ -758,7 +901,7 @@ document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.ta
 /* ---------- Question parts ---------- */
 function topHtml(q){
   let h = '';
-  if (q.pic) h += `<div class="pic">${q.pic}</div>`;
+  if (q.pic) h += `<div class="pic">${typeof q.pic === 'function' ? q.pic() : q.pic}</div>`;
   if (q.code) h += `<div class="qcode">${codeBox(q.code, q.lang || 'py')}</div>`;
   if (q.list) h += `<div class="lst"><div class="lh">${esc(q.list.name)}</div>${q.list.items.map((x, k) => `<div class="li"><span>${k+1}</span><b>${esc(x)}</b></div>`).join('')}<div class="lf">length ${q.list.items.length}</div></div>`;
   if (q.script) h += scriptHtml(q.script);
@@ -902,10 +1045,14 @@ function renderResult(id){
   const t = L(), X = EX[id], e = S.ex[id], tot = e.total || nOf(e), lv = level(e.score, tot), col = LVC[lv];
   const C = 2*Math.PI*62, m = Math.floor(e.elapsed/60), s = e.elapsed%60;
   const nextId = ORDER.find(k => !S.ex[k] || !S.ex[k].done);
-  const topics = qsOf(id).slice(0, tot).map((q, i) => `<div><span class="${e.ans[i]===q.ans?'y':'x'}">${e.ans[i]===q.ans?'✓':'✗'}</span>${esc(tx(q.tp))}</div>`).join('');
+  const QS = qsOf(id).slice(0, tot), grp = new Map();
+  QS.forEach((q, i) => { const k = tx(q.tp), g = grp.get(k) || [0, 0]; g[1]++; if (e.ans[i] === q.ans) g[0]++; grp.set(k, g); });
+  const topics = [...grp].map(([k, [r, n]]) => `<div><span class="${r === n ? 'y' : r ? 'h' : 'x'}">${r === n ? '✓' : r ? '½' : '✗'}</span>${esc(k)}${n > 1 ? `<small>${r}/${n}</small>` : ''}</div>`).join('');
+  const byD = [1, 2, 3].map(d => { const ix = QS.map((q, i) => q.d === d ? i : -1).filter(i => i >= 0); return ix.length ? `${t.dl[d-1]} ${ix.filter(i => e.ans[i] === QS[i].ans).length}/${ix.length}` : ''; }).filter(Boolean).join(' · ');
   const review = qsOf(id).slice(0, tot).map((q, i) => {
     const a = e.ans[i], st = a === null ? 'skip' : a === q.ans ? 'ok' : 'bad';
-    return `<div class="rq"><div class="h ${st}">${t.q} ${i+1} · ${esc(tx(q.tp))} · ${st==='skip'?t.none:st==='ok'?'✓':'✗'}</div><p class="prompt" style="font-size:16px">${esc(tx(q.p))}</p>${topHtml(q)}
+    const mis = st === 'bad' && q.opts[a].m ? `<p class="mis">💭 <b>${t.misT}:</b> ${esc(tx(q.opts[a].m))}</p>` : '';
+    return `<div class="rq"><div class="h ${st}">${t.q} ${i+1} · ${esc(tx(q.tp))} · ${t.dl[(q.d || 1) - 1]} · ${st==='skip'?t.none:st==='ok'?'✓':'✗'}</div>${mis}<p class="prompt" style="font-size:16px">${esc(tx(q.p))}</p>${topHtml(q)}
       <div class="ops ${oneCol(q)}">${q.opts.map((o, k) => optHtml(o, k, 'static ' + (k===q.ans ? 'right' : k===a ? 'wrong' : ''), id)).join('')}</div></div>`;
   }).join('');
   $('result').innerHTML = `
@@ -913,6 +1060,7 @@ function renderResult(id){
     <div><p class="small">${esc(tx(X.name))} · ${X.tool}</p><h2>${t.resT}</h2>
      <p><span class="badge" style="background:${col}">${esc(t.lv[lv][0])}</span> ${esc(t.lv[lv][1])}</p>
      <p class="small">${t.time}: ${m}:${String(s).padStart(2,'0')} · ${t.track}: ${esc(track())}</p>
+     <p class="small"><b>${t.byLevel}:</b> ${byD}</p>
      ${pracOf(id).length ? `<p class="small"><b>${t.pracT}:</b> <span id="pracSc">${pracSum(e).done ? `${pracSum(e).sum}/${pracOf(id).length}` : t.notGraded}</span></p>` : ''}
      <div class="foot" style="justify-content:flex-start">${nextId ? `<button class="btn" data-start="${nextId}">${esc(t.nextEx(tx(EX[nextId].name) + ' · ' + EX[nextId].tool))}</button>` : ''}<a class="btn ghost" href="#">${t.backHome}</a></div></div></div>
    <h3>${t.strong}</h3><div class="topics">${topics}</div>
