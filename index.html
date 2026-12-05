@@ -210,6 +210,7 @@ pre.cd{margin:0;background:var(--code);border:1.5px solid var(--line);border-rad
 .nav button.pb.done{background:var(--ok);border-color:var(--ok);color:#fff}
 .card.pr{border-color:#ffd97a}.card.pr .qh{background:#fff8e1;color:#7a5600}
 .ptag{display:inline-block;background:var(--tint);color:var(--blue-d);border-radius:999px;padding:2px 12px;font-weight:800;font-size:13px;margin-bottom:8px}
+img.pimg{display:block;width:100%;max-width:460px;margin-inline:auto;border-radius:10px}
 video.pvid{display:block;width:100%;max-width:480px;margin-inline:auto;border-radius:12px;border:1.5px solid #c9d3dc;background:#fff}
 small.exp{display:block;font:700 12px system-ui;color:#6b7380;margin-bottom:6px;text-align:center}
 .pic .term,.pic .browser{margin-inline:auto}
@@ -664,70 +665,62 @@ const DO = {
 const PRAC = {
  'pictoblox-j':[
   {tp:t2('الكلام والحركة','Say & move'), vid:'media/blocks-j-1',
-   p:t2('لما نضغط على العلم الأخضر، الشخصية تقول «أهلًا! أنا …» (اكتب اسمك) لمدة ثانيتين، وبعدها تتحرك 100 خطوة.','When the green flag is clicked, the sprite says "Hi! I am …" (your name) for 2 seconds, then moves 100 steps.'),
-   need:t2(['يبدأ بـ when green flag clicked','الشخصية تقول الجملة لمدة 2 ثانية','بعد الكلام تتحرك 100 خطوة'],['Starts with when green flag clicked','The sprite says the sentence for 2 seconds','After talking, it moves 100 steps']),
+   p:t2("لما نضغط على العلم الأخضر، الشخصية تعرّف نفسها وبعدين تمشي لقدام. اتفرّج على الفيديو واعمل برنامج يعمل نفس الحاجة (استخدم اسمك).", "When the green flag is clicked, the sprite introduces itself and then walks forward. Watch the video and make your program do the same (use your own name)."),
+   need:t2(["ابدأ ببلوك من مجموعة Events", "الكلام في مجموعة Looks، والحركة في مجموعة Motion", "say (…) for (2) seconds وبعده move (100) steps"], ["Start with a block from the Events group", "Talking is in the Looks group, moving is in the Motion group", "say (…) for (2) seconds, then move (100) steps"]),
    sc:[{h:'when {flag} clicked',c:'events'},{t:'say (Hi! I am Ali) for (2) seconds',c:'looks'},{t:'move (100) steps',c:'motion'}]},
   {tp:t2('المشي بالتكرار','Walking with repeat'), vid:'media/blocks-j-2',
-   p:t2('اجعل الشخصية تمشي: لما نضغط على العلم الأخضر، كرر 10 مرات: تتحرك 10 خطوات، وتغيّر المظهر (next costume)، وتنتظر 0.2 ثانية.','Make the sprite walk: when the green flag is clicked, repeat 10 times: move 10 steps, next costume, wait 0.2 seconds.'),
-   need:t2(['يستخدم بلوك repeat (10) واحد، مش 10 نسخ','جواه: move 10 و next costume و wait 0.2','الشخصية تبان كأنها بتمشي'],['Uses one repeat (10) block, not 10 copies','Inside: move 10, next costume, wait 0.2','The sprite looks like it is walking']),
+   p:t2("خلّي الشخصية تبان كأنها ماشية فعلًا على المسرح زي الفيديو، وبأقل عدد بلوكات ممكن.", "Make the sprite look like it is really walking across the stage, like the video, with as few blocks as you can."),
+   need:t2(["المشي = حركة صغيرة + تغيير الشكل، وتتكرر كتير", "بدل ما تنسخ البلوكات، استخدم بلوك تكرار من Control", "repeat (10) وجواه: move (10) steps و next costume و wait (0.2) seconds"], ["Walking = a small move + a new costume, again and again", "Instead of copying blocks, use a loop block from Control", "repeat (10) with: move (10) steps, next costume, wait (0.2) seconds"]),
    sc:[{h:'when {flag} clicked',c:'events'},{t:'repeat (10)',c:'control',in:[{t:'move (10) steps',c:'motion'},{t:'next costume',c:'looks'},{t:'wait (0.2) seconds',c:'control'}]}]}
  ],
  'pictoblox-s':[
   {tp:t2('السؤال والشرط','Ask & decide'), vid:'media/blocks-s-1',
-   p:t2('اعمل برنامج يسأل: «How old are you?». لو الإجابة أكبر من 10 تقول الشخصية «You are in the big team!»، وإلا تقول «You are in the young team!».','Make a program that asks "How old are you?". If the answer is more than 10, the sprite says "You are in the big team!", otherwise it says "You are in the young team!".'),
-   need:t2(['يستخدم ask (…) and wait وبلوك answer','يستخدم if … then … else مع (answer > 10)','جرّبه بـ 8 وبـ 12: كل مرة الجملة الصحيحة'],['Uses ask (…) and wait and the answer block','Uses if … then … else with (answer > 10)','Try it with 8 and with 12: the right sentence each time']),
+   p:t2("خلّي الشخصية تسأل اللاعب عن عمره، وترد رد مختلف حسب العمر: أكبر من 10 = الفريق الكبير، غير كده = الفريق الصغير. جرّبه بـ 8 وبـ 12 زي الفيديو.", "Make the sprite ask the player's age and reply differently: more than 10 = the big team, otherwise = the young team. Try it with 8 and 12, like the video."),
+   need:t2(["دوّر في مجموعة Sensing على بلوك يسأل وينتظر الكتابة", "محتاج بلوك يختار بين ردّين", "if <(answer) > (10)> then … else …"], ["Look in the Sensing group for a block that asks and waits for typing", "You need a block that chooses between two replies", "if <(answer) > (10)> then … else …"]),
    sc:[{h:'when {flag} clicked',c:'events'},{t:'ask (How old are you?) and wait',c:'sensing'},{t:'if <(answer) > (10)> then',c:'control',in:[{t:'say (You are in the big team!) for (2) seconds',c:'looks'}],el:[{t:'say (You are in the young team!) for (2) seconds',c:'looks'}]}]},
   {tp:t2('العدّاد بالمتغير','Counter with a variable'), vid:'media/blocks-s-2',
-   p:t2('اعمل متغير اسمه count. لما نضغط على العلم الأخضر، الشخصية تعدّ من 1 إلى 10: تقول الرقم لمدة نصف ثانية، وبعدها count يزيد 1.','Make a variable called count. When the green flag is clicked, the sprite counts from 1 to 10: it says the number for half a second, then count goes up by 1.'),
-   need:t2(['يعمل المتغير count ويبدأه بـ 1','يستخدم repeat (10)','جواه: say (count) لمدة 0.5 ثانية ثم change count by 1'],['Makes the variable count and sets it to 1 at the start','Uses repeat (10)','Inside: say (count) for 0.5 seconds, then change count by 1']),
+   p:t2("خلّي الشخصية تعدّ بصوت عالي من 1 لـ 10 زي الفيديو.", "Make the sprite count out loud from 1 to 10, like the video."),
+   need:t2(["محتاج حاجة تفتكر الرقم الحالي: اعمل متغير", "ابدأ المتغير بـ 1، وكرّر 10 مرات", "جوه التكرار: say (count) for (0.5) seconds وبعده change count by 1"], ["You need something that remembers the current number: make a variable", "Start the variable at 1, then repeat 10 times", "Inside: say (count) for (0.5) seconds, then change count by 1"]),
    sc:[{h:'when {flag} clicked',c:'events'},{t:'set (count) to (1)',c:'vars'},{t:'repeat (10)',c:'control',in:[{t:'say (count) for (0.5) seconds',c:'looks'},{t:'change (count) by (1)',c:'vars'}]}]}
  ],
  'python-j':[
-  {tp:t2('المتغيرات و print()','Variables & print()'),
-   p:t2('اعمل متغير name فيه اسمك، ومتغير age فيه عمرك، واطبعهم زي الصورة.','Make a variable name with your name and a variable age with your age, then print them like the picture.'),
-   pic:TERM('My name is Sara\nI am 8 years old'),
-   need:t2(['يعمل متغيرين: name (نص) و age (رقم)','يستخدم print() لطباعة السطرين','النص بين علامات تنصيص، والرقم بدون'],['Makes two variables: name (text) and age (number)','Uses print() for both lines','Text is inside quotes, the number is not']),
+  {tp:t2('المتغيرات و print()','Variables & print()'), vid:'media/python-j-1',
+   p:t2("اكتب برنامج يعرّف بيك في سطرين زي الفيديو، بس باسمك وعمرك. خلّي الاسم والعمر في مكان تقدر تغيّره بسهولة.", "Write a program that introduces you in two lines like the video, with your own name and age. Keep the name and age somewhere easy to change."),
+   need:t2(["اعمل متغير للاسم ومتغير للعمر", "print() تقدر تطبع كلام ومتغير مع بعض، بينهم فاصلة", "print(\"My name is\", name)"], ["Make one variable for the name and one for the age", "print() can show text and a variable together, separated by commas", "print(\"My name is\", name)"]),
    code:'name = "Sara"\nage = 8\n\nprint("My name is", name)\nprint("I am", age, "years old")'},
-  {tp:t2('حلقة for','for loop'),
-   p:t2('استخدم حلقة for علشان تطبع الجملة I love coding! خمس مرات.','Use a for loop to print I love coding! 5 times.'),
-   pic:TERM('I love coding!\nI love coding!\nI love coding!\nI love coding!\nI love coding!'),
-   need:t2(['يستخدم for … in range(5)','سطر print() بمسافة (indent) جوه الحلقة','ما ينسخش print() خمس مرات'],['Uses for … in range(5)','print() is indented inside the loop','Does not copy print() 5 times']),
+  {tp:t2('حلقة for','for loop'), vid:'media/python-j-2',
+   p:t2("اطبع الجملة I love coding! خمس مرات زي الفيديو، بس اكتب print() مرة واحدة بس.", "Show I love coding! 5 times like the video, but write print() only once."),
+   need:t2(["محتاج حلقة تكرار", "for i in range(…):", "print() تحت سطر for بمسافة (indent)"], ["You need a loop", "for i in range(…):", "Put print() under the for line, indented"]),
    code:'for i in range(5):\n    print("I love coding!")'}
  ],
  'python-s':[
-  {tp:t2('زوجي أم فردي','Even or odd'),
-   p:t2('اكتب برنامج يطلب من المستخدم رقم، ويطبع Even لو الرقم زوجي أو Odd لو فردي.','Write a program that asks the user for a number, then prints Even if it is even or Odd if it is odd.'),
-   pic:TERM('Enter a number: <u>7</u>\nOdd'),
-   need:t2(['يقرأ الرقم بـ int(input(...))','يستخدم % 2 == 0 مع if / else','جرّبه بـ 4 (Even) وبـ 7 (Odd)'],['Reads the number with int(input(...))','Uses % 2 == 0 with if / else','Try it with 4 (Even) and 7 (Odd)']),
+  {tp:t2('زوجي أم فردي','Even or odd'), vid:'media/python-s-1',
+   p:t2("اكتب برنامج يطلب رقم ويقول هو Even ولا Odd، زي الفيديو.", "Write a program that asks for a number and says whether it is Even or Odd, like the video."),
+   need:t2(["input() بيرجّع نص: حوّله لرقم", "الرقم زوجي لو باقي قسمته على 2 = صفر: العملية %", "if number % 2 == 0: … else: …"], ["input() gives text: turn it into a number", "A number is even when dividing by 2 leaves 0: the % operator", "if number % 2 == 0: … else: …"]),
    code:'number = int(input("Enter a number: "))\n\nif number % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")'},
-  {tp:t2('جدول الضرب','Times table'),
-   p:t2('اطبع جدول ضرب رقم 5 من 1 إلى 10 باستخدام حلقة for، بنفس الشكل اللي في الصورة.','Print the 5 times table from 1 to 10 using a for loop, in the format shown.'),
-   pic:TERM('5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n...\n5 x 10 = 50'),
-   need:t2(['يستخدم for … in range(1, 11)','يحسب 5 * i جوه الحلقة','إضافي: يسأل المستخدم عن الرقم بـ input()'],['Uses for … in range(1, 11)','Calculates 5 * i inside the loop','Bonus: asks the user for the number with input()']),
+  {tp:t2('جدول الضرب','Times table'), vid:'media/python-s-2',
+   p:t2("اطبع جدول ضرب 5 بالظبط زي الفيديو، من غير ما تكتب 10 أسطر print.", "Print the 5 times table exactly like the video, without writing 10 print lines."),
+   need:t2(["استخدم حلقة بتعدّ من 1 لـ 10", "range(1, 11)", "f\"5 x {i} = {5 * i}\""], ["Use a loop that counts from 1 to 10", "range(1, 11)", "f\"5 x {i} = {5 * i}\""]),
    code:'for i in range(1, 11):\n    print(f"5 x {i} = {5 * i}")'}
  ],
  'web-j':[
-  {tp:t2('أول صفحة لي','My first page'),
-   p:t2('اعمل صفحة HTML فيها: عنوان كبير My Pet، وفقرة عن حيوانك الأليف، وقائمة بـ 3 حاجات بيحبها.','Make an HTML page with: a big heading My Pet, a paragraph about your pet, and a list of 3 things it likes.'),
-   pic:BROW('index.html','<h1>My Pet</h1><p>I have a cat called Lulu.</p><ul><li>Milk</li><li>Toys</li><li>Sleeping</li></ul>'),
-   need:t2(['يستخدم <h1> للعنوان و <p> للفقرة','يستخدم <ul> وجواها 3 عناصر <li>','كل وسم مقفول صح'],['Uses <h1> for the heading and <p> for the paragraph','Uses <ul> with three <li> items','Every tag is closed']),
+  {tp:t2('أول صفحة لي','My first page'), img:'media/web-j-1.jpg',
+   p:t2("اعمل الصفحة اللي في الصورة: عنوان كبير، وجملة عن حيوانك الأليف، وقائمة بـ 3 حاجات بيحبها.", "Build the page in the picture: a big title, a sentence about your pet and a list of 3 things it likes."),
+   need:t2(["أنهي وسم بيعمل أكبر عنوان؟", "القائمة ليها وسم حوالين القائمة كلها، ووسم لكل عنصر", "<h1> و <p> و <ul> وجواها <li>"], ["Which tag makes the biggest title?", "A list has one tag around the whole list and one tag for each item", "<h1>, <p>, and <ul> with <li> items"]),
    code:'<!DOCTYPE html>\n<html>\n<head>\n  <title>My Pet</title>\n</head>\n<body>\n  <h1>My Pet</h1>\n  <p>I have a cat called Lulu.</p>\n  <ul>\n    <li>Milk</li>\n    <li>Toys</li>\n    <li>Sleeping</li>\n  </ul>\n</body>\n</html>', lang:'html'},
-  {tp:t2('الألوان بـ CSS','Colours with CSS'),
-   p:t2('لوّن نفس الصفحة بـ CSS: العنوان أحمر، وخلفية الصفحة صفراء فاتحة، وحجم خط الفقرة 20px.','Style the same page with CSS: the heading is red, the page background is light yellow, and the paragraph font size is 20px.'),
-   pic:BROW('index.html','<div style="background:#ffffe0;margin:-10px -14px;padding:10px 14px"><h1 style="color:red">My Pet</h1><p style="font-size:20px">I have a cat called Lulu.</p></div>'),
-   need:t2(['يستخدم وسم <style> (أو ملف CSS)','h1 { color: red; } و body { background-color: … }','p { font-size: 20px; }'],['Uses a <style> tag (or a CSS file)','h1 { color: red; } and body { background-color: … }','p { font-size: 20px; }']),
+  {tp:t2('الألوان بـ CSS','Colours with CSS'), img:'media/web-j-2.jpg',
+   p:t2("خلّي نفس الصفحة شكلها زي الصورة: غيّر لون الخلفية ولون العنوان، وكبّر الجملة.", "Make the same page look like the picture: change the page and title colours, and make the sentence bigger."),
+   need:t2(["اكتب الـ CSS جوه <style> في <head>", "أنهي خاصية بتغيّر لون النص؟ وأنهي واحدة لون الخلفية؟", "h1 { color: red; } و body { background-color: lightyellow; } و p { font-size: 20px; }"], ["Write the CSS inside <style> in <head>", "Which property changes the text colour? Which one changes the background?", "h1 { color: red; }, body { background-color: lightyellow; }, p { font-size: 20px; }"]),
    code:'body {\n  background-color: lightyellow;\n}\nh1 {\n  color: red;\n}\np {\n  font-size: 20px;\n}', lang:'css'}
  ],
  'web-s':[
-  {tp:t2('كارت تعريف','Profile card'),
-   p:t2('اعمل div عليه class اسمه card، جواه عنوان h2 باسمك، وفقرة عن هوايتك، ورابط Visit my page. ونسّقه بـ CSS: عرض 250px و padding 20px وإطار وحواف دائرية ولون خلفية.','Make a div with the class card. Inside: an h2 with your name, a paragraph about your hobby, and a link Visit my page. Style it with CSS: width 250px, padding 20px, a border, round corners and a background colour.'),
-   pic:BROW('index.html','<div style="width:220px;padding:14px;border:2px solid #27AAE1;border-radius:12px;background:#e6f5fc;font-family:system-ui"><div style="font-size:20px;font-weight:700">Omar</div><p style="margin:6px 0">I like drawing and football.</p><a style="color:#1a0dab;text-decoration:underline">Visit my page</a></div>'),
-   need:t2(['<div class="card"> وجواه h2 و p و a','الـ CSS يستخدم محدد الكلاس .card','width و padding و border و border-radius و background-color'],['<div class="card"> with h2, p and a inside','The CSS uses the class selector .card','width, padding, border, border-radius and background-color']),
+  {tp:t2('كارت تعريف','Profile card'), img:'media/web-s-1.jpg',
+   p:t2("اعمل كارت تعريف زي الصورة: اسمك وهوايتك ورابط، جوه صندوق له إطار وحواف دائرية ولون خلفية.", "Make a profile card like the picture: your name, your hobby and a link, inside a box with a border, round corners and a background colour."),
+   need:t2(["حط كل حاجة جوه div واحد وإديله class", "نسّق الـ class في الـ CSS بنقطة قبل الاسم", "width و padding و border و border-radius و background-color"], ["Put everything inside one div and give it a class", "Style that class in CSS with a dot before its name", "width, padding, border, border-radius and background-color"]),
    code:'<div class="card">\n  <h2>Omar</h2>\n  <p>I like drawing and football.</p>\n  <a href="https://example.com">Visit my page</a>\n</div>\n\n<style>\n  .card {\n    width: 250px;\n    padding: 20px;\n    border: 2px solid #27AAE1;\n    border-radius: 12px;\n    background-color: #e6f5fc;\n  }\n</style>', lang:'html'},
-  {tp:t2('قائمة بـ Flexbox','Menu with Flexbox'),
-   p:t2('اعمل nav فيه 3 روابط (Home و About و Contact) جنب بعض في نص الصفحة باستخدام Flexbox، وكل رابط خلفيته زرقاء والنص أبيض.','Make a nav with 3 links (Home, About, Contact) side by side in the centre of the page using Flexbox. Each link has a blue background and white text.'),
-   pic:BROW('index.html','<nav class="menu"><a>Home</a><a>About</a><a>Contact</a></nav>'),
-   need:t2(['<nav> وجواه 3 روابط <a>','display: flex و justify-content: center','الروابط بخلفية زرقاء ونص أبيض و padding'],['<nav> with three <a> links','display: flex and justify-content: center','Links have a blue background, white text and padding']),
+  {tp:t2('قائمة بـ Flexbox','Menu with Flexbox'), img:'media/web-s-2.jpg',
+   p:t2("اعمل قائمة زي الصورة: 3 روابط جنب بعض في نص الصفحة، خلفيتها زرقاء والكلام أبيض.", "Make a menu like the picture: 3 links side by side in the middle of the page, blue with white text."),
+   need:t2(["حط الروابط جوه <nav>", "Flexbox بيرص العناصر جنب بعض", "display: flex و justify-content: center، ونسّق الروابط a"], ["Put the links inside <nav>", "Flexbox puts items in a row", "display: flex and justify-content: center, then style the a links"]),
    code:'<nav class="menu">\n  <a href="#">Home</a>\n  <a href="#">About</a>\n  <a href="#">Contact</a>\n</nav>\n\n<style>\n  .menu {\n    display: flex;\n    justify-content: center;\n    gap: 8px;\n  }\n  .menu a {\n    background-color: #27AAE1;\n    color: white;\n    padding: 8px 14px;\n    text-decoration: none;\n  }\n</style>', lang:'html'}
  ]
 };
@@ -744,7 +737,7 @@ const T = {
  ar:{title:'امتحان <span>تحديد المستوى</span>', sub:'ثلاثة امتحانات قصيرة منفصلة، في كل امتحان 10 أسئلة على الأساسيات فقط ومهمتين عملي يقيّمهم المهندس. تقدر تمتحن واحد أو اثنين أو الثلاثة.',
    student:'بيانات الطالب', name:'اسم الطالب', namePh:'اكتب الاسم بالكامل', age:'الفئة العمرية', ages:[['6-9','من 6 إلى 9 سنوات','Juniors'],['9-12','من 9 إلى 12 سنة','Seniors']],
    needInfo:'اختار الفئة العمرية الأول.', newStudent:'مسح كل الإجابات والبدء من جديد', exams:'الامتحانات', q10:'10 أسئلة (تقدر تزودها لحد 20) + مهمتين عملي', notStarted:'لم يبدأ', inProg:(a,n)=>`جارٍ الحل · أجاب ${a} من ${n}`, doneSt:(s,n)=>`انتهى · ${s} من ${n}`, more:'+ 5 أسئلة كمان', moreHint:(n)=>`خلّصت ${n} سؤال. اختار هتعمل إيه:`, chPrac:'تكمّل على المهمتين العملي، وبعدهم تسلّم الامتحان', chFin:'تسلّم الامتحان دلوقتي', chMore:(a,b)=>`تحل الأسئلة من ${a} لـ ${b}، وبعدهم تختار تاني`,
-   pTask:'مهمة عملية', dl:['أساسي','متوسط','متقدم'], byLevel:'حسب الصعوبة', misT:'غلطة شائعة', toPrac:'المهام العملية ←', expect:'الناتج المطلوب', expectVid:'الناتج المطلوب (فيديو من PictoBlox)', needT:'المطلوب في الحل:', hintT:'💡 تلميحات', hintFirst:'اعرض تلميح', hintNext:'تلميح كمان', hintNone:'لسه مفيش تلميحات. حاول لوحدك الأول، ولو احتجت مساعدة اضغط الزرار.', hintUsed:(u,n)=>u ? `الطالب فتح ${u} من ${n} تلميحات` : 'الطالب حلها من غير تلميحات', tFor:'للمهندس: التقييم', tHint:'الطالب يحل على جهازه وأنت بتشوف شاشته، وبعدين تختار التقييم.', gl:['✓ صح','½ جزئي','✗ لم يحل'],
+   pTask:'مهمة عملية', dl:['أساسي','متوسط','متقدم'], byLevel:'حسب الصعوبة', misT:'غلطة شائعة', toPrac:'المهام العملية ←', expect:'الناتج المطلوب', expectVid:'الناتج المطلوب (فيديو من PictoBlox)', expectRun:'الناتج المطلوب (فيديو لتشغيل البرنامج)', expectShot:'الناتج المطلوب (لقطة من المتصفح)', needT:'المطلوب في الحل:', hintT:'💡 تلميحات', hintFirst:'اعرض تلميح', hintNext:'تلميح كمان', hintNone:'لسه مفيش تلميحات. حاول لوحدك الأول، ولو احتجت مساعدة اضغط الزرار.', hintUsed:(u,n)=>u ? `الطالب فتح ${u} من ${n} تلميحات` : 'الطالب حلها من غير تلميحات', tFor:'للمهندس: التقييم', tHint:'الطالب يحل على جهازه وأنت بتشوف شاشته، وبعدين تختار التقييم.', gl:['✓ صح','½ جزئي','✗ لم يحل'],
    pracT:'المهام العملية', notGraded:'لم يتم التقييم بعد', pracNote:'يقيّمها المهندس، ومش داخلة في نسبة الاختيارات. تقدر تعدّل التقييم هنا.', model:'نموذج إجابة (للمهندس)', pLeft:n=>`ولسه ${n} مهمة عملية من غير تقييم (تقدر تقيّمها من صفحة النتيجة).`,
    start:'ابدأ الامتحان', cont:'كمّل الامتحان', view:'عرض النتيجة', retake:'إعادة', report:'تقرير تحديد المستوى', reportSub:'يتحدّث تلقائيًا بعد كل امتحان.',
    th:['الامتحان','الدرجة','المستوى','التوصية'], rec:'الاقتراح المبدئي للبداية', copy:'نسخ التقرير', copied:'تم نسخ التقرير', noneYet:'لم يتم حل أي امتحان بعد.',
@@ -760,7 +753,7 @@ const T = {
  en:{title:'Placement <span>Test</span>', sub:'Three short, separate exams, each with 10 questions on the basics and 2 practical tasks graded by the teacher. Take one, two or all three.',
    student:'Student details', name:'Student name', namePh:'Full name', age:'Age group', ages:[['6-9','6 to 9 years','Juniors'],['9-12','9 to 12 years','Seniors']],
    needInfo:'Choose an age group first.', newStudent:'Clear all answers and start over', exams:'Exams', q10:'10 questions (up to 20) + 2 practical tasks', notStarted:'Not started', inProg:(a,n)=>`In progress · ${a} of ${n} answered`, doneSt:(s,n)=>`Finished · ${s} of ${n}`, more:'+ 5 more questions', moreHint:(n)=>`You finished ${n} questions. Choose what to do next:`, chPrac:'Go on to the 2 practical tasks, then submit the exam', chFin:'Submit the exam now', chMore:(a,b)=>`Answer questions ${a} to ${b}, then choose again`,
-   pTask:'Practical task', dl:['Basic','Medium','Harder'], byLevel:'By difficulty', misT:'Common mistake', toPrac:'Practical tasks →', expect:'Expected result', expectVid:'Expected result (video from PictoBlox)', needT:'What the solution needs:', hintT:'💡 Hints', hintFirst:'Show a hint', hintNext:'Another hint', hintNone:'No hints yet. Try on your own first, and press the button if you need help.', hintUsed:(u,n)=>u ? `The student opened ${u} of ${n} hints` : 'Solved without hints', tFor:'For the teacher: grade', tHint:'The student solves it on their own device while you watch their screen, then you choose a grade.', gl:['✓ Correct','½ Partly','✗ Not solved'],
+   pTask:'Practical task', dl:['Basic','Medium','Harder'], byLevel:'By difficulty', misT:'Common mistake', toPrac:'Practical tasks →', expect:'Expected result', expectVid:'Expected result (video from PictoBlox)', expectRun:'Expected result (video of the program running)', expectShot:'Expected result (screenshot from the browser)', needT:'What the solution needs:', hintT:'💡 Hints', hintFirst:'Show a hint', hintNext:'Another hint', hintNone:'No hints yet. Try on your own first, and press the button if you need help.', hintUsed:(u,n)=>u ? `The student opened ${u} of ${n} hints` : 'Solved without hints', tFor:'For the teacher: grade', tHint:'The student solves it on their own device while you watch their screen, then you choose a grade.', gl:['✓ Correct','½ Partly','✗ Not solved'],
    pracT:'Practical tasks', notGraded:'Not graded yet', pracNote:'Graded by the teacher, and not counted in the multiple-choice score. You can change the grade here.', model:'Model answer (for the teacher)', pLeft:n=>`${n} practical task(s) not graded yet (you can grade them on the result page).`,
    start:'Start exam', cont:'Continue', view:'View result', retake:'Retake', report:'Placement report', reportSub:'Updates after every exam.',
    th:['Exam','Score','Level','Recommendation'], rec:'Suggested starting point', copy:'Copy report', copied:'Report copied', noneYet:'No exam finished yet.',
@@ -934,7 +927,8 @@ const bd = str => { if (S.lang !== 'ar') return esc(str); let out = '', i = 0; f
 function pracBody(p, id, k, shown){
   const t = L();
   return `<span class="ptag">${esc(tx(DO[id]))}</span><p class="prompt">${bd(tx(p.p))}</p>`
-    + (p.vid ? `<div class="pic"><div style="width:100%"><small class="exp">${t.expectVid}</small><video class="pvid" src="${p.vid}.mp4" poster="${p.vid}.jpg" autoplay muted loop playsinline controls preload="auto"></video></div></div>` : '')
+    + (p.img ? `<div class="pic"><div style="width:100%"><small class="exp">${t.expectShot}</small><img class="pimg" src="${p.img}" alt=""></div></div>` : '')
+    + (p.vid ? `<div class="pic"><div style="width:100%"><small class="exp">${id === 'pictoblox' ? t.expectVid : t.expectRun}</small><video class="pvid" src="${p.vid}.mp4" poster="${p.vid}.jpg" autoplay muted loop playsinline controls preload="auto"></video></div></div>` : '')
     + (p.pic ? `<div class="pic"><div style="width:100%"><small class="exp">${t.expect}</small>${p.pic}</div></div>` : '')
     + hintsHtml(p, k, shown);
 }
